@@ -16,10 +16,6 @@ Model and AI service adapters: hosted and on-premise LLMs, embeddings, and AI to
 | **Libraries** | 1 |
 | **Publisher** | Linkiir Inc |
 
-:::note
-The AI adapters in this catalog are workflow nodes that call a model as part of an interface. They are separate from the built-in [AI Assistant](../../ai-assistant/index.md), which helps you build interfaces inside the Grid console.
-:::
-
 ## Install this catalog
 
 In Grid, open **Settings → Catalogs**, click **Install Linkiir catalogs**, tick
