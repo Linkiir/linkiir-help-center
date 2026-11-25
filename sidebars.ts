@@ -176,6 +176,15 @@ const sidebars: SidebarsConfig = {
       ],
     },
     {
+      type: 'category', label: 'AI Clients (MCP)', link: {type: 'doc', id: 'ai-clients/index'},
+      items: [
+        'ai-clients/setup',
+        'ai-clients/connect',
+        'ai-clients/tools',
+        'ai-clients/troubleshooting',
+      ],
+    },
+    {
       type: 'category', label: 'Catalogs', link: {type: 'doc', id: 'catalogs/index'},
       items: [
         'catalogs/subscribing',

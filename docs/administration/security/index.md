@@ -235,6 +235,15 @@ No event ever contains a password, token, secret, or SSO assertion. Events also 
 | `EXTERNAL_AUTH_SETTINGS_CHANGED` | External authentication settings are saved |
 | `PROJECT_COLLABORATORS` | Collaborators are added to or removed from a project |
 
+**AI clients (MCP)**
+
+| Event | Recorded when |
+| --- | --- |
+| `MCP_TOKEN_CREATED` / `MCP_TOKEN_REVOKED` | A user creates or revokes an [AI client access token](../../ai-clients/connect.md), named by its public id, never the token itself |
+| `MCP_TOOL_CALL` | An AI client changes or operates something through an edit or Full tool, under its owner's name, with what it touched (never the content) and whether it succeeded |
+| `MCP_AUTH_THROTTLED` | Too many bad tokens from one address, or for one token |
+| `MCP_SETTINGS_CHANGED` | An administrator changes the [AI client settings](../../ai-clients/setup.md) |
+
 **Projects, workflows, and nodes**
 
 | Event | Recorded when |

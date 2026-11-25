@@ -1,0 +1,1 @@
+{"parameters":[{"name":"user","in":"query","required":false,"schema":{"anyOf":[{"type":"string"},{"type":"null"}],"title":"User"}},{"name":"all_users","in":"query","required":false,"schema":{"type":"boolean","default":false,"title":"All Users"}}]}

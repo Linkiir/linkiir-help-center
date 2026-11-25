@@ -1,7 +1,7 @@
 ---
 title: PHI Masking
-description: Choose which HL7 v2 fields, JSON keys, XML elements and FHIR paths are masked in the message content Linkiir sends, in Settings → Instance → PHI Masking.
-keywords: [PHI, masking, redaction, unredact, hide PHI, HL7, FHIR, JSON, XML, log search]
+description: Choose which HL7 v2 fields, JSON keys, XML elements and FHIR and CDA paths are masked in the message content Linkiir sends, in Settings → Instance → PHI Masking.
+keywords: [PHI, masking, redaction, unredact, hide PHI, HL7, FHIR, CDA, C-CDA, JSON, XML, log search]
 ---
 
 # PHI Masking
@@ -32,7 +32,7 @@ Fetching unmasked content with any of the **PHI** buttons is recorded as a `LOG_
 
 ## What is masked
 
-Every FHIR message is masked by a fixed set of [built-in FHIR paths](#built-in-fhir-paths). On top of those, the policy has three parts. Each applies to its kind of payload:
+Every FHIR message and CDA document is masked by a fixed set of [built-in FHIR and CDA paths](#built-in-fhir-and-cda-paths). On top of those, the policy has three parts. Each applies to its kind of payload:
 
 | Part | Applies to | Example |
 | --- | --- | --- |
@@ -42,9 +42,9 @@ Every FHIR message is masked by a fixed set of [built-in FHIR paths](#built-in-f
 
 Linkiir recognises the payload's kind from its content. Plain text that is none of the three is left as it is.
 
-### Built-in FHIR paths
+### Built-in FHIR and CDA paths
 
-These paths are masked in every FHIR message, JSON or XML, whatever the policy says. They are the places a FHIR resource keeps its patient's identifiers, so they can't be removed. The **PHI Masking** card lists them, locked, under **Built-in FHIR Paths**.
+These paths are masked in every FHIR message, JSON or XML, and every CDA document (C-CDA included), whatever the policy says. They are the places a FHIR resource or CDA document keeps its patient's identifiers, so they can't be removed. The **PHI Masking** card lists them, locked, under **Built-in FHIR and CDA Paths**.
 
 | Resource | Masked |
 | --- | --- |
@@ -53,11 +53,12 @@ These paths are masked in every FHIR message, JSON or XML, whatever the policy s
 | `Person` | `identifier`, `name`, `telecom`, `address`, `birthDate`, `photo` |
 | `Coverage` | `identifier`, `subscriberId` (the member and subscriber numbers on an insurance card) |
 | Any resource (`*`) | `subject.display`, `patient.display`, `beneficiary.display`, `subscriber.display` (a reference's display text is usually the patient's name) · `text.div` (the narrative repeats what the resource holds) |
+| `ClinicalDocument` (CDA) | `recordTarget` (the whole patient: identifiers, name, address, telecom, birth time, guardian) · `participant` and `informant` (next of kin, emergency contacts, the insurance subscriber) · `componentOf.encompassingEncounter.id` (the visit number) · each section's narrative `text`, in sections and the sections nested inside them |
 
-The built-in paths only apply inside FHIR resources. JSON and XML that isn't FHIR, such as an API's own response format, is not masked by them. Add key names or `$` paths for those.
+The built-in paths only apply inside FHIR resources and CDA documents. Other JSON and XML, such as an API's own response format, is not masked by them. Add key names or `$` paths for those.
 
 :::note[No PHI masking rule matches]
-A message that no rule matches is shown in full. This is most often JSON that isn't FHIR and that no key name or path in the policy covers. In the resubmit window this is called out: *No PHI masking rule matches this message, so nothing in it is hidden.*
+A message that no rule matches is shown in full. This is most often JSON or XML that isn't FHIR or CDA and that no key name or path in the policy covers. In the resubmit window this is called out: *No PHI masking rule matches this message, so nothing in it is hidden.*
 :::
 
 ### The defaults

@@ -28,6 +28,8 @@ The first two are all you need for a normal activation. See [License ID and Lice
 
 See [Capacity and Expiry](capacity-and-expiry.md) for how each behaves when you reach it.
 
+A license can also carry **features** that unlock optional capabilities, such as High Availability and AI clients. The **Features** list on the License tab shows each one as **Included** or **Not included**, or **Unknown** while the Grid cannot read the license.
+
 A license does not restrict which node types you can use, how many projects or users you create, or which broker or database you connect to.
 
 ## License states

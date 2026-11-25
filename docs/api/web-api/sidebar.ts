@@ -738,6 +738,18 @@ const sidebar: SidebarsConfig = {
         },
         {
           type: "doc",
+          id: "api/web-api/search-scripting-api-api-scripting-api-search-get",
+          label: "Search the scripting API reference",
+          className: "api-method get",
+        },
+        {
+          type: "doc",
+          id: "api/web-api/get-scripting-api-function-api-scripting-api-function-name-get",
+          label: "Get one scripting API entry",
+          className: "api-method get",
+        },
+        {
+          type: "doc",
           id: "api/web-api/get-node-schema-api-get-node-schema-get",
           label: "Get a node's parsed grammar schemas",
           className: "api-method get",
@@ -1074,6 +1086,12 @@ const sidebar: SidebarsConfig = {
         },
         {
           type: "doc",
+          id: "api/web-api/get-schema-definition-api-get-schema-definition-get",
+          label: "Look up one definition in a standard catalog",
+          className: "api-method get",
+        },
+        {
+          type: "doc",
           id: "api/web-api/import-schema-message-api-import-schema-message-post",
           label: "Import a standard message into a schema",
           className: "api-method post",
@@ -1332,6 +1350,18 @@ const sidebar: SidebarsConfig = {
         },
         {
           type: "doc",
+          id: "api/web-api/get-mcp-settings-route-api-mcp-settings-get",
+          label: "Get AI client (MCP) settings",
+          className: "api-method get",
+        },
+        {
+          type: "doc",
+          id: "api/web-api/update-mcp-settings-api-mcp-settings-put",
+          label: "Update AI client (MCP) settings",
+          className: "api-method put",
+        },
+        {
+          type: "doc",
           id: "api/web-api/get-phi-masking-settings-route-api-phi-masking-settings-get",
           label: "Get PHI masking settings",
           className: "api-method get",
@@ -1431,6 +1461,24 @@ const sidebar: SidebarsConfig = {
           id: "api/web-api/test-user-ssh-connection-api-test-user-ssh-connection-name-post",
           label: "Test a user's SSH key against a git server",
           className: "api-method post",
+        },
+        {
+          type: "doc",
+          id: "api/web-api/list-api-tokens-api-api-tokens-get",
+          label: "List API tokens",
+          className: "api-method get",
+        },
+        {
+          type: "doc",
+          id: "api/web-api/create-api-token-api-api-tokens-post",
+          label: "Create an API token",
+          className: "api-method post",
+        },
+        {
+          type: "doc",
+          id: "api/web-api/revoke-api-token-api-api-tokens-token-id-delete",
+          label: "Revoke an API token",
+          className: "api-method delete",
         },
         {
           type: "doc",

@@ -26,7 +26,7 @@ Open **Settings → License**. With the right license in place the page shows:
 | On the License page | Value |
 | --- | --- |
 | License type | **Enterprise** |
-| Features | **HA** listed among the licensed features |
+| Features | **High Availability** marked **Included** |
 
 That is the confirmation to look for before you try to turn HA on. The **High Availability** page also checks it for you: one of its readiness checks is that the license includes HA, and it reports plainly whether it does. See [Using the HA Settings](ha-settings.md#clear-the-readiness-checks).
 
