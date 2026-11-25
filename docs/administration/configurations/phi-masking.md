@@ -23,7 +23,6 @@ The masking happens on the server: a user without **Unredact PHI** never receive
 | **Logs**: Download | Exported masked | Exported in full |
 | **Logs**: Resubmit | Read only, masked | Reveal a message to edit it before resubmitting. A message no rule matches says so, rather than offering to reveal it |
 | **Dashboard**: a queue's message previews | Masked | Shown in full |
-| **AI assistant** | Always masked, for everyone. See [AI Policy and Limits](../../ai-assistant/setup/policy-and-limits.md) | Always masked |
 
 Masked values are replaced with `██████`. A message that still contains that character is refused for resubmission, so a masked view can never be published back onto a queue.
 
