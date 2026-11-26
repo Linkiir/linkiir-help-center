@@ -11,7 +11,7 @@ There are two ways to move a project, and they answer different questions.
 | Method | Use when | Keeps history | Stays linked |
 | --- | --- | --- | --- |
 | **Zip bundle** | The two grids cannot reach each other, or you want a point-in-time copy | No | No |
-| **Git remote** | Both grids can reach a shared repository | Yes, every commit | Yes, push and pull |
+| **Git remote** | Both grids can reach a shared repository, or you carry a folder between them | Yes, every commit | Yes, push and pull |
 
 A bundle is a file you can email, attach to a change ticket, or archive with a release. A remote is a live link: the project on the target grid stays connected to the same repository, so you can pull later updates instead of importing again.
 
@@ -101,19 +101,19 @@ Project names, unlike identifiers, must be unique on the grid, ignoring case. A 
 
 ## Import a project from a Git remote
 
-Use this when the project lives in a repository both grids can reach. The clone becomes this grid's copy of the project and stays linked to the remote, so **Push** and **Pull** work immediately.
+Use this when the project lives in a repository both grids can reach, or in a folder carried from one grid to the other. The clone becomes this grid's copy of the project and stays linked to the remote, so **Push** and **Pull** work immediately.
 
 ### Prerequisites
 
-- The repository URL must be SSH — `git@host:path` or `ssh://host/path`. HTTPS URLs are not accepted.
-- Your own user account needs an SSH key. An administrator sets it in **Settings → Users**, on your user, in **SSH private key path**. Push, pull, and remote import all authenticate as whoever triggers them, using that key — there is no shared project-level key.
+- The remote is an SSH URL — `git@host:path` or `ssh://host/path` — or the absolute path of a folder on this server. HTTPS URLs are not accepted.
+- For an SSH URL, your own user account needs an SSH key. An administrator sets it in **Settings → Users**, on your user, in **SSH private key path**. Push, pull, and remote import all authenticate as whoever triggers them, using that key — there is no shared project-level key. A folder needs no key.
 
 ### Steps
 
 1. Open **Integrations** and select the **Projects** tab.
 2. Click **Add Project**.
 3. Select the **From remote** tab.
-4. Enter the **Remote SSH URL**, for example `git@github.com:org/patient-administration.git`.
+4. Enter the **Remote SSH URL or folder**, for example `git@github.com:org/patient-administration.git` or `/mnt/usb/patient-administration`.
 5. Optionally type a **Name**. Leave it blank to keep the name in the repository.
 6. Click **Import project**.
 
@@ -125,18 +125,30 @@ On the grid that owns the project:
 
 1. Open the project and go to the **Git** tab.
 2. Click **Configure remote**.
-3. Enter the **Remote SSH URL** and save.
+3. Enter the **Remote SSH URL or folder** and save.
 4. Use the **Push to remote** button in the popout's header.
 
 The target repository must be empty — the project's history is pushed into it.
+
+### Moving a project on a drive
+
+For grids with no route to a git server, use a folder as the remote:
+
+1. On the grid that owns the project, mount the drive and create an empty folder on it.
+2. In the project's **Git** tab, click **Configure remote**, enter the folder's absolute path, and save. The grid creates a repository in the folder.
+3. Click **Push to remote**.
+4. Take the drive to the other grid, mount it, and import the project from the same folder with **Add Project → From remote**.
+
+Both grids stay linked to the folder. To move later changes, push on one grid and pull on the other while the drive is mounted at the same path.
 
 ### If a remote import is refused
 
 | Message | What to do |
 | --- | --- |
 | No SSH key is configured for your user | Have an administrator set **SSH private key path** on your user in **Settings → Users**. |
-| Remote URL must be an SSH URL | Use the `git@…` form of the URL, not `https://`. |
-| Could not clone that repository | Check the URL, and that your key has access to it. |
+| Remote must be an SSH URL … or the absolute path of a folder | Use the `git@…` form of the URL, not `https://`, or a full folder path. |
+| That folder is inside the grid's own working directory | Use a folder outside it, such as a mounted share or removable drive. |
+| Could not clone that repository | Check the URL, and that your key has access to it. For a folder, check the drive is mounted at that path. |
 | That repository doesn't hold a Linkiir project | The repository is not a pushed Linkiir project. |
 | That project is already on this grid | Pull it from its **Git** tab instead of importing a second copy. |
 | A project named '…' already exists. Give the import a different name. | Another project on this grid already has that name. Type a different **Name** and import again. |

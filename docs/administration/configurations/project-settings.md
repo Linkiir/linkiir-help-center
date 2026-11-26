@@ -243,7 +243,7 @@ Above the history, the tab says which remote the project is linked to, or **Loca
 
 | Action | Does |
 | --- | --- |
-| **Configure remote** | Sets the **Remote SSH URL** this project pushes to and pulls from |
+| **Configure remote** | Sets the **Remote SSH URL or folder** this project pushes to and pulls from |
 | Refresh icon | Re-reads the history |
 
 **Export project**, in the popout's header, downloads the project as a `.zip` bundle another installation can import. See [Import and Export](../deployment/import-export.md).
@@ -252,7 +252,12 @@ Above the history, the tab says which remote the project is linked to, or **Loca
 
 Both authenticate as whoever clicks them, using the **SSH private key path** set on that user in **Settings → Users**. There is no shared project key, which means a user without a key configured cannot push or pull.
 
-The remote must be SSH — `git@host:path` or `ssh://host/path`. HTTPS URLs are not accepted. When you first configure a remote it must point at an empty repository, because the project's history is pushed into it.
+The remote is either:
+
+- An SSH URL — `git@host:path` or `ssh://host/path`. HTTPS URLs are not accepted.
+- The absolute path of a folder on the server, such as `/mnt/usb/patient-administration` or `D:\exports\patient-administration`. Use this when the grid cannot reach a git server: point it at a mounted share or a removable drive. The folder must already exist and be empty, and the grid creates a repository in it. It cannot be inside the grid's own working directory. Push and pull through a folder need no SSH key, but the folder has to be mounted at the same path whenever you use them.
+
+When you first configure a remote it must point at an empty repository, because the project's history is pushed into it.
 
 See [Import and Export](../deployment/import-export.md) for moving projects between installations.
 
