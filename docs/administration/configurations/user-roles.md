@@ -107,7 +107,7 @@ Instance-wide settings. Nothing here grants access to projects, logs, or the Bui
 | --- | --- |
 | **Manage users** | Create and delete users, and assign roles to them |
 | **Manage roles** | Create, edit, and delete roles and their permissions |
-| **Security settings** | Session timeouts and password policy, and the PHI masking policy (which also needs **Unredact PHI**) |
+| **Security settings** | Session timeouts and password policy, which server folders the file browser may open, and the PHI masking policy (which also needs **Unredact PHI**) |
 | **Server settings** | Instance label, port, and TLS certificates |
 | **Database settings** | The instance's database connection |
 | **Environment variables** | Instance-wide environment variables |
@@ -120,6 +120,8 @@ Instance-wide settings. Nothing here grants access to projects, logs, or the Bui
 | **Manage catalogs** | Subscribe to, update, and publish catalogs of adapter nodes and libraries |
 | **Manage code lists** | Import and delete the official code lists used while building maps. See [Code Lists](code-lists.md). Searching and checking codes against a list needs only a scripting permission |
 | **Manage external authentication** | Configure LDAP, OpenID Connect, or SAML sign-in, and clean up external users. See [External Authentication](../external-auth/index.md). |
+
+**Browsing the server's folders takes a permission that saves a path.** The **Browse** button beside a file path field opens the Linkiir server's own disk, so it needs one of **Edit config values**, **Server settings**, **HTTP server settings**, **Database settings**, **Backup settings**, **Manage catalogs** or **Manage users**. Without one, the button is disabled and its hover text says why. Which folders it opens is set in **Settings → Instance → Security**. See [Server file browsing](../security/index.md#4-server-file-browsing).
 
 ---
 
@@ -207,7 +209,7 @@ This is how a user authenticates when pushing a project to a Git remote, pulling
 | --- | --- |
 | It is a **path** | The path to a private key file on the Linkiir server, for example `/path/to/id_rsa`. Not pasted key material. |
 | It is per user | Every push and pull authenticates as whoever triggered it. There is no shared project or admin key. |
-| A browse button is provided | It starts at `~/.ssh/id_rsa`. |
+| A browse button is provided | It opens within the folders allowed in **Settings → Instance → Security**, the Linkiir working directory unless changed, where generated keys are kept. Browsing needs a permission that saves a path (see [above](#administration)); without one, type the path or generate a key. |
 | Linkiir can create one for you | The key button beside the field generates a key pair in the user's own folder — see below. |
 
 A user with no key configured cannot push, pull, or import from a remote. They can still export and import zip bundles. Remotes must be SSH; `https://` remotes are not supported.

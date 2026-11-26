@@ -16,6 +16,7 @@ What a fresh Linkiir installation gives you, what it does not, and what to do ab
 | Stored secrets | Broker and Log DB passwords encrypted with a generated master key |
 | User passwords | Hashed individually |
 | Sessions | 15-minute idle timeout, 12-hour absolute timeout |
+| Server file browsing | The **Browse** button beside a file path field opens only the Linkiir working directory |
 
 The two things to do first: change the administrator password, and decide how the Grid will be reached.
 
@@ -89,7 +90,24 @@ Shorten the idle timeout on installations reachable beyond a trusted network, an
 
 ---
 
-## 4. Secrets
+## 4. Server file browsing
+
+Fields that hold a path on the Linkiir server, such as a File node's directories, TLS certificates, the backup SSH key or a user's SSH key, have a **Browse** button. It opens a folder browser on the server's own disk, not the disk of the computer you are using, so what it can show is decided on the server.
+
+| Control | Behaviour |
+| --- | --- |
+| Which folders it opens | Only the folders listed under **File Browser Folders** in **Settings → Instance → Security**, and everything inside them |
+| Out of the box | The Linkiir working directory |
+| No folders listed | Any folder the account Linkiir runs as can read. Only do this on a server where that account's reach is already narrow. |
+| Links and `..` | Followed to where they really lead. A link pointing out of a listed folder does not open. |
+| Who can browse | Anyone holding a permission that saves one of these fields: **Edit config values**, **Server settings**, **HTTP server settings**, **Database settings**, **Backup settings**, **Manage catalogs** or **Manage users**. Others see the button disabled. |
+| Who can change the folders | Holders of **Security settings** |
+
+Add the folders your interfaces and settings actually use, for example the inbound and outbound directories and the certificate folder, rather than clearing the list. Typing a path into a field is not limited: the setting decides what can be seen from the browser, not which paths a node or setting may use.
+
+---
+
+## 5. Secrets
 
 Linkiir generates a master encryption key at install time and uses it to encrypt the broker and Log DB passwords it stores, so they are never written in clear.
 
@@ -135,7 +153,7 @@ Give Linkiir its own named accounts for the broker and the database, with the na
 
 ---
 
-## 5. Patient data and logs
+## 6. Patient data and logs
 
 Linkiir archives message payloads deliberately, in the Log DB, so you can trace and replay messages. That is the controlled place for them. The risk is payload content leaking into places that are not controlled.
 
@@ -163,7 +181,7 @@ Search reaches message content, not only the summary line. While the Logs page s
 
 ---
 
-## 6. Message payload encryption
+## 7. Message payload encryption
 
 :::info[Not available]
 Linkiir does not encrypt message payloads at the application level before they enter the queue. Payloads sit in the broker in the form the interface produced.
@@ -302,6 +320,7 @@ The **Activity** button shows the last 30 days to keep the view quick. That is a
 | Secrets in the Variables tab with **Secret** ticked, not in scripts | No secrets in any `.lua` file |
 | Samples are synthetic | No real identifiers in any sample |
 | Session timeouts suit your exposure | Reviewed rather than left at defaults |
+| Server file browsing limited | **File Browser Folders** lists only the folders interfaces and settings use |
 | Log DB retention and access reviewed | **Log Retention Days** set from policy rather than left unlimited, access restricted |
 | Audit trail reviewed | **Log Retention Days** covers your audit period, and an auditor role holding **View log messages** exists |
 | External authentication tested, if used | A test user signs in and gets the expected roles, and `admin` still signs in with the local form — see [External Authentication](../external-auth/index.md) |

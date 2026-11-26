@@ -1708,6 +1708,18 @@ const sidebar: SidebarsConfig = {
           label: "Browse a server-side directory",
           className: "api-method get",
         },
+        {
+          type: "doc",
+          id: "api/web-api/get-file-browser-settings-route-api-file-browser-settings-get",
+          label: "Get file browser settings",
+          className: "api-method get",
+        },
+        {
+          type: "doc",
+          id: "api/web-api/update-file-browser-settings-api-file-browser-settings-put",
+          label: "Update file browser settings",
+          className: "api-method put",
+        },
       ],
     },
     {
