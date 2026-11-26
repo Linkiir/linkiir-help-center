@@ -64,6 +64,34 @@ If it reports that the verb is implemented by the platform installer, treat back
 The Linkiir encryption key is never committed to the instance repository, so it is not pushed to the backup remote and does not come back with a restore. Keep a copy of it separately, somewhere secure. To restore encrypted values — stored passwords and secrets — on another grid, set the original key on that grid; without it they must be re-entered.
 :::
 
+## Undoing one settings change
+
+**Settings → Instance → History** lists every change saved to the instance's settings, users and roles, newest first. Open a change to see what it changed, file by file. Some kinds of change can also be undone from there with **Undo this change**:
+
+- roles: created, changed or deleted
+- notification rules, and the notification settings (except the SMTP password)
+- log retention and archiver tuning (not a change that moved the log database)
+- software update settings
+- backup settings
+- AI client (MCP) settings
+
+An undo saves the settings the change made back to what they were before it, the same way as changing them by hand, so the same checks apply. For example, a role created by the change can't be removed while a user still holds it, and a backup repository coming back must still be empty. Anything else changed since is left as it is. When a setting the change made has been changed again since, the undo is refused and says which setting. The undo is a change of its own: it appears at the top of the history, and the change it undid is marked **Undone**.
+
+Undoing a change needs the permission that changing that setting needs, such as **Manage roles** for a role.
+
+Other changes can't be undone, and the button says why:
+
+- **Projects, templates and catalogs.** The history holds only the entry that names them. Their files live in their own repositories, so undoing the entry would leave it out of step with what's on disk.
+- **Users.** A user's settings carry their password, SSH key and access, which are never put back as a side effect of an undo.
+- **Automatic commits.** These pick up changes made outside the Grid's own screens, such as a hand-edited file, so there's no telling what they were.
+- **Other settings.** These include server, security, HTTP server, database and licence settings.
+
+To put the whole instance back to an earlier state, use **Restore from Remote** instead (see [Backing up to a git remote](#backing-up-to-a-git-remote)).
+
+:::note[Deleting a role also removes it from projects]
+Undoing the deletion of a role brings the role back with its permissions, but not on the projects it was a collaborator on. Add it to those projects again.
+:::
+
 ## Backing up a project rather than an installation
 
 Exporting a project produces a portable bundle of one project's content. It is useful, and it is not a backup of the installation: it carries no users, roles, broker settings, Log DB settings, license, or message history, and it deliberately blanks secret credential values.

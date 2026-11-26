@@ -1338,6 +1338,12 @@ const sidebar: SidebarsConfig = {
         },
         {
           type: "doc",
+          id: "api/web-api/undo-instance-change-api-undo-instance-change-post",
+          label: "Undo one change from the instance history",
+          className: "api-method post",
+        },
+        {
+          type: "doc",
           id: "api/web-api/get-security-settings-route-api-security-settings-get",
           label: "Get session security settings",
           className: "api-method get",
