@@ -234,7 +234,7 @@ Points worth knowing before you use it:
 
 ### Edit a user
 
-**Edit** opens the account under a strip showing its name, the username it signs in as, whether it is **Local** or **External**, and its status. The username cannot change, so it is shown there rather than as a field. Below are the same four groups as **Add User**: **Profile**, **Roles**, **Git access** and **Password**. Without **Manage users**, the role pills on your own account are locked.
+**Edit** opens the account under a strip showing its name, the username it signs in as, whether it is **Local** or **External**, and its status. The username cannot change, so it is shown there rather than as a field. Below are the same four groups as the **Add user** form: **Profile**, **Roles**, **Git access** and **Password**. Without **Manage users**, the role pills on your own account are locked.
 
 ### Change a password
 

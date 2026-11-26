@@ -166,7 +166,7 @@ A template captures a configured node so the next one like it starts from the sa
 
 The whole node is captured — every script it has and the library versions it pins, not just its entry-point script. A node built from an adapter carries several modules and a library dependency, and a template holding only one file could not run.
 
-**Sample messages** are the one part you choose, and they are left out by default. Every other file in a node is something an author wrote; a sample is a message captured to test against, which on a live grid is real traffic. Turn **Sample Messages** on only when the samples are safe to travel — a template can be reused by a colleague, copied into another project, or promoted into a catalog and shipped to customers.
+**Sample messages** are the one part you choose, and they are left out by default. Every other file in a node is something an author wrote; a sample is a message captured to test against, which on a live grid is real traffic. Turn **Sample messages** on only when the samples are safe to travel — a template can be reused by a colleague, copied into another project, or promoted into a catalog and shipped to customers.
 
 Files that came from a pinned library are deliberately not copied. Those belong to the pin, and are restored from the version the template names — carrying frozen copies would mean a template that kept shipping a library's old code after its pin had moved on.
 

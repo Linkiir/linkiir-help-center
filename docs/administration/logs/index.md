@@ -278,7 +278,7 @@ The button is greyed out, with a tooltip explaining why, when:
 
 Resubmitting also needs collaboration on each record's project — records from a project you are not on are skipped and reported.
 
-**Resubmit** opens the **Resubmit Messages** window. Its top part says where the messages go. Below it is the list of messages, which scrolls on its own so the destination stays in view.
+**Resubmit** opens the **Resubmit messages** window. Its top part says where the messages go. Below it is the list of messages, which scrolls on its own so the destination stays in view.
 
 ### Choosing where it goes
 
