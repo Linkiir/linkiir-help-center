@@ -13,11 +13,11 @@ For administrators. AI clients need three things: the licence feature, the endpo
 
 ## 1. Licence
 
-The endpoint needs a licence that includes the **AI** feature. Without it, the **AI Clients (MCP)** card and the token section don't appear, the endpoint answers *404 Not Found*, and existing tokens stop working until the feature is back. **Settings → License** shows whether you have it: **AI Clients** is marked **Included** under **Features**. Contact Linkiir to add the feature to your licence.
+The endpoint needs a licence that includes the **AI** feature. Without it, the **AI Clients** settings tab and the token section don't appear, the endpoint answers *404 Not Found*, and existing tokens stop working until the feature is back. **Settings → License** shows whether you have it: **AI Clients** is marked **Included** under **Features**. Contact Linkiir to add the feature to your licence.
 
 ## 2. Turn the endpoint on
 
-Open **Settings → Instance → AI Clients (MCP)** and click **Edit**. This needs the **Security settings** permission.
+Open **Settings → AI Clients** (under **Access**) and click **Edit** on the **MCP** card. This needs the **Security settings** permission.
 
 | Setting | What it does |
 | --- | --- |

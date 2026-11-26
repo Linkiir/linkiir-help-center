@@ -107,7 +107,7 @@ Instance-wide settings. Nothing here grants access to projects, logs, or the Bui
 | --- | --- |
 | **Manage users** | Create and delete users, and assign roles to them |
 | **Manage roles** | Create, edit, and delete roles and their permissions |
-| **Security settings** | Session timeouts and password policy, which server folders the file browser may open, and the PHI masking policy (which also needs **Unredact PHI**) |
+| **Security settings** | Session timeouts and password policy, which server folders the file browser may open, the PHI masking policy (which also needs **Unredact PHI**), and whether AI clients may connect (**Settings → AI Clients**) |
 | **Server settings** | Instance label, port, and TLS certificates |
 | **Database settings** | The instance's database connection |
 | **Environment variables** | Instance-wide environment variables |

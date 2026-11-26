@@ -27,7 +27,7 @@ Linkiir splits configuration between the installation and the individual project
 | **Project** | The project popout | Variables, credentials, node templates, libraries, Git remote |
 | **Node** | The node's configuration in the Workflow Builder | Route paths, listen ports, directories, hosts, intervals |
 
-The **Settings** tabs are **About**, **License**, **Database**, **Environment**, **Logging**, **Notifications**, **Catalogs**, **Code lists**, **Roles**, **Users**, **Http Server**, **Instance**, and **Security**. Each is described below.
+The **Settings** tabs are **About**, **License**, **Database**, **Environment**, **Logging**, **Notifications**, **Catalogs**, **Code lists**, **Roles**, **Users**, **Http Server**, **Instance**, **Security**, and **AI Clients**. Each is described below.
 
 Keep secrets out of project source. Back up configuration and the master encryption key together.
 
@@ -158,3 +158,7 @@ How long sign-ins last, which server folders the file browser may open, and what
 | Sessions | **Idle Timeout** and **Max Session Length**, in minutes. See [Sessions](../security/index.md#3-sessions). |
 | File Browser | The folders the **Browse** button beside a file path field may open. See [Server file browsing](../security/index.md#4-server-file-browsing). |
 | PHI Masking | Which HL7 v2 fields, JSON keys, XML elements and FHIR paths are masked. Masked PHI is sent unless a user with **Unredact PHI** requests unmasked content. See [PHI Masking](phi-masking.md). |
+
+### AI Clients
+
+Whether AI agents such as Claude Code, Cursor or VS Code may connect to this Grid over the Model Context Protocol, which kinds of access token users may create, whether agents see message content, token lifetimes and call limits, and the endpoint address to give users. Shown only when the licence includes the **AI** feature. Needs the **Security settings** permission. See [Set up AI clients](../../ai-clients/setup.md).

@@ -9,7 +9,7 @@ keywords: [MCP troubleshooting, 401, 403, 404, 429, https_required, invalid_toke
 
 | What the client reports | Why | What to do |
 | --- | --- | --- |
-| **404 Not Found** at `/mcp` | AI clients are off, or the licence lacks the AI feature | An administrator turns on **Allow AI clients** in **Settings → Instance → AI Clients (MCP)**. If the card isn't there, the licence needs the AI feature |
+| **404 Not Found** at `/mcp` | AI clients are off, or the licence lacks the AI feature | An administrator turns on **Allow AI clients** in **Settings → AI Clients**. If the tab isn't there, the licence needs the AI feature |
 | **401**, *invalid_token*: missing, malformed, unknown, expired or revoked token | The header isn't `Authorization: Bearer lkp_…`, or the token expired or was revoked | Check the client's configuration; create a new token on the **Users** tab |
 | **401**: *the token's owner is disabled* / *no longer exists* | The account was disabled or deleted, which also revoked its tokens | An administrator re-enables the account; then create a new token |
 | **401**: *must change their Linkiir password* | A password reset is pending | Sign in to Linkiir and change your password |

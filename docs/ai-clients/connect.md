@@ -23,7 +23,7 @@ Treat the token like a password: anyone who has it can act as you, within its ac
 
 ## 2. Add Linkiir to your client
 
-Replace `https://grid.example.com` with your Grid's address and `lkp_…` with your token. Your Grid's address is shown in **Settings → Instance → AI Clients (MCP)**.
+Replace `https://grid.example.com` with your Grid's address and `lkp_…` with your token. Your Grid's address is shown in **Settings → AI Clients**.
 
 ### Claude Code
 
