@@ -79,8 +79,8 @@ Where a partner API requires mutual TLS, a script can present a client certifica
 
 | Timeout | Default | Configure in |
 | --- | --- | --- |
-| Idle | 15 minutes | **Settings → Instance** |
-| Absolute | 12 hours | **Settings → Instance** |
+| Idle | 15 minutes | **Settings → Security → Sessions** |
+| Absolute | 12 hours | **Settings → Security → Sessions** |
 
 Background polling the Grid performs on its own does not count as activity, so an unattended tab still times out.
 
@@ -96,7 +96,7 @@ Fields that hold a path on the Linkiir server, such as a File node's directories
 
 | Control | Behaviour |
 | --- | --- |
-| Which folders it opens | Only the folders listed under **File Browser Folders** in **Settings → Instance → Security**, and everything inside them |
+| Which folders it opens | Only the folders listed in **Settings → Security → File Browser**, and everything inside them |
 | Out of the box | The Linkiir working directory |
 | No folders listed | Any folder the account Linkiir runs as can read. Only do this on a server where that account's reach is already narrow. |
 | Links and `..` | Followed to where they really lead. A link pointing out of a listed folder does not open. |
@@ -175,7 +175,7 @@ The same boundary applies when you raise a support ticket: payloads belong in yo
 
 Set the retention your organisation's policy requires: **Log Retention Days** under **Settings → Logging** purges records past that age daily, payloads included. A fresh installation keeps everything until you set it. See [Log Retention and Purge](../configurations/log-retention-purge.md).
 
-Restrict who can view payloads and perform replays. Note that the permission model is coarse: **View log messages** covers reading message history including payloads, and there is no separate permission for payload access — what *is* separate is **Unredact PHI**, which is what turns a masked payload (HL7 v2, FHIR, or other JSON and XML) into readable patient data and what a message must be revealed under before it can be edited for a resubmission. The masking is applied on the server, to payloads, the log list, exports and queue previews alike: masked PHI is sent unless a user with **Unredact PHI** requests unmasked content (the **PHI** buttons on the Logs page and in a node's queue window, or **Include PHI** on a download), and **Settings → Instance → PHI Masking** decides which fields and paths it covers. Where a stricter split than that matters, separate environments rather than relying on roles within one. See [Log Search and Message History](../logs/index.md) and [PHI Masking](../configurations/phi-masking.md).
+Restrict who can view payloads and perform replays. Note that the permission model is coarse: **View log messages** covers reading message history including payloads, and there is no separate permission for payload access — what *is* separate is **Unredact PHI**, which is what turns a masked payload (HL7 v2, FHIR, or other JSON and XML) into readable patient data and what a message must be revealed under before it can be edited for a resubmission. The masking is applied on the server, to payloads, the log list, exports and queue previews alike: masked PHI is sent unless a user with **Unredact PHI** requests unmasked content (the **PHI** buttons on the Logs page and in a node's queue window, or **Include PHI** on a download), and **Settings → Security → PHI Masking** decides which fields and paths it covers. Where a stricter split than that matters, separate environments rather than relying on roles within one. See [Log Search and Message History](../logs/index.md) and [PHI Masking](../configurations/phi-masking.md).
 
 Search reaches message content, not only the summary line. While the Logs page shows masked content, a message only matches on what is shown masked, so searching for a patient's name doesn't reveal which messages are about them; each such search is recorded as a system event. This is always the case for an account without **Unredact PHI**. An account with it searches the unmasked content once it shows PHI.
 
@@ -320,7 +320,7 @@ The **Activity** button shows the last 30 days to keep the view quick. That is a
 | Secrets in the Variables tab with **Secret** ticked, not in scripts | No secrets in any `.lua` file |
 | Samples are synthetic | No real identifiers in any sample |
 | Session timeouts suit your exposure | Reviewed rather than left at defaults |
-| Server file browsing limited | **File Browser Folders** lists only the folders interfaces and settings use |
+| Server file browsing limited | **Settings → Security → File Browser** lists only the folders interfaces and settings use |
 | Log DB retention and access reviewed | **Log Retention Days** set from policy rather than left unlimited, access restricted |
 | Audit trail reviewed | **Log Retention Days** covers your audit period, and an auditor role holding **View log messages** exists |
 | External authentication tested, if used | A test user signs in and gets the expected roles, and `admin` still signs in with the local form — see [External Authentication](../external-auth/index.md) |

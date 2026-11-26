@@ -237,7 +237,7 @@ The panel opens tall enough to show a couple of records; drag its top edge to ma
 
 ## PHI on the Logs page
 
-Patient identifiers are **masked by default**: HL7 v2 fields, and values in JSON and XML (FHIR included), as **Settings → Instance → PHI Masking** sets out. The server sends every message masked; unmasked content is sent only when a user with **Unredact PHI** asks for it with one of the **PHI** buttons. There are two **PHI** buttons, and each only affects its own part of the page:
+Patient identifiers are **masked by default**: HL7 v2 fields, and values in JSON and XML (FHIR included), as **Settings → Security → PHI Masking** sets out. The server sends every message masked; unmasked content is sent only when a user with **Unredact PHI** asks for it with one of the **PHI** buttons. There are two **PHI** buttons, and each only affects its own part of the page:
 
 - **The toolbar's PHI button** covers the **Preview** column in the table. Showing PHI fetches unmasked text only for the rows on screen, once scrolling stops; a row shows its masked preview until its text arrives. It's hidden every time you open the page and stays as you set it until you reload. A preview under [Related messages](#related-messages) is shown unmasked only when that record is also on screen in the table; the others stay masked. To read one of those, open it and use the inspector's **PHI** button.
 - **The inspector's PHI button** covers the message open in the inspector. Every message you open starts hidden — including when you move to the next one with the arrow keys — so showing one message's identifiers never carries over to another.

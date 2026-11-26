@@ -27,7 +27,7 @@ Linkiir splits configuration between the installation and the individual project
 | **Project** | The project popout | Variables, credentials, node templates, libraries, Git remote |
 | **Node** | The node's configuration in the Workflow Builder | Route paths, listen ports, directories, hosts, intervals |
 
-The **Settings** tabs are **About**, **License**, **Database**, **Environment**, **Logging**, **Notifications**, **Catalogs**, **Code lists**, **Roles**, **Users**, **Http Server**, and **Instance**. Each is described below.
+The **Settings** tabs are **About**, **License**, **Database**, **Environment**, **Logging**, **Notifications**, **Catalogs**, **Code lists**, **Roles**, **Users**, **Http Server**, **Instance**, and **Security**. Each is described below.
 
 Keep secrets out of project source. Back up configuration and the master encryption key together.
 
@@ -145,7 +145,16 @@ Displays the instance identifier and the working directory path. Used for suppor
 | --- | --- |
 | Instance ID | A unique identifier for this Linkiir installation. |
 | Working Directory | Filesystem path where settings, state, and project data are stored. |
-| PHI Masking | Which HL7 v2 fields, JSON keys, XML elements and FHIR paths are masked. Masked PHI is sent unless a user with **Unredact PHI** requests unmasked content. See [PHI Masking](phi-masking.md). |
 | Backup Settings | Configure automated instance backup (remote Git). |
 
 See [Backup and Restore](../backup-restore/index.md) for backup configuration details.
+
+### Security
+
+How long sign-ins last, which server folders the file browser may open, and what is masked in message content. Needs the **Security settings** permission; editing PHI masking also needs **Unredact PHI**.
+
+| Card | Description |
+| --- | --- |
+| Sessions | **Idle Timeout** and **Max Session Length**, in minutes. See [Sessions](../security/index.md#3-sessions). |
+| File Browser | The folders the **Browse** button beside a file path field may open. See [Server file browsing](../security/index.md#4-server-file-browsing). |
+| PHI Masking | Which HL7 v2 fields, JSON keys, XML elements and FHIR paths are masked. Masked PHI is sent unless a user with **Unredact PHI** requests unmasked content. See [PHI Masking](phi-masking.md). |

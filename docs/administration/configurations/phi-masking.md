@@ -1,12 +1,12 @@
 ---
 title: PHI Masking
-description: Choose which HL7 v2 fields, JSON keys, XML elements and FHIR and CDA paths are masked in the message content Linkiir sends, in Settings → Instance → PHI Masking.
+description: Choose which HL7 v2 fields, JSON keys, XML elements and FHIR and CDA paths are masked in the message content Linkiir sends, in Settings → Security → PHI Masking.
 keywords: [PHI, masking, redaction, unredact, hide PHI, HL7, FHIR, CDA, C-CDA, JSON, XML, log search]
 ---
 
 # PHI Masking
 
-Message payloads carry patient identifiers. Linkiir masks them in every message it sends, and **Settings → Instance → PHI Masking** decides what counts as an identifier.
+Message payloads carry patient identifiers. Linkiir masks them in every message it sends, and **Settings → Security → PHI Masking** decides what counts as an identifier.
 
 The masking happens on the server, for everyone. **Masked PHI is sent unless a user with the Unredact PHI permission requests unmasked content**, for example by showing PHI on the Logs page. A user without **Unredact PHI** never receives the masked values at all, whatever page or API they read the message through, and a user with it receives them only for what they asked to see.
 
@@ -94,7 +94,7 @@ A path steps through arrays and repeated elements on its own: `Patient.name` mas
 
 ## Editing the policy
 
-1. Open **Settings → Instance** and select **Edit** on the **PHI Masking** card.
+1. Open **Settings → Security** and select **Edit** on the **PHI Masking** card.
 2. Change the rows:
    - **HL7v2 Fields**: one row per segment, with its field numbers separated by commas. **Add segment** adds a row.
    - **JSON & XML Key Names**: one key name per line.
