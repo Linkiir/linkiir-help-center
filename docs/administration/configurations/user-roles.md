@@ -184,7 +184,7 @@ Withhold the Scripting and Node Configuration groups from operational roles. The
 5. Under **Password**, set a **Password**, and re-type it in **Confirm password**. A checklist under the fields ticks off the [password rules](#password-rules) as you type. **Save** stays unavailable until the password meets them all and the two match.
 6. Click **Save**.
 
-The username is the login identifier and cannot be changed afterwards. A new account is created needing a password change, so the password you set is replaced by the user at their first login.
+The username is the login identifier and cannot be changed afterwards. A new account is created needing a password change, so the password you set is replaced by the user at their first login. After that change they are shown the [new-user tour](../../getting-started/first-login.md#the-new-user-tour).
 
 Commits are attributed to the **Name** and **Email address** on the account: every git commit Linkiir makes carries the identity of the user who triggered it. With no email address on record it falls back to `username@linkiir.local`. There is no instance-wide git identity.
 
@@ -248,7 +248,7 @@ An administrator resets someone else's password the same way, without knowing th
 
 ### External users
 
-When [External Authentication](../external-auth/index.md) is set up, people who sign in through Active Directory, Entra ID, or Okta get an account automatically at their first sign-in. They are marked **External** in the list, and their row offers **View** instead of **Edit**.
+When [External Authentication](../external-auth/index.md) is set up, people who sign in through Active Directory, Entra ID, or Okta get an account automatically at their first sign-in, and are shown the [new-user tour](../../getting-started/first-login.md#the-new-user-tour). They are marked **External** in the list, and their row offers **View** instead of **Edit**.
 
 Their name, email address, and roles come from the identity provider and are read-only here: their roles are replaced from their IdP groups at every sign-in, so change group membership in the IdP rather than in Linkiir. You can still add them to projects as collaborators, and deleting one is harmless — their next sign-in creates the account again.
 

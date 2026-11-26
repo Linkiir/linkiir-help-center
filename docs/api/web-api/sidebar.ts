@@ -1746,6 +1746,12 @@ const sidebar: SidebarsConfig = {
         },
         {
           type: "doc",
+          id: "api/web-api/set-guide-completed-api-current-user-guide-post",
+          label: "Record whether the current user has completed the new-user guide",
+          className: "api-method post",
+        },
+        {
+          type: "doc",
           id: "api/web-api/change-password-api-change-password-post",
           label: "Change the current user's password",
           className: "api-method post",

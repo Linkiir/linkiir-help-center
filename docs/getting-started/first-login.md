@@ -50,6 +50,29 @@ Linkiir binds to `127.0.0.1` on a fresh install. Complete this password change b
 
 ---
 
+## The new-user tour
+
+Once the password is set, a short tour of the Grid opens over the dashboard. Each step dims the page except the part it describes, and the tour moves from page to page: the sidebar, **Dashboard**, **Integrations**, **Builder**, **Scripting**, **Logs**, **Settings**, the system status line, **API Docs**, and the account menu. Steps for pages your roles don't open are left out.
+
+| To | Do this |
+| --- | --- |
+| Move through it | **Next** and **Back**, or the right and left arrow keys |
+| Finish it | **Finish**, on the last step |
+| Leave it for now | **Skip**, the close button, or Esc. It opens again at your next sign-in. |
+| Leave it for good | Tick **Do not show again**, then **Skip** |
+
+Finishing, or skipping with **Do not show again**, is saved on your account, so the tour stays closed in every browser. To take it again, open the account menu (your initials, top right) and choose **Take the tour**.
+
+Who sees it:
+
+- every account created with **Add User** in **Settings → Users**, after its first password change
+- every [external user](../administration/external-auth/index.md), at their first sign-in
+- the `admin` account on a fresh installation
+
+Accounts that existed before your Grid was upgraded to a version with the tour aren't shown it, but can open it from the account menu.
+
+---
+
 ## Recover a lost admin password
 
 If the `admin` password is lost and no other administrator can reset it from **Settings → Users**, reset it from the command line on the server:
