@@ -61,7 +61,7 @@ These act on running interfaces, the shared project and other systems, with your
 
 | Tool | What it does |
 | --- | --- |
-| `node_start` / `node_stop` / `node_restart` | Start, stop or restart a node. Stopping is always graceful; messages wait in the queue |
+| `node_start` / `node_stop` / `node_restart` | Start, stop or restart a node, or up to 20 nodes of one workflow in a single call. Stopping is always graceful; messages wait in the queue |
 | `workflow_start` / `workflow_stop` / `workflow_restart` | The same for every node of a workflow |
 | `git_commit` | Commit exactly the files named, from your development copy to the shared project. A running node picks a commit up when restarted |
 | `node_set_run_commit` | Make a node run a given commit (a rollback), or the newest again |
