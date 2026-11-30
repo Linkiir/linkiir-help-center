@@ -606,6 +606,36 @@ const sidebar: SidebarsConfig = {
         },
         {
           type: "doc",
+          id: "api/web-api/edit-node-adapter-api-edit-node-adapter-project-guid-workflow-guid-node-guid-post",
+          label: "Edit a node's catalog adapter",
+          className: "api-method post",
+        },
+        {
+          type: "doc",
+          id: "api/web-api/node-adapter-release-api-node-adapter-release-project-guid-workflow-guid-node-guid-get",
+          label: "Describe the release of a node's edited adapter",
+          className: "api-method get",
+        },
+        {
+          type: "doc",
+          id: "api/web-api/release-node-adapter-api-release-node-adapter-project-guid-workflow-guid-node-guid-post",
+          label: "Release a node's edited adapter",
+          className: "api-method post",
+        },
+        {
+          type: "doc",
+          id: "api/web-api/merge-node-adapter-api-merge-node-adapter-project-guid-workflow-guid-node-guid-post",
+          label: "Bring catalog changes into a node's edited adapter",
+          className: "api-method post",
+        },
+        {
+          type: "doc",
+          id: "api/web-api/discard-node-adapter-edits-api-discard-node-adapter-edits-project-guid-workflow-guid-node-guid-post",
+          label: "Discard a node's unreleased adapter edits",
+          className: "api-method post",
+        },
+        {
+          type: "doc",
           id: "api/web-api/create-node-template-api-create-node-template-project-guid-workflow-guid-node-guid-post",
           label: "Create a node template from an existing node",
           className: "api-method post",

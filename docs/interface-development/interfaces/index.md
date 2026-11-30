@@ -137,7 +137,7 @@ Saving:
 
 **Run from commit** pins the node to a commit. Saving a new pin reloads the node in the Runtime. Choosing the newest commit means "follow the latest": the node keeps picking up new commits instead of freezing on that one.
 
-On a catalog adapter, choosing a version and **Update** apply as soon as you choose them, not on **Save**. They rewrite the node's files and fields, so they wait until the dialog has no other unsaved changes.
+On a catalog adapter, choosing a version and **Update** apply as soon as you choose them, not on **Save**. They rewrite the node's files and fields, so they wait until the dialog has no other unsaved changes. So do **Edit adapter**, **Release new version** and **Bring in changes**, which appear when the grid publishes the node's catalog. While the node is being edited, its **Catalog** section shows **Editing**, and those two buttons replace the version list and **Update**. See [Change an adapter](../../catalogs/publishing.md#change-an-adapter).
 
 **Unlink** waits for **Save**. Clicking it marks the node to be unlinked, and the button changes to **Keep linked** in case you change your mind. Unlinking leaves the node's files as they are and makes them yours to change.
 
@@ -181,6 +181,7 @@ Each setting has its own permission. Without it, that control is read-only and i
 | --- | --- |
 | A field's value | **Edit config values** |
 | Adding, removing or redefining a custom parameter. A catalog version, **Update** or **Unlink**. | **Edit config fields** |
+| **Edit adapter**, **Release new version**, **Bring in changes** | **Manage catalogs** |
 | Name, description, **Debug Logging** | **Edit node details** |
 | **Payload Encryption** | **Change payload encryption** |
 | **Permissions** | **Edit node permissions** |
@@ -232,7 +233,7 @@ Right-click a node for:
 | --- | --- |
 | **Configure** | Once the node has been saved to the canvas. Opens the node's [Configure dialog](#the-configure-dialog) |
 | **Create template** | Always |
-| **Add to catalog** | With **Manage catalogs**, once the node has been saved to the canvas |
+| **Add to catalog** | With **Manage catalogs**, once the node has been saved to the canvas. A node being edited as its catalog adapter has **Release new version** here instead. |
 | **Edit script** | Always, except on File/FTP and Database nodes, which have no script |
 | **Remove upstream connection** | Always |
 | **Remove downstream connection** | Not on a destination node |
