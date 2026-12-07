@@ -35,13 +35,13 @@ Starting and stopping what is already built, and choosing what it runs.
 | **Clear queues** | Discard the messages waiting on a node's queue |
 | **Reposition queues** | Move a stopped node to a chosen point in its queue, skipping messages or replaying processed ones |
 | **Set run commit** | Choose which commit of a node's code the Runtime executes |
-| **Clear errors** | Mark a workflow's or node's current errors as seen on the Monitor page |
+| **Clear errors** | Mark a workflow's or node's current errors as seen on the Integrations page's **Workflows** tab |
 
 Repositioning is separate from clearing because it points both ways: moving a node backward re-delivers messages it already processed, which sends duplicates downstream.
 
 ### Projects
 
-Everything reachable from a project card or the project popout, and the workflows inside a project.
+Everything reachable from a project's row on the Integrations page's **Projects** tab or from the project popout, and the workflows inside a project.
 
 | Permission | Grants |
 | --- | --- |
@@ -51,9 +51,9 @@ Everything reachable from a project card or the project popout, and the workflow
 | **Edit project variables** | Change a project's variables and secrets |
 | **Edit repository settings** | Change a project's or template group's remote and credentials |
 | **Import/export projects** | Export a project archive, or import one from a file or remote |
-| **Add collaborators** | Grant another user access to a project |
-| **Remove collaborators** | Revoke another user's access to a project |
-| **Edit workflows** | Create and delete workflows, and add, remove, connect, and move the nodes on their canvas |
+| **Add collaborators** | Grant another user, or a role, access to a project |
+| **Remove collaborators** | Revoke another user's or a role's access to a project |
+| **Edit workflows** | Create and delete workflows, add, remove, connect, and move the nodes on their canvas, and undo saved canvas changes from **Workflow history** |
 | **Manage node templates** | Create, import, edit, and delete node templates and template groups |
 
 ### Logs
@@ -63,11 +63,11 @@ Reading message history.
 | Permission | Grants |
 | --- | --- |
 | **View log messages** | Browse, search and filter the log index, and open a message's payload |
-| **Unredact PHI** | Show the patient identifiers the Logs page masks, with its **PHI** buttons |
+| **Unredact PHI** | Request unmasked message content: the **PHI** buttons on the Logs page and in a node's queue window, and **Include PHI** when downloading |
 | **Export log messages** | Download selected messages as a file |
 | **Resubmit messages** | Re-produce a stored message onto its originating topic, or send it to a node in another workflow or project the user collaborates on |
 
-Reading a message includes reading its body — the index row already names the identifiers the payload carries, so gating the two separately drew a line where there was not one. What *is* separate is seeing PHI unmasked: payloads render redacted for everyone without **Unredact PHI**. What is redacted is set in [PHI Masking](phi-masking.md).
+Reading a message includes reading its body — the index row already names the identifiers the payload carries, so gating the two separately drew a line where there was not one. What *is* separate is seeing PHI unmasked: the server sends message content masked unless a user with **Unredact PHI** requests it unmasked. What is redacted is set in [PHI Masking](phi-masking.md).
 
 ### Scripting
 
@@ -107,7 +107,7 @@ Instance-wide settings. Nothing here grants access to projects, logs, or the Bui
 | --- | --- |
 | **Manage users** | Create and delete users, and assign roles to them |
 | **Manage roles** | Create, edit, and delete roles and their permissions |
-| **Security settings** | Session timeouts and password policy, and the PHI masking policy (which also needs **Unredact PHI**) |
+| **Security settings** | Session timeouts and password policy, which server folders the file browser may open, the PHI masking policy (which also needs **Unredact PHI**), and whether AI clients may connect (**Settings → AI Clients**) |
 | **Server settings** | Instance label, port, and TLS certificates |
 | **Database settings** | The instance's database connection |
 | **Environment variables** | Instance-wide environment variables |
@@ -118,7 +118,10 @@ Instance-wide settings. Nothing here grants access to projects, logs, or the Bui
 | **Manage archivers** | Add, remove, start, and stop log archiver instances |
 | **Manage license** | Apply, release, and remove the instance license |
 | **Manage catalogs** | Subscribe to, update, and publish catalogs of adapter nodes and libraries |
+| **Manage code lists** | Import and delete the official code lists used while building maps. See [Code Lists](code-lists.md). Searching and checking codes against a list needs only a scripting permission |
 | **Manage external authentication** | Configure LDAP, OpenID Connect, or SAML sign-in, and clean up external users. See [External Authentication](../external-auth/index.md). |
+
+**Browsing the server's folders takes a permission that saves a path.** The **Browse** button beside a file path field opens the Linkiir server's own disk, so it needs one of **Edit config values**, **Server settings**, **HTTP server settings**, **Database settings**, **Backup settings**, **Manage catalogs** or **Manage users**. Without one, the button is disabled and its hover text says why. Which folders it opens is set in **Settings → Security → File Browser**. See [Server file browsing](../security/index.md#4-server-file-browsing).
 
 ---
 
@@ -141,7 +144,7 @@ Role names must be unique.
 
 **Edit** on the row reopens the same checklist. The role name itself cannot be changed after creation — create a new role and reassign its users instead.
 
-The trash icon deletes a role. Users keep the role name on their record, and a name with no matching role grants nothing, so deleting a role quietly narrows its holders' access rather than breaking their sessions. Check who is assigned before removing one.
+The trash icon deletes a role. Users keep the role name on their record, and a name with no matching role grants nothing, so deleting a role quietly narrows its holders' access rather than breaking their sessions. Check who is assigned before removing one. A deleted role is also taken off every project it collaborates on, so a role created later under the same name doesn't inherit that access.
 
 ### Roles are additive
 
@@ -174,16 +177,29 @@ Withhold the Scripting and Node Configuration groups from operational roles. The
 
 ### Create a user
 
-1. Click **Add User**.
-2. Fill in **Username**, **Name**, and **Email address**. All three are required, and the email address must be well formed.
-3. Set a **Password**, and re-type it in **Confirm Password**. **Save** stays unavailable while the two do not match.
-4. Select **Roles**.
-5. Optionally set **SSH private key path**.
+1. Click **Add User**. The form is in four groups: **Profile**, **Roles**, **Git access** and **Password**.
+2. Under **Profile**, fill in **Username**, **Name**, and **Email address**. All three are required, and the email address must be well formed.
+3. Under **Roles**, select every role that applies.
+4. Under **Git access**, optionally set **SSH private key path**.
+5. Under **Password**, set a **Password**, and re-type it in **Confirm password**. A checklist under the fields ticks off the [password rules](#password-rules) as you type. **Save** stays unavailable until the password meets them all and the two match.
 6. Click **Save**.
 
-The username is the login identifier and cannot be changed afterwards. A new account is created needing a password change, so the password you set is replaced by the user at their first login.
+The username is the login identifier and cannot be changed afterwards. A new account is created needing a password change, so the password you set is replaced by the user at their first login. After that change they are shown the [new-user tour](../../getting-started/first-login.md#the-new-user-tour).
 
 Commits are attributed to the **Name** and **Email address** on the account: every git commit Linkiir makes carries the identity of the user who triggered it. With no email address on record it falls back to `username@linkiir.local`. There is no instance-wide git identity.
+
+### Password rules
+
+Every Linkiir password, wherever it is set, must be:
+
+| Rule | Detail |
+| --- | --- |
+| **At least 8 characters** | Counted as characters, so an accented letter or emoji counts as one |
+| **At most 128 characters** | Long passphrases are welcome; the cap only stops absurdly large input |
+| **Not the username** | Compared ignoring case |
+| **Not one character repeated** | `aaaaaaaa` or all spaces is refused |
+
+There is no rule about digits, symbols or mixed case: length matters more than composition. When changing your own password, the new one also has to differ from the current one. The Add User and Edit forms, and the sign-in page when a password change is needed, show the rules as a checklist. The Grid checks them again on every save.
 
 ### SSH private key path
 
@@ -193,7 +209,7 @@ This is how a user authenticates when pushing a project to a Git remote, pulling
 | --- | --- |
 | It is a **path** | The path to a private key file on the Linkiir server, for example `/path/to/id_rsa`. Not pasted key material. |
 | It is per user | Every push and pull authenticates as whoever triggered it. There is no shared project or admin key. |
-| A browse button is provided | It starts at `~/.ssh/id_rsa`. |
+| A browse button is provided | It opens within the folders allowed in **Settings → Security → File Browser**, the Linkiir working directory unless changed, where generated keys are kept. Browsing needs a permission that saves a path (see [above](#administration)); without one, type the path or generate a key. |
 | Linkiir can create one for you | The key button beside the field generates a key pair in the user's own folder — see below. |
 
 A user with no key configured cannot push, pull, or import from a remote. They can still export and import zip bundles. Remotes must be SSH; `https://` remotes are not supported.
@@ -218,15 +234,21 @@ Points worth knowing before you use it:
 - **A test can fail where a real push succeeds.** The test deliberately ignores the server's SSH configuration so that a pass proves *this* key works — a host reached through a jump host or a rewritten host name is the case to expect this on.
 - **Generated keys are not in the instance repository**, so they are not carried by the backup remote Linkiir pushes to. After restoring an instance from that remote, regenerate each user's key and register the new public half. A filesystem copy of the working directory does include them. See [Backup and Restore](../backup-restore/index.md).
 
+### Edit a user
+
+**Edit** opens the account under a strip showing its name, the username it signs in as, whether it is **Local** or **External**, and its status. The username cannot change, so it is shown there rather than as a field. Below are the same four groups as the **Add user** form: **Profile**, **Roles**, **Git access** and **Password**. Without **Manage users**, the role pills on your own account are locked.
+
 ### Change a password
 
-Edit the user, set **New Password**, and re-type it in **Confirm New Password**. Leaving both blank keeps the current password; once either is filled in they have to match before **Save** is available.
+Edit the user and, under **Password**, set **New password** and re-type it in **Confirm new password**. Leaving both blank keeps the current password. Once a new one is typed, the [password rules](#password-rules) checklist appears, and **Save** is available only when the password meets them and the two match.
 
-Users can change their own password this way — the Edit button appears on your own row whether or not you hold **Manage users**. An administrator can reset any user's password the same way. There is no "forgot password" flow.
+Users can change their own password this way — the Edit button appears on your own row whether or not you hold **Manage users**. Changing your own password also needs your **Current password**, whatever roles you hold, so a session left open cannot be used to lock you out of your account. A wrong current password is refused with *Current password is incorrect*, and nothing is saved.
+
+An administrator resets someone else's password the same way, without knowing their current one. That signs the user out everywhere, and they are asked to choose their own password at their next sign-in, so only they go on knowing it. There is no "forgot password" flow: a forgotten password is reset by an administrator, and a lost `admin` password from the command line — see [Recover a lost admin password](../../getting-started/first-login.md#recover-a-lost-admin-password).
 
 ### External users
 
-When [External Authentication](../external-auth/index.md) is set up, people who sign in through Active Directory, Entra ID, or Okta get an account automatically at their first sign-in. They are marked **External** in the list, and their row offers **View** instead of **Edit**.
+When [External Authentication](../external-auth/index.md) is set up, people who sign in through Active Directory, Entra ID, or Okta get an account automatically at their first sign-in, and are shown the [new-user tour](../../getting-started/first-login.md#the-new-user-tour). They are marked **External** in the list, and their row offers **View** instead of **Edit**.
 
 Their name, email address, and roles come from the identity provider and are read-only here: their roles are replaced from their IdP groups at every sign-in, so change group membership in the IdP rather than in Linkiir. You can still add them to projects as collaborators, and deleting one is harmless — their next sign-in creates the account again.
 
@@ -251,9 +273,11 @@ Keep at least two accounts holding both.
 Permissions are instance-wide; the projects they apply to are not. Membership is the [Collaborators tab](project-settings.md#collaborators) on each project.
 
 - Every user can see that a project exists and what it is called. A project they do not collaborate on shows as **No access** — name and description, nothing else — so "ask someone for access" is a possible conversation.
+- A role can be a collaborator. Everyone holding it is on the project for as long as they hold it, so access follows the role, not the people who held it when it was added.
 - There is no owner and no implicit access. Whoever creates a project is added as its first collaborator like anyone else, and can be removed like anyone else.
 - Managing membership is not the same as having it. **Add collaborators** works on every project on the instance — that is what makes lockout recoverable — but grants no access to what is inside them.
-- A project with an empty collaborator list is legal, and locked to everybody until someone holding **Add collaborators** puts a name back.
+- A project with no users and no roles on it is legal, and locked to everybody until someone holding **Add collaborators** adds one.
+- The [Grid Default](../integrations/index.md#the-grid-default-project) project is the exception: everyone can open it, and it has no collaborators.
 
 Membership lives inside the project, so it travels with an export or a git sync, and deleting the project takes its access list with it.
 
@@ -288,8 +312,8 @@ Being explicit so you can plan around it:
 | Not available | Consequence |
 | --- | --- |
 | Account lockout | Repeated failures pause sign-ins for 15 minutes rather than locking the account (see [Security](../security/index.md#1-complete-the-administrator-password-change)). Protect the Grid at the network layer as well, and behind a reverse proxy if it is reachable remotely. |
-| Password complexity or reuse rules | Only a minimum length of 8 characters and "not the current password" are enforced. Set your own standard by policy. |
-| Self-service password reset | A user can change their own password from the Users tab while signed in, but a forgotten one is reset by an administrator |
+| Password complexity or reuse rules | Only the [password rules](#password-rules) and "not the current password" are enforced. There is no composition rule and no reuse history. Set your own standard by policy. |
+| Self-service password reset | A user can change their own password from the Users tab while signed in, giving their current one, but a forgotten one is reset by an administrator |
 | A profile page of its own | Managing your own name, password, and SSH key happens through your row on the Users tab rather than a separate profile screen |
 | Per-project roles | Collaboration decides *which* projects a user reaches, not what they may do once inside. Permissions are the same in every project they collaborate on. |
 
@@ -297,7 +321,7 @@ Being explicit so you can plan around it:
 
 ## Recovering a lost administrator password
 
-Covered in [Create Grid User Accounts](../../getting-started/first-login.md), including the procedure for re-seeding the bootstrap account when every password is lost.
+Another administrator can reset it from **Settings → Users**. When there is none, `linkiirctl reset_admin_password` on the server sets a temporary password on `admin`, to be replaced at the next sign-in. See [Recover a lost admin password](../../getting-started/first-login.md#recover-a-lost-admin-password).
 
 ---
 

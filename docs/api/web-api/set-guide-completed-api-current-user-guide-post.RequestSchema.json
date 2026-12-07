@@ -1,0 +1,1 @@
+{"title":"Body","body":{"content":{"application/json":{"schema":{"properties":{"completed":{"type":"boolean","title":"Completed","description":"True once the user has finished the guide or chosen not to see it again; false to have it shown again."}},"type":"object","required":["completed"],"title":"GuideRequest"}}},"required":true}}

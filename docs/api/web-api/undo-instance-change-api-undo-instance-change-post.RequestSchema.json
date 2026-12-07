@@ -1,0 +1,1 @@
+{"title":"Body","body":{"content":{"application/json":{"schema":{"properties":{"hash":{"type":"string","title":"Hash","description":"Full hash of the change to undo, from instance_git_log."}},"type":"object","required":["hash"],"title":"UndoInstanceChangeRequest"}}},"required":true}}

@@ -4,7 +4,7 @@ title: Backup and Restore
 
 # Backup and Restore
 
-The Linkiir working directory contains projects, workflows, settings, and local state. Back it up together with configuration and the master encryption key.
+The Linkiir working directory contains projects, workflows, settings, and local state. Back it up together with configuration and the Linkiir encryption key.
 
 ## Scope
 
@@ -14,13 +14,15 @@ The Linkiir working directory contains projects, workflows, settings, and local 
 | Linux native | `/var/lib/linkiir` and `/etc/linkiir` |
 | macOS/Linux Docker | `linkiir_work`, `linkiir_logs`, `linkiir_config`, `.env`, and optionally `linkiir_queue` |
 
-## Critical key material
+## Critical key material: the Linkiir encryption key
 
-- Windows: `C:\ProgramData\Linkiir\config\linkiir.env`
-- Linux: `/etc/linkiir/linkiir.env`
+Linkiir encrypts stored passwords and secrets with the Linkiir encryption key. It is generated at install and is never part of the instance's git history, so back it up on its own:
+
+- Windows: `LINKIIR_SECRET_KEY` in `C:\ProgramData\Linkiir\config\linkiir.env`
+- Linux: `LINKIIR_SECRET_KEY` in `/etc/linkiir/linkiir.env`
 - Docker: `LINKIIR_SECRET_KEY` in `.env`
 
-Losing the key does not delete projects, workflows, users, or message history. What breaks is the stored broker and Log DB passwords: they can no longer be decrypted and must be re-entered. User passwords are unaffected — they are hashed independently of this key.
+Losing the key does not delete projects, workflows, users, or message history. What breaks is every encrypted value — broker and Log DB passwords, notification and external authentication secrets, and password fields in node configuration: they can no longer be decrypted and must be re-entered. User passwords are unaffected — they are hashed independently of this key.
 
 ## The License ID travels with the working directory
 
@@ -54,6 +56,42 @@ linkiirctl backup
 If it reports that the verb is implemented by the platform installer, treat backup as your own responsibility and script it against the paths in the table above. Copying the working directory, the configuration directory, and the key file — with the platform stopped — is the whole job.
 :::
 
+## Backing up to a git remote
+
+**Settings → Instance → Backup** pushes the instance's settings, users and roles to an empty git repository over SSH, on demand with **Back Up Now** or on a schedule with **Scheduled Backups**. **Restore from Remote** pulls an instance back from such a repository and replaces this grid's settings, users, projects, and template groups with it, re-cloning each project and template group from its own remote.
+
+:::caution[The Linkiir encryption key is not in the backup remote]
+The Linkiir encryption key is never committed to the instance repository, so it is not pushed to the backup remote and does not come back with a restore. Keep a copy of it separately, somewhere secure. To restore encrypted values — stored passwords and secrets — on another grid, set the original key on that grid; without it they must be re-entered.
+:::
+
+## Undoing one settings change
+
+**Settings → Instance → History** lists every change saved to the instance's settings, users and roles, newest first. Open a change to see what it changed, file by file. Some kinds of change can also be undone from there with **Undo this change**:
+
+- roles: created, changed or deleted
+- notification rules, and the notification settings (except the SMTP password)
+- log retention and archiver tuning (not a change that moved the log database)
+- software update settings
+- backup settings
+- AI client (MCP) settings
+
+An undo saves the settings the change made back to what they were before it, the same way as changing them by hand, so the same checks apply. For example, a role created by the change can't be removed while a user still holds it, and a backup repository coming back must still be empty. Anything else changed since is left as it is. When a setting the change made has been changed again since, the undo is refused and says which setting. The undo is a change of its own: it appears at the top of the history, and the change it undid is marked **Undone**.
+
+Undoing a change needs the permission that changing that setting needs, such as **Manage roles** for a role.
+
+Other changes can't be undone, and the button says why:
+
+- **Projects, templates and catalogs.** The history holds only the entry that names them. Their files live in their own repositories, so undoing the entry would leave it out of step with what's on disk.
+- **Users.** A user's settings carry their password, SSH key and access, which are never put back as a side effect of an undo.
+- **Automatic commits.** These pick up changes made outside the Grid's own screens, such as a hand-edited file, so there's no telling what they were.
+- **Other settings.** These include server, security, HTTP server, database and licence settings.
+
+To put the whole instance back to an earlier state, use **Restore from Remote** instead (see [Backing up to a git remote](#backing-up-to-a-git-remote)).
+
+:::note[Deleting a role also removes it from projects]
+Undoing the deletion of a role brings the role back with its permissions, but not on the projects it was a collaborator on. Add it to those projects again.
+:::
+
 ## Backing up a project rather than an installation
 
 Exporting a project produces a portable bundle of one project's content. It is useful, and it is not a backup of the installation: it carries no users, roles, broker settings, Log DB settings, license, or message history, and it deliberately blanks secret credential values.
@@ -64,7 +102,7 @@ Use it to move a project between environments or to keep a versioned artifact of
 
 1. Install the same compatible Linkiir version and package type.
 2. Stop Linkiir services.
-3. Restore configuration, working data, and the original master key.
+3. Restore configuration, working data, and the original Linkiir encryption key.
 4. Restore the external Log DB separately when applicable.
 5. Reconnect to the intended broker; do not accidentally point a restored TEST system at PROD.
 6. Start Linkiir.
@@ -77,7 +115,7 @@ Keys Linkiir generates for a user are deliberately excluded from the instance re
 :::
 
 :::note[Everyone is signed out after a restore]
-Sessions live in the running Grid process, so restarting it ends them. Users sign in again with their existing passwords — which are restored with the working directory and are not affected by the master key.
+Sessions live in the running Grid process, so restarting it ends them. Users sign in again with their existing passwords — which are restored with the working directory and are not affected by the Linkiir encryption key.
 :::
 
 :::caution[Environment cloning]

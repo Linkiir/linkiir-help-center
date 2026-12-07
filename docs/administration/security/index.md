@@ -15,7 +15,8 @@ What a fresh Linkiir installation gives you, what it does not, and what to do ab
 | Transport | Plain HTTP. TLS is available but not configured. |
 | Stored secrets | Broker and Log DB passwords encrypted with a generated master key |
 | User passwords | Hashed individually |
-| Sessions | 15-minute idle timeout, 24-hour absolute timeout |
+| Sessions | 15-minute idle timeout, 12-hour absolute timeout |
+| Server file browsing | The **Browse** button beside a file path field opens only the Linkiir working directory |
 
 The two things to do first: change the administrator password, and decide how the Grid will be reached.
 
@@ -27,7 +28,9 @@ A fresh installation seeds `admin` with the password `password` and blocks every
 
 Then stop using it for daily work. Create named accounts with the narrowest roles that let people do their jobs, and keep `admin` in your privileged-access system for recovery. See [Users and Roles](../configurations/user-roles.md).
 
-Enforced password rules are a minimum length of 8 characters and "not the same as the current password". There is no complexity requirement and no reuse history, so the strength of your credentials is a matter of your own policy.
+If the `admin` password is lost and no other administrator can reset it, `linkiirctl reset_admin_password` on the server sets a temporary one that must be replaced at the next sign-in. It needs write access to the working directory, the same as the Grid has. See [Recover a lost admin password](../../getting-started/first-login.md#recover-a-lost-admin-password).
+
+Every Linkiir password must be 8 to 128 characters, must not be the username, and must not be one character repeated. A new password must also differ from the current one. The forms show these rules as a checklist, and the Grid checks them on every save. See [Password rules](../configurations/user-roles.md#password-rules). Changing your own password, at sign-in or in **Settings → Users**, needs the current one, so a session left open cannot be used to take over the account. When an administrator resets someone else's password, that user is signed out everywhere and must choose their own at their next sign-in, so the administrator doesn't go on knowing it. There is no complexity requirement and no reuse history, so the strength of your credentials is a matter of your own policy.
 
 Repeated failed sign-ins are slowed down rather than locking the account. Within any 15 minutes, Linkiir pauses sign-ins after 5 failures for one username from one address, or 20 failures from one address, and the user sees *Too many sign-in attempts*. Each pause is recorded as a **Login Throttled** [audit event](#audit-events). It is a brake on password guessing, not a substitute for restricting who can reach the login page at the network layer.
 
@@ -76,8 +79,8 @@ Where a partner API requires mutual TLS, a script can present a client certifica
 
 | Timeout | Default | Configure in |
 | --- | --- | --- |
-| Idle | 15 minutes | **Settings → Instance** |
-| Absolute | 24 hours | **Settings → Instance** |
+| Idle | 15 minutes | **Settings → Security → Sessions** |
+| Absolute | 12 hours | **Settings → Security → Sessions** |
 
 Background polling the Grid performs on its own does not count as activity, so an unattended tab still times out.
 
@@ -87,7 +90,24 @@ Shorten the idle timeout on installations reachable beyond a trusted network, an
 
 ---
 
-## 4. Secrets
+## 4. Server file browsing
+
+Fields that hold a path on the Linkiir server, such as a File node's directories, TLS certificates, the backup SSH key or a user's SSH key, have a **Browse** button. It opens a folder browser on the server's own disk, not the disk of the computer you are using, so what it can show is decided on the server.
+
+| Control | Behaviour |
+| --- | --- |
+| Which folders it opens | Only the folders listed in **Settings → Security → File Browser**, and everything inside them |
+| Out of the box | The Linkiir working directory |
+| No folders listed | Any folder the account Linkiir runs as can read. Only do this on a server where that account's reach is already narrow. |
+| Links and `..` | Followed to where they really lead. A link pointing out of a listed folder does not open. |
+| Who can browse | Anyone holding a permission that saves one of these fields: **Edit config values**, **Server settings**, **HTTP server settings**, **Database settings**, **Backup settings**, **Manage catalogs** or **Manage users**. Others see the button disabled. |
+| Who can change the folders | Holders of **Security settings** |
+
+Add the folders your interfaces and settings actually use, for example the inbound and outbound directories and the certificate folder, rather than clearing the list. Typing a path into a field is not limited: the setting decides what can be seen from the browser, not which paths a node or setting may use.
+
+---
+
+## 5. Secrets
 
 Linkiir generates a master encryption key at install time and uses it to encrypt the broker and Log DB passwords it stores, so they are never written in clear.
 
@@ -133,7 +153,7 @@ Give Linkiir its own named accounts for the broker and the database, with the na
 
 ---
 
-## 5. Patient data and logs
+## 6. Patient data and logs
 
 Linkiir archives message payloads deliberately, in the Log DB, so you can trace and replay messages. That is the controlled place for them. The risk is payload content leaking into places that are not controlled.
 
@@ -155,13 +175,13 @@ The same boundary applies when you raise a support ticket: payloads belong in yo
 
 Set the retention your organisation's policy requires: **Log Retention Days** under **Settings → Logging** purges records past that age daily, payloads included. A fresh installation keeps everything until you set it. See [Log Retention and Purge](../configurations/log-retention-purge.md).
 
-Restrict who can view payloads and perform replays. Note that the permission model is coarse: **View log messages** covers reading message history including payloads, and there is no separate permission for payload access — what *is* separate is **Unredact PHI**, which is what turns a masked payload (HL7 v2, FHIR, or other JSON and XML) into readable patient data and what a message must be revealed under before it can be edited for a resubmission. The masking is applied on the server, to payloads, the log list, exports and queue previews alike, and **Settings → Instance → PHI Masking** decides which fields and paths it covers. Where a stricter split than that matters, separate environments rather than relying on roles within one. See [Log Search and Message History](../logs/index.md) and [PHI Masking](../configurations/phi-masking.md).
+Restrict who can view payloads and perform replays. Note that the permission model is coarse: **View log messages** covers reading message history including payloads, and there is no separate permission for payload access — what *is* separate is **Unredact PHI**, which is what turns a masked payload (HL7 v2, FHIR, or other JSON and XML) into readable patient data and what a message must be revealed under before it can be edited for a resubmission. The masking is applied on the server, to payloads, the log list, exports and queue previews alike: masked PHI is sent unless a user with **Unredact PHI** requests unmasked content (the **PHI** buttons on the Logs page and in a node's queue window, or **Include PHI** on a download), and **Settings → Security → PHI Masking** decides which fields and paths it covers. Where a stricter split than that matters, separate environments rather than relying on roles within one. See [Log Search and Message History](../logs/index.md) and [PHI Masking](../configurations/phi-masking.md).
 
-Search reaches message content, not only the summary line. For an account without **Unredact PHI**, a message only matches on what that account is shown masked, so searching for a patient's name doesn't reveal which messages are about them; each such search is recorded as a system event. Unmasked content is still searchable by anyone holding **View log messages**, which is the same data those accounts can already open a record to read.
+Search reaches message content, not only the summary line. While the Logs page shows masked content, a message only matches on what is shown masked, so searching for a patient's name doesn't reveal which messages are about them; each such search is recorded as a system event. This is always the case for an account without **Unredact PHI**. An account with it searches the unmasked content once it shows PHI.
 
 ---
 
-## 6. Message payload encryption
+## 7. Message payload encryption
 
 :::info[Not available]
 Linkiir does not encrypt message payloads at the application level before they enter the queue. Payloads sit in the broker in the form the interface produced.
@@ -220,7 +240,7 @@ No event ever contains a password, token, secret, or SSO assertion. Events also 
 | `EXTERNAL_AUTH_SUCCEEDED` / `EXTERNAL_AUTH_FAILED` | An LDAP, SAML, or OpenID Connect sign-in succeeds or fails, with the reason for a failure |
 | `BREAK_GLASS_LOGIN` | A local account, such as `admin`, signs in while external authentication is active |
 | `LOGIN_THROTTLED` | Sign-ins are paused after too many failures |
-| `SESSION_REVOKED` | A user's sessions are ended: disabled or deleted by an administrator, removed by an external-user cleanup, or left with no matching IdP group |
+| `SESSION_REVOKED` | A user's sessions are ended: disabled or deleted by an administrator, their password reset by an administrator, removed by an external-user cleanup, or left with no matching IdP group |
 
 **Users and access**
 
@@ -233,6 +253,15 @@ No event ever contains a password, token, secret, or SSO assertion. Events also 
 | `EXTERNAL_AUTH_SETTINGS_CHANGED` | External authentication settings are saved |
 | `PROJECT_COLLABORATORS` | Collaborators are added to or removed from a project |
 
+**AI clients (MCP)**
+
+| Event | Recorded when |
+| --- | --- |
+| `MCP_TOKEN_CREATED` / `MCP_TOKEN_REVOKED` | A user creates or revokes an [AI client access token](../../ai-clients/connect.md), named by its public id, never the token itself |
+| `MCP_TOOL_CALL` | An AI client changes or operates something through an edit or Full tool, under its owner's name, with what it touched (never the content) and whether it succeeded |
+| `MCP_AUTH_THROTTLED` | Too many bad tokens from one address, or for one token |
+| `MCP_SETTINGS_CHANGED` | An administrator changes the [AI client settings](../../ai-clients/setup.md) |
+
 **Projects, workflows, and nodes**
 
 | Event | Recorded when |
@@ -240,10 +269,11 @@ No event ever contains a password, token, secret, or SSO assertion. Events also 
 | `PROJECT_CREATE` / `PROJECT_DELETE` | A project is created, imported, or deleted |
 | `PROJECT_START` / `PROJECT_STOP` | A project is started or stopped |
 | `WORKFLOW_CREATE` / `WORKFLOW_DELETE` | A workflow is created or deleted |
+| `WORKFLOW_UPDATE` | A connection is made or removed on a workflow's canvas, or a saved change is undone from **Workflow history** |
 | `WORKFLOW_START` / `WORKFLOW_STOP` / `WORKFLOW_RESTART` | A workflow is started, stopped, or restarted |
 | `NODE_CREATE` / `NODE_DELETE` | A node is added or removed |
 | `NODE_START` / `NODE_STOP` / `NODE_RESTART` | A node is started, stopped, or restarted |
-| `NODE_CONFIG_UPDATE` | A node's configuration is changed |
+| `NODE_CONFIG_UPDATE` | A node's configuration is changed, or its **Run from commit** is set or cleared, with the commit before and after |
 | `SCRIPT_COMMIT` | Script changes are committed |
 
 **Queues and patient data**
@@ -252,12 +282,12 @@ No event ever contains a password, token, secret, or SSO assertion. Events also 
 | --- | --- |
 | `QUEUE_CLEAR` | Messages waiting on a node's queue are discarded |
 | `QUEUE_REPOSITION` | A node's queue position is moved, skipping or replaying messages |
-| `LOG_SEARCH` | Message content is searched by someone without **Unredact PHI** |
-| `LOG_PHI_UNMASKED_VIEW` | Someone with **Unredact PHI** opens a payload unmasked. Recorded once per session per project. |
+| `LOG_SEARCH` | Masked message content is searched |
+| `LOG_PHI_UNMASKED_VIEW` | Someone with **Unredact PHI** is sent message content unmasked: a payload, the Logs table's rows with PHI shown, or a node's queue previews. Recorded once per session per project. |
 | `LOG_EXPORT` | Log records are downloaded |
 | `MESSAGE_RESUBMIT` | Archived messages are resubmitted. A message sent to another node is recorded in the destination project, and also in its own project when it leaves that project |
 
-The **Event Type** filter lists the most common of these by name. Every one of them appears when **Event Type** is left at **All Event Types**.
+On the Logs page, `type:audit` in the search box shows all of these. To narrow to one, use `event:` with the event's name in lowercase with dashes, for example `event:workflow-update`. See [Event types](../logs/index.md#event-types).
 
 Events the platform raises on its own — runtime and archiver health, high availability, updates, and licence changes — are kept apart under **Type → System Events (platform)**.
 
@@ -290,6 +320,7 @@ The **Activity** button shows the last 30 days to keep the view quick. That is a
 | Secrets in the Variables tab with **Secret** ticked, not in scripts | No secrets in any `.lua` file |
 | Samples are synthetic | No real identifiers in any sample |
 | Session timeouts suit your exposure | Reviewed rather than left at defaults |
+| Server file browsing limited | **Settings → Security → File Browser** lists only the folders interfaces and settings use |
 | Log DB retention and access reviewed | **Log Retention Days** set from policy rather than left unlimited, access restricted |
 | Audit trail reviewed | **Log Retention Days** covers your audit period, and an auditor role holding **View log messages** exists |
 | External authentication tested, if used | A test user signs in and gets the expected roles, and `admin` still signs in with the local form — see [External Authentication](../external-auth/index.md) |

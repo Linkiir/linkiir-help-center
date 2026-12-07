@@ -1,0 +1,70 @@
+---
+id: merge-node-adapter-api-merge-node-adapter-project-guid-workflow-guid-node-guid-post
+title: "Bring catalog changes into a node's edited adapter"
+description: "Brings the catalog's newer version of a node's adapter into the node's unreleased edits, merging file by file. Clashing changes are left as conflict markers in the node's files."
+sidebar_label: "Bring catalog changes into a node's edited adapter"
+hide_title: true
+hide_table_of_contents: true
+api: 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
+sidebar_class_name: "post api-method"
+info_path: docs/api/web-api/linkiir-api
+custom_edit_url: null
+hide_send_button: true
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Bring catalog changes into a node's edited adapter"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"post"}
+  path={"/api/merge_node_adapter/{project_guid}/{workflow_guid}/{node_guid}"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Brings the catalog's newer version of a node's adapter into the node's unreleased edits, merging file by file. Clashing changes are left as conflict markers in the node's files.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails
+  {...require("./merge-node-adapter-api-merge-node-adapter-project-guid-workflow-guid-node-guid-post.ParamsDetails.json")}
+>
+  
+</ParamsDetails>
+
+<RequestSchema
+  {...require("./merge-node-adapter-api-merge-node-adapter-project-guid-workflow-guid-node-guid-post.RequestSchema.json")}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  {...require("./merge-node-adapter-api-merge-node-adapter-project-guid-workflow-guid-node-guid-post.StatusCodes.json")}
+>
+  
+</StatusCodes>
+
+
+      

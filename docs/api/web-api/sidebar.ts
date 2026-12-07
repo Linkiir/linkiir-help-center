@@ -42,6 +42,12 @@ const sidebar: SidebarsConfig = {
         },
         {
           type: "doc",
+          id: "api/web-api/remove-project-collaborator-role-api-project-collaborator-roles-guid-role-delete",
+          label: "Remove a role collaborator from a project",
+          className: "api-method delete",
+        },
+        {
+          type: "doc",
           id: "api/web-api/delete-project-api-delete-project-guid-delete",
           label: "Delete a project",
           className: "api-method delete",
@@ -334,6 +340,12 @@ const sidebar: SidebarsConfig = {
           label: "Convert a node file/folder into a project library",
           className: "api-method post",
         },
+        {
+          type: "doc",
+          id: "api/web-api/linkiir-libraries-api-linkiir-libraries-get",
+          label: "List the libraries Linkiir ships with the grid",
+          className: "api-method get",
+        },
       ],
     },
     {
@@ -594,6 +606,36 @@ const sidebar: SidebarsConfig = {
         },
         {
           type: "doc",
+          id: "api/web-api/edit-node-adapter-api-edit-node-adapter-project-guid-workflow-guid-node-guid-post",
+          label: "Edit a node's catalog adapter",
+          className: "api-method post",
+        },
+        {
+          type: "doc",
+          id: "api/web-api/node-adapter-release-api-node-adapter-release-project-guid-workflow-guid-node-guid-get",
+          label: "Describe the release of a node's edited adapter",
+          className: "api-method get",
+        },
+        {
+          type: "doc",
+          id: "api/web-api/release-node-adapter-api-release-node-adapter-project-guid-workflow-guid-node-guid-post",
+          label: "Release a node's edited adapter",
+          className: "api-method post",
+        },
+        {
+          type: "doc",
+          id: "api/web-api/merge-node-adapter-api-merge-node-adapter-project-guid-workflow-guid-node-guid-post",
+          label: "Bring catalog changes into a node's edited adapter",
+          className: "api-method post",
+        },
+        {
+          type: "doc",
+          id: "api/web-api/discard-node-adapter-edits-api-discard-node-adapter-edits-project-guid-workflow-guid-node-guid-post",
+          label: "Discard a node's unreleased adapter edits",
+          className: "api-method post",
+        },
+        {
+          type: "doc",
           id: "api/web-api/create-node-template-api-create-node-template-project-guid-workflow-guid-node-guid-post",
           label: "Create a node template from an existing node",
           className: "api-method post",
@@ -726,6 +768,18 @@ const sidebar: SidebarsConfig = {
         },
         {
           type: "doc",
+          id: "api/web-api/search-scripting-api-api-scripting-api-search-get",
+          label: "Search the scripting API reference",
+          className: "api-method get",
+        },
+        {
+          type: "doc",
+          id: "api/web-api/get-scripting-api-function-api-scripting-api-function-name-get",
+          label: "Get one scripting API entry",
+          className: "api-method get",
+        },
+        {
+          type: "doc",
           id: "api/web-api/get-node-schema-api-get-node-schema-get",
           label: "Get a node's parsed grammar schemas",
           className: "api-method get",
@@ -762,6 +816,12 @@ const sidebar: SidebarsConfig = {
         },
         {
           type: "doc",
+          id: "api/web-api/data-map-report-api-data-map-report-post",
+          label: "A Data Map node's report",
+          className: "api-method post",
+        },
+        {
+          type: "doc",
           id: "api/web-api/database-node-schema-api-database-node-schema-project-guid-workflow-guid-node-guid-get",
           label: "Get a Database node's schema.json",
           className: "api-method get",
@@ -771,6 +831,12 @@ const sidebar: SidebarsConfig = {
           id: "api/web-api/save-database-node-schema-api-database-node-schema-project-guid-workflow-guid-node-guid-put",
           label: "Save a Database node's schema.json",
           className: "api-method put",
+        },
+        {
+          type: "doc",
+          id: "api/web-api/database-node-linked-changes-api-database-node-linked-changes-project-guid-workflow-guid-node-guid-post",
+          label: "What saving a Database node's schema.json would change in its linked Data Maps",
+          className: "api-method post",
         },
         {
           type: "doc",
@@ -828,6 +894,24 @@ const sidebar: SidebarsConfig = {
         },
         {
           type: "doc",
+          id: "api/web-api/data-map-linked-tables-api-data-map-linked-tables-project-guid-workflow-guid-node-guid-post",
+          label: "How a Data Map's tables differ from its linked Database nodes'",
+          className: "api-method post",
+        },
+        {
+          type: "doc",
+          id: "api/web-api/data-map-update-linked-api-data-map-update-linked-project-guid-workflow-guid-node-guid-post",
+          label: "Copy a Data Map's tables into a linked Database node",
+          className: "api-method post",
+        },
+        {
+          type: "doc",
+          id: "api/web-api/data-map-skip-tables-api-data-map-skip-tables-project-guid-workflow-guid-node-guid-post",
+          label: "Stop or start asking about tables a Data Map and a linked Database node differ in",
+          className: "api-method post",
+        },
+        {
+          type: "doc",
           id: "api/web-api/database-node-create-tables-sql-api-database-node-create-tables-sql-project-guid-workflow-guid-node-guid-post",
           label: "Write the SQL that creating a Database node's tables runs",
           className: "api-method post",
@@ -837,6 +921,42 @@ const sidebar: SidebarsConfig = {
           id: "api/web-api/database-node-create-tables-api-database-node-create-tables-project-guid-workflow-guid-node-guid-post",
           label: "Create a Database node's tables in its database",
           className: "api-method post",
+        },
+        {
+          type: "doc",
+          id: "api/web-api/list-code-tables-api-list-code-tables-get",
+          label: "List a Data Map node's code tables",
+          className: "api-method get",
+        },
+        {
+          type: "doc",
+          id: "api/web-api/get-code-table-api-get-code-table-get",
+          label: "Read one of a Data Map node's code tables",
+          className: "api-method get",
+        },
+        {
+          type: "doc",
+          id: "api/web-api/preview-code-table-api-preview-code-table-post",
+          label: "Preview a change to a Data Map node's code table",
+          className: "api-method post",
+        },
+        {
+          type: "doc",
+          id: "api/web-api/save-code-table-api-save-code-table-post",
+          label: "Save a change to a Data Map node's code table",
+          className: "api-method post",
+        },
+        {
+          type: "doc",
+          id: "api/web-api/delete-code-table-api-delete-code-table-post",
+          label: "Delete a Data Map node's code table",
+          className: "api-method post",
+        },
+        {
+          type: "doc",
+          id: "api/web-api/get-codes-not-found-api-get-codes-not-found-get",
+          label: "The codes the caller's last Run Test of a node could not translate",
+          className: "api-method get",
         },
       ],
     },
@@ -876,6 +996,18 @@ const sidebar: SidebarsConfig = {
         },
         {
           type: "doc",
+          id: "api/web-api/get-workflow-history-api-get-workflow-history-guid-get",
+          label: "Get a workflow's change history",
+          className: "api-method get",
+        },
+        {
+          type: "doc",
+          id: "api/web-api/revert-workflow-change-api-revert-workflow-change-project-guid-workflow-guid-post",
+          label: "Undo one change to a workflow",
+          className: "api-method post",
+        },
+        {
+          type: "doc",
           id: "api/web-api/create-workflow-api-create-workflow-project-guid-post",
           label: "Create a workflow",
           className: "api-method post",
@@ -898,6 +1030,12 @@ const sidebar: SidebarsConfig = {
           label: "Save node canvas positions for a workflow",
           className: "api-method put",
         },
+        {
+          type: "doc",
+          id: "api/web-api/move-workflow-api-move-workflow-project-guid-workflow-guid-post",
+          label: "Move a workflow to another project",
+          className: "api-method post",
+        },
       ],
     },
     {
@@ -913,13 +1051,13 @@ const sidebar: SidebarsConfig = {
         {
           type: "doc",
           id: "api/web-api/get-project-list-api-project-list-get",
-          label: "List projects for the monitor page",
+          label: "List projects for the Workflows view",
           className: "api-method get",
         },
         {
           type: "doc",
           id: "api/web-api/get-workflow-list-api-workflow-list-get",
-          label: "List workflows for the monitor page",
+          label: "List workflows for the Workflows view",
           className: "api-method get",
         },
         {
@@ -978,8 +1116,26 @@ const sidebar: SidebarsConfig = {
         },
         {
           type: "doc",
+          id: "api/web-api/get-schema-definition-api-get-schema-definition-get",
+          label: "Look up one definition in a standard catalog",
+          className: "api-method get",
+        },
+        {
+          type: "doc",
           id: "api/web-api/import-schema-message-api-import-schema-message-post",
           label: "Import a standard message into a schema",
+          className: "api-method post",
+        },
+        {
+          type: "doc",
+          id: "api/web-api/list-schema-files-route-api-list-schema-files-get",
+          label: "List the schemas the caller can copy a message from",
+          className: "api-method get",
+        },
+        {
+          type: "doc",
+          id: "api/web-api/copy-schema-message-api-copy-schema-message-post",
+          label: "Copy a message from another schema",
           className: "api-method post",
         },
         {
@@ -1014,6 +1170,12 @@ const sidebar: SidebarsConfig = {
         },
         {
           type: "doc",
+          id: "api/web-api/import-db-tables-api-import-db-tables-post",
+          label: "Read several tables from a database into a database schema",
+          className: "api-method post",
+        },
+        {
+          type: "doc",
           id: "api/web-api/db-table-sql-api-db-table-sql-post",
           label: "Write a database schema's table as CREATE TABLE",
           className: "api-method post",
@@ -1038,12 +1200,6 @@ const sidebar: SidebarsConfig = {
         },
         {
           type: "doc",
-          id: "api/web-api/move-data-map-files-api-move-data-map-files-post",
-          label: "Bring an older Data Map node's files up to date",
-          className: "api-method post",
-        },
-        {
-          type: "doc",
           id: "api/web-api/export-data-map-api-export-data-map-post",
           label: "Export a data map with what it needs",
           className: "api-method post",
@@ -1065,6 +1221,54 @@ const sidebar: SidebarsConfig = {
           id: "api/web-api/export-data-map-from-node-api-export-data-map-from-node-get",
           label: "Export a data map from another node",
           className: "api-method get",
+        },
+      ],
+    },
+    {
+      type: "category",
+      label: "Code lists",
+      items: [
+        {
+          type: "doc",
+          id: "api/web-api/list-code-lists-api-list-code-lists-get",
+          label: "List the official code lists",
+          className: "api-method get",
+        },
+        {
+          type: "doc",
+          id: "api/web-api/search-code-list-api-search-code-list-get",
+          label: "Search a code list by code or words",
+          className: "api-method get",
+        },
+        {
+          type: "doc",
+          id: "api/web-api/check-codes-api-check-codes-post",
+          label: "Check codes against a code list's version in use",
+          className: "api-method post",
+        },
+        {
+          type: "doc",
+          id: "api/web-api/upload-code-list-file-api-upload-code-list-file-post",
+          label: "Upload and stage a code list file for import",
+          className: "api-method post",
+        },
+        {
+          type: "doc",
+          id: "api/web-api/import-code-list-api-import-code-list-post",
+          label: "Confirm a staged code list version into use",
+          className: "api-method post",
+        },
+        {
+          type: "doc",
+          id: "api/web-api/update-code-list-api-update-code-list-post",
+          label: "Change a code list's name, notice or AI flag",
+          className: "api-method post",
+        },
+        {
+          type: "doc",
+          id: "api/web-api/delete-code-list-api-delete-code-list-post",
+          label: "Delete a code list and all its versions",
+          className: "api-method post",
         },
       ],
     },
@@ -1164,6 +1368,12 @@ const sidebar: SidebarsConfig = {
         },
         {
           type: "doc",
+          id: "api/web-api/undo-instance-change-api-undo-instance-change-post",
+          label: "Undo one change from the instance history",
+          className: "api-method post",
+        },
+        {
+          type: "doc",
           id: "api/web-api/get-security-settings-route-api-security-settings-get",
           label: "Get session security settings",
           className: "api-method get",
@@ -1172,6 +1382,18 @@ const sidebar: SidebarsConfig = {
           type: "doc",
           id: "api/web-api/update-security-settings-api-security-settings-put",
           label: "Update session security settings",
+          className: "api-method put",
+        },
+        {
+          type: "doc",
+          id: "api/web-api/get-mcp-settings-route-api-mcp-settings-get",
+          label: "Get AI client (MCP) settings",
+          className: "api-method get",
+        },
+        {
+          type: "doc",
+          id: "api/web-api/update-mcp-settings-api-mcp-settings-put",
+          label: "Update AI client (MCP) settings",
           className: "api-method put",
         },
         {
@@ -1185,6 +1407,12 @@ const sidebar: SidebarsConfig = {
           id: "api/web-api/update-phi-masking-settings-api-phi-masking-settings-put",
           label: "Update PHI masking settings",
           className: "api-method put",
+        },
+        {
+          type: "doc",
+          id: "api/web-api/preview-phi-masking-api-phi-masking-preview-post",
+          label: "Preview PHI masking",
+          className: "api-method post",
         },
         {
           type: "doc",
@@ -1269,6 +1497,24 @@ const sidebar: SidebarsConfig = {
           id: "api/web-api/test-user-ssh-connection-api-test-user-ssh-connection-name-post",
           label: "Test a user's SSH key against a git server",
           className: "api-method post",
+        },
+        {
+          type: "doc",
+          id: "api/web-api/list-api-tokens-api-api-tokens-get",
+          label: "List API tokens",
+          className: "api-method get",
+        },
+        {
+          type: "doc",
+          id: "api/web-api/create-api-token-api-api-tokens-post",
+          label: "Create an API token",
+          className: "api-method post",
+        },
+        {
+          type: "doc",
+          id: "api/web-api/revoke-api-token-api-api-tokens-token-id-delete",
+          label: "Revoke an API token",
+          className: "api-method delete",
         },
         {
           type: "doc",
@@ -1402,12 +1648,6 @@ const sidebar: SidebarsConfig = {
           label: "Health",
           className: "api-method get",
         },
-        {
-          type: "doc",
-          id: "api/web-api/get-items-api-items-get",
-          label: "Get Items",
-          className: "api-method get",
-        },
       ],
     },
     {
@@ -1498,6 +1738,18 @@ const sidebar: SidebarsConfig = {
           label: "Browse a server-side directory",
           className: "api-method get",
         },
+        {
+          type: "doc",
+          id: "api/web-api/get-file-browser-settings-route-api-file-browser-settings-get",
+          label: "Get file browser settings",
+          className: "api-method get",
+        },
+        {
+          type: "doc",
+          id: "api/web-api/update-file-browser-settings-api-file-browser-settings-put",
+          label: "Update file browser settings",
+          className: "api-method put",
+        },
       ],
     },
     {
@@ -1521,6 +1773,12 @@ const sidebar: SidebarsConfig = {
           id: "api/web-api/current-user-api-current-user-get",
           label: "Get the current user",
           className: "api-method get",
+        },
+        {
+          type: "doc",
+          id: "api/web-api/set-guide-completed-api-current-user-guide-post",
+          label: "Record whether the current user has completed the new-user guide",
+          className: "api-method post",
         },
         {
           type: "doc",
@@ -1617,6 +1875,12 @@ const sidebar: SidebarsConfig = {
           id: "api/web-api/get-log-payload-api-logs-event-id-payload-get",
           label: "Get a log record's stored payload",
           className: "api-method get",
+        },
+        {
+          type: "doc",
+          id: "api/web-api/post-logs-reveal-api-logs-reveal-post",
+          label: "Unmask log record summaries",
+          className: "api-method post",
         },
         {
           type: "doc",

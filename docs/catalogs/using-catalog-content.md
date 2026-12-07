@@ -24,14 +24,16 @@ A node created from a catalog adapter stays **linked** to it. That link is what 
 
 While a node is linked:
 
-- **Its files belong to the vendor**, and the grid refuses to edit them. That is what lets an update be a clean re-materialization rather than a merge against local changes nobody recorded.
+- **Its files belong to the vendor**, and the grid refuses to edit them. That is what lets an update be a clean re-materialization rather than a merge against local changes nobody recorded. The exception is a catalog this grid publishes: there, **Edit adapter** opens the files for editing while the node stays linked, to release as the adapter's next version. See [Change an adapter](publishing.md#change-an-adapter).
 - **Its configuration values stay yours** and remain editable throughout. Following a catalog rather than forking it is the whole point.
 
 ### Unlinking
 
 **Unlink** stops the node following its catalog. Every file stays exactly as it is; what changes is that the files become editable and no further updates are offered.
 
-**Unlink** is on the **General** tab of the node's **Configure** dialog. Clicking it marks the node to unlink, and the unlink happens when you click **Save**; **Cancel** leaves the node linked.
+To change an adapter in a catalog this grid publishes, use **Edit adapter** instead: the node keeps following the catalog, and your changes go back into it as a new version. Unlink is for taking a copy of the adapter that is this node's alone.
+
+**Unlink** is on the **General** tab of the node's **Configure** dialog. Clicking it marks the node to unlink, and the unlink happens when you click **Save**; **Cancel** leaves the node linked. On the Scripting page it's the button on the bar above the node's files, or in that bar's **⋯** menu when the grid publishes the catalog.
 
 Unlinking is deliberately one-way. A fork can never be silently reconnected to a catalog, because there would be no way to tell which of its files were still the vendor's.
 
@@ -72,7 +74,7 @@ The version a node should be on is a per-node decision; pulling the catalog is i
 
 After a pull, **Settings → Catalogs** lists every node across the grid whose adapter has a newer release, under **Nodes built from adapters**. Select the ones to move and apply them together.
 
-A node that cannot be updated — it is running, it has been unlinked, or its catalog is gone — is reported and stepped over rather than failing the rest of the batch.
+A node that cannot be updated — it is running, it has been unlinked, or its catalog is gone — is reported and stepped over rather than failing the rest of the batch. A node being edited as its adapter isn't listed: an update would overwrite the edits, so it takes the catalog's changes with **Bring in changes** instead.
 
 Updating a node needs the **Edit config fields** permission, because an update can add, remove, and redefine the node's configuration fields. That is the same authority as editing them by hand; the only difference is that the vendor decided the shape rather than you.
 
@@ -82,6 +84,8 @@ Pulling a catalog updates the instance-level checkout. A library becomes usable 
 
 - **Explicitly**, from the project's Libraries tab or the Scripting page's catalog libraries tab.
 - **Automatically**, when a node is created from a catalog adapter that pins libraries the project does not have yet.
+
+The catalog libraries tab also lists **lkcodemap**, under **Linkiir**. It isn't from a catalog: it ships with the Grid, and a Data Map node links it to apply its code tables. See [Code Tables in Lua](../interface-development/lua-programming/code-tables.md).
 
 ### Versions are immutable
 

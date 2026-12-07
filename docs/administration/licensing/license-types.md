@@ -42,7 +42,7 @@ Practical advice for an evaluation:
 
 ## High availability
 
-Running an active/standby pair needs an **Enterprise license with the HA feature**, issued for that pair. One license covers both servers. Once it is applied, **Settings → License** shows the type as **Enterprise** with **HA** among the licensed features.
+Running an active/standby pair needs an **Enterprise license with the HA feature**, issued for that pair. One license covers both servers. Once it is applied, **Settings → License** shows the type as **Enterprise**, with **High Availability** marked **Included** under **Features**.
 
 An installation whose license does not include the feature runs normally as a single server — nothing degrades, and HA simply cannot be enabled. You can add it later without rebuilding your projects.
 

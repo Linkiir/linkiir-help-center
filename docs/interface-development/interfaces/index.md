@@ -137,7 +137,7 @@ Saving:
 
 **Run from commit** pins the node to a commit. Saving a new pin reloads the node in the Runtime. Choosing the newest commit means "follow the latest": the node keeps picking up new commits instead of freezing on that one.
 
-On a catalog adapter, choosing a version and **Update** apply as soon as you choose them, not on **Save**. They rewrite the node's files and fields, so they wait until the dialog has no other unsaved changes.
+On a catalog adapter, choosing a version and **Update** apply as soon as you choose them, not on **Save**. They rewrite the node's files and fields, so they wait until the dialog has no other unsaved changes. So do **Edit adapter**, **Release new version** and **Bring in changes**, which appear when the grid publishes the node's catalog. While the node is being edited, its **Catalog** section shows **Editing**, and those two buttons replace the version list and **Update**. See [Change an adapter](../../catalogs/publishing.md#change-an-adapter).
 
 **Unlink** waits for **Save**. Clicking it marks the node to be unlinked, and the button changes to **Keep linked** in case you change your mind. Unlinking leaves the node's files as they are and makes them yours to change.
 
@@ -150,10 +150,12 @@ Any field in the **Configure** dialog can take one of the project's [variables](
 1. Click the `{x}` button at the end of the field.
 2. Pick a variable. Each one shows its value; a secret shows **Secret**.
 
+Only text, path, number and password fields have the `{x}` button. On/off switches and lists don't: a value that isn't on, off or one of the options couldn't be checked until the node runs.
+
 What the field holds afterwards depends on the field:
 
 - **Text and path fields** get `${project:NAME}` at the cursor, so it can sit inside other text: `https://${project:API_HOST}/v1`. A line under the field shows what the text comes to.
-- **Number, on/off and list fields** show the variable in place of their control, with its value. Click **×** to go back to a normal value.
+- **Number fields** show the variable in place of their control, with its value. Click **×** to go back to a normal value. An on/off or list field that already holds a variable shows it the same way, so you can clear it.
 - **Password fields** take the variable as their whole value, and a line under the field says which variable they use. Only password fields offer secret variables.
 
 You can also type `${project:NAME}` yourself. To keep a literal `${` in a value, write `$${`. Text such as `${name}`, with no `project:`, is left as it is.
@@ -179,6 +181,7 @@ Each setting has its own permission. Without it, that control is read-only and i
 | --- | --- |
 | A field's value | **Edit config values** |
 | Adding, removing or redefining a custom parameter. A catalog version, **Update** or **Unlink**. | **Edit config fields** |
+| **Edit adapter**, **Release new version**, **Bring in changes** | **Manage catalogs** |
 | Name, description, **Debug Logging** | **Edit node details** |
 | **Payload Encryption** | **Change payload encryption** |
 | **Permissions** | **Edit node permissions** |
@@ -218,31 +221,64 @@ Beyond the fields a node type defines, you can add your own to a node's configur
 
 Nodes created from a Linkiir-supplied template have their built-in fields locked: you can change a value, but not a label, type, or option list, and you cannot remove or move one. Fields you add yourself remain fully editable.
 
-To reorder fields, use the **Node Config** panel on the Scripting page. Switch it to **Editing**, then drag a field by the grip to the left of its name. To use the keyboard, focus the grip, press Space, move the field with the arrow keys, and press Space again. Locked fields have no grip and keep their order. Fields you added can go above, below, or between them. The new order is saved as soon as you drop the field.
+Add them on the **Configure** dialog's [Custom Parameters](#custom-parameters) tab, from the Workflow Builder or from the **Node Config** panel on the Scripting page. That panel shows the same cards and **Configure** button as the builder's panel. A field saved from it is left as an uncommitted change, like a script edit, for you to commit from **Source Control**.
 
 ## Editing the canvas
 
-Adding, moving, connecting, and deleting all happen in the Workflow Builder's **Edit** mode. Outside it the canvas is read-only, though you can still select a node to read its parameters and open its script.
+The canvas is always editable: add, move, connect and delete nodes straight away, with no mode to switch into. Saving those changes needs **Edit workflows**.
 
 Right-click a node for:
 
 | Item | Available |
 | --- | --- |
-| **Configure** | Always, once the node has been saved to the canvas. Opens the node's [Configure dialog](#the-configure-dialog) |
+| **Configure** | Once the node has been saved to the canvas. Opens the node's [Configure dialog](#the-configure-dialog) |
 | **Create template** | Always |
-| **Add to catalog** | With **Manage catalogs**, once the node has been saved to the canvas |
+| **Add to catalog** | With **Manage catalogs**, once the node has been saved to the canvas. A node being edited as its catalog adapter has **Release new version** here instead. |
 | **Edit script** | Always, except on File/FTP and Database nodes, which have no script |
-| **Remove upstream connection** | Edit mode |
-| **Remove downstream connection** | Edit mode, and not on a destination node |
-| **Delete node** | Edit mode |
+| **Remove upstream connection** | Always |
+| **Remove downstream connection** | Not on a destination node |
+| **Delete node** | Always |
 
-Right-click a connection, in edit mode, for **Delete connection** — that one line only, rather than everything running into or out of a node.
+Right-click a connection for **Delete connection**, which removes that one connection only, not every connection into or out of a node. You can also select nodes or connections and press **Delete**.
 
-Removing a connection and deleting a node each ask before they act, naming what they are about to change: the node by name, or the two nodes a connection joins. Canvas changes stay local until you click **Save**; **Cancel** restores the canvas as it was when you entered edit mode.
+Deleting a node and removing a connection each ask first. The prompt names what is going: the node by name, with the number of connections that go with it, or the two nodes a connection joins.
+
+### Saving, cancelling and undoing
+
+**Save** and **Cancel** appear above the canvas only while it has unsaved changes. Nothing reaches the project until you click **Save**. **Cancel** puts the canvas back to how it was last saved.
+
+**Undo** and **Redo**, beside them, step through your unsaved changes one at a time: a node added or deleted, a connection made or removed, a node moved, **Organize**. Use the keyboard as well: **Ctrl+Z** to undo and **Ctrl+Y** to redo (**⌘Z** and **⇧⌘Z** on a Mac). The shortcuts are ignored while you are typing in a field or have a dialog open. Undo only moves nodes and changes what is on the canvas. A node's settings, saved from its **Configure** dialog, stay as they are.
+
+The Workflow Builder asks before throwing unsaved changes away: when you switch project or workflow, create one, open the Scripting page, or leave the page.
+
+### Workflow history
+
+**Workflow history**, beside **Undo** and **Redo**, lists the changes saved to the workflow's canvas, newest first, with who made each one and when. These are nodes added or deleted and connections made or removed. Script and setting changes aren't listed: they are in the node's history on the Scripting page.
+
+Click **Undo** on a change to reverse it. The undo is saved straight away, and you don't need to click **Save**:
+
+- Undoing a node's deletion brings the node back with its files, settings and connections.
+- Undoing an added node or connection removes it again.
+- Any change in the list can be undone, not just the latest one, as long as nothing saved since depends on it. For example, a node that has been edited since it was added can't be removed this way; delete it from the canvas instead.
+- The undo is added to the list as a change of its own, so you can undo the undo.
+- A change that can't be undone says **Can't undo**. Point at it to see why.
+
+The oldest entry marks where the history starts, with **Start of history** in place of **Undo**: **Workflow created**, or, for a workflow [moved from another project](../../administration/integrations/index.md#moving-a-workflow-to-another-project), **Moved here from project** and that project's name. Changes made before a move stay in the old project's history.
+
+Undoing needs **Edit workflows**. It is unavailable while the canvas has unsaved changes: save or cancel them first.
+
+### Changes to a running workflow
+
+Running nodes keep the nodes and connections they started with. When you save or undo a change to nodes or connections while the workflow is running, it doesn't take effect until the workflow restarts:
+
+- A new connection carries no messages, and a removed one still carries them.
+- A new node isn't started, and a deleted node keeps running.
+
+The Workflow Builder shows **Restart to apply** above the canvas when this happens. Click **Restart workflow** to restart it with the saved nodes and connections. Restarting stops any deleted nodes that are still running. Restarting needs **Start/stop**. You can also dismiss the notice and restart later.
 
 Deleting a node removes it, and all its files, from every user's copy of the project, including changes to it that nobody has committed yet. Anything you want to keep from a node is safe once committed: the node's committed files stay in the project's history.
 
-The breadcrumb above the canvas switches project and workflow, and creates them too: the project dropdown offers **New project** and the workflow dropdown **New workflow**, each taking a name and description and opening what it creates.
+The workflow picker above the canvas switches workflow without choosing a project first. It lists every workflow in the projects you can open, each with its project's name under it, and a long list can be searched by workflow or project name. **New workflow** at the top of the list opens the **Add workflow** dialog: choose the **Project** (its list offers **New project** too), enter a **Name** and optional **Description**, and click **Create workflow**. The Builder then opens the new workflow.
 
 ## Reference pages
 
