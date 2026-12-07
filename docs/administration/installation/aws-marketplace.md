@@ -79,9 +79,9 @@ Use `http://EC2_HOST:8080/` only over a trusted private network. For production,
 
 ## Configure production log storage
 
-SQLite is temporary, single-machine storage intended for development. Before production traffic:
+SQLite is temporary, single-machine storage intended for development and testing. Before production traffic:
 
-1. Provision PostgreSQL or Microsoft SQL Server, for example on Amazon RDS, in a network reachable from the Linkiir instance.
+1. Provision PostgreSQL, Microsoft SQL Server, Oracle, or MySQL/MariaDB, for example on Amazon RDS or Aurora, in a network reachable from the Linkiir instance.
 2. Allow database access only from the Linkiir security group, and use a dedicated database user.
 3. Open **Settings → Logs**, select the database type, and enter the connection settings.
 4. Test connectivity, restart the Log Archiver instances, and verify that new events are archived.

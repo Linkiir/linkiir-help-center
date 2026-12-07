@@ -14,7 +14,7 @@ flowchart TB
     B[Server B: warm standby - UI only]
     Q[Message broker cluster: 3 nodes]
     WD[(Shared working directory)]
-    DB[(Log database: PostgreSQL or MS SQL)]
+    DB[(Log database: PostgreSQL, MS SQL, Oracle or MySQL/MariaDB)]
     LB --> A
     LB -. standby .-> B
     A --> Q
@@ -30,7 +30,7 @@ flowchart TB
 | --- | --- | --- |
 | Linkiir servers | 1 | 2, one active at a time |
 | Working directory | Local | Shared, one directory both servers open |
-| Log database | PostgreSQL or MS SQL | PostgreSQL or MS SQL, reachable from both |
+| Log database | PostgreSQL, MS SQL, Oracle or MySQL/MariaDB | PostgreSQL, MS SQL, Oracle or MySQL/MariaDB, reachable from both |
 | Broker | External cluster | External cluster, three nodes |
 | Server failure | A maintenance event | A failover of seconds |
 | License | Enterprise | Enterprise with the HA feature |

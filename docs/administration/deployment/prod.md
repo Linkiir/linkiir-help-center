@@ -9,7 +9,7 @@ Production should use infrastructure managed to the organization’s availabilit
 ## Recommended profile
 
 - External Kafka cluster rather than a single bundled broker.
-- PostgreSQL or MS SQL for the Log Archive DB.
+- PostgreSQL, MS SQL, Oracle or MySQL/MariaDB for the Log Archive DB. See [Log Archive Database](../configurations/log-archive-database.md).
 - TLS for remote Grid/API access and secure broker protocols where required.
 - Named service accounts and least privilege.
 - Scheduled working-directory and database backups.

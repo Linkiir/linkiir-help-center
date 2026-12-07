@@ -73,7 +73,7 @@ Deleting rows frees space inside the database; handing that space back to the fi
 | --- | --- | --- |
 | **SQLite, first purge** | The database file is rebuilt compacted. The compacted copy is written before the original is replaced, so this needs free space on the same volume of about 1.15 times the current file size — a 20 GB archive wants roughly 23 GB free. | Stopped for the duration. Nothing is lost — records wait on the queue and are archived when it comes back. |
 | **SQLite, later purges** | Freed pages are returned incrementally, a chunk at a time. | Keeps running. |
-| **PostgreSQL / MS SQL** | Rows are deleted; reclaiming the storage is left to the database server, which manages its own files. | Keeps running. |
+| **PostgreSQL / MS SQL / Oracle / MySQL / MariaDB** | Rows are deleted; reclaiming the storage is left to the database server, which manages its own files. | Keeps running. |
 
 The rebuild is a one-off: it switches the file to incremental reclaim on the way through, so every later purge is the cheap path. The confirmation window tells you in advance which of the three applies, and warns you if there is not enough free disk to rebuild — in that case the purge still runs, and the space it frees is reused by new records instead of returned.
 

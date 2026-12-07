@@ -90,7 +90,7 @@ The labels below are the ones on screen. "Node" and "peer" are the page's words 
 | Check | Passes when |
 | --- | --- |
 | **Working directory writable** | The shared working directory is writable by the Linkiir service account |
-| **Log backend supports concurrent writers** | The log database is PostgreSQL or MS SQL. It names the engine it found |
+| **Log backend supports concurrent writers** | The log database is PostgreSQL, MS SQL, Oracle or MySQL/MariaDB, and MySQL/MariaDB connects with Host and Port rather than a Unix socket. It names the engine it found |
 | **License includes HA** | The license is Enterprise with the HA feature — see [HA Licensing](licensing.md) |
 | **Node identity configured** | Each server has a stable identity |
 | **Pair has exactly two nodes** | Both servers are registered, and no third installation is present |

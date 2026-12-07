@@ -10,7 +10,7 @@ Practices worth adopting early, when they cost nothing, rather than after an inc
 
 **Use your own Kafka cluster in production.** Bundled brokers are excellent for DEV and TEST. Production wants replication, monitoring, backup planning, and a team that owns it.
 
-**Use PostgreSQL or MS SQL for production message history.** SQLite suits one local installation. Anything beyond that wants central backup, real tooling, and room to scale.
+**Use PostgreSQL, MS SQL, Oracle or MySQL/MariaDB for production message history, including HA.** SQLite is fine for DEV and TEST. Production wants central backup, real tooling, and room to scale.
 
 **Keep broker retention longer than your worst plausible outage.** Retention is what gives message-history recording time to catch up after downtime. Too short, and an extended outage costs you history permanently.
 

@@ -24,7 +24,7 @@ flowchart TB
     end
     subgraph shared [Shared resources - you provide]
         WD[(Working directory:<br/>settings, users, projects)]
-        DB[(Log database:<br/>PostgreSQL or MS SQL)]
+        DB[(Log database:<br/>PostgreSQL, MS SQL,<br/>Oracle or MySQL/MariaDB)]
     end
     Q[Message broker cluster - 3 nodes]
     U --> LB
@@ -49,7 +49,7 @@ Both servers are installed identically and are interchangeable. The only differe
 | **Integration runtime** | Executes your workflows and node scripts | The active server only |
 | **Log archiver** | Writes message history and log records to the log database | The active server only |
 | **Shared working directory** | Holds settings, users, roles, and projects, so both servers work from one set | Shared storage you provide |
-| **Log database** | Holds message history and searchable log records | PostgreSQL or MS SQL you provide |
+| **Log database** | Holds message history and searchable log records | PostgreSQL, MS SQL, Oracle or MySQL/MariaDB you provide |
 | **Message broker cluster** | Carries messages between workflow steps, and holds them during a failover | Three nodes, yours or managed |
 | **Front door** | Sends client traffic to whichever server is active | Load balancer or virtual IP you provide |
 

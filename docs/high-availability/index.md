@@ -82,7 +82,7 @@ flowchart TB
     B[Linkiir server B]
     Q[Message broker cluster: 3 nodes]
     WD[(Shared working directory)]
-    DB[(Log database: PostgreSQL or MS SQL)]
+    DB[(Log database: PostgreSQL, MS SQL, Oracle or MySQL/MariaDB)]
     C --> LB
     LB --> A
     LB -. only when A is not active .-> B

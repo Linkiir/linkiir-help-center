@@ -25,15 +25,15 @@ Let running workflows drain first — in-flight messages are not migrated. See [
 
 ## Should production use SQLite for the Log DB?
 
-No. Use PostgreSQL or MS SQL.
+No. Use PostgreSQL, MS SQL, Oracle or MySQL/MariaDB. That includes an HA pair.
 
-SQLite is convenient for a single local installation, but it supports one writer, which rules out scaling message-history recording and gives you no central backup or operational tooling. See [Log Archive Database](../administration/configurations/log-archive-database.md).
+SQLite is fine for DEV and TEST, but it supports one writer, which rules out scaling message-history recording and gives you no central backup or operational tooling. See [Log Archive Database](../administration/configurations/log-archive-database.md).
 
-## PostgreSQL or MS SQL for the Log DB?
+## Which database for the production Log DB?
 
 Whichever your organisation already runs well.
 
-Both are fully supported and both scale to multiple writers. Message-history performance depends far more on schema maintenance, indexing, storage, and retention policy than on which product you pick.
+PostgreSQL, MS SQL, Oracle and MySQL/MariaDB are all fully supported, and all scale to multiple writers. Message-history performance depends far more on schema maintenance, indexing, storage, and retention policy than on which product you pick.
 
 ## Why are there several Log Archiver instances?
 
@@ -49,7 +49,7 @@ Sizing is straightforward:
 
 Adding instances beyond that point changes nothing. Watch lag before scaling up.
 
-Multiple instances require PostgreSQL or MS SQL. Do not configure more than one against SQLite.
+Multiple instances require PostgreSQL, MS SQL, Oracle or MySQL/MariaDB. Do not configure more than one against SQLite.
 
 ## Does recording message history slow down or consume my messages?
 

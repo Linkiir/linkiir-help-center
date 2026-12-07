@@ -2,7 +2,7 @@
 title: HA System Requirements
 sidebar_label: System Requirements
 description: Servers, sizing, shared storage, database, broker cluster, network ports, and time synchronisation required for a Linkiir HA deployment.
-keywords: [HA requirements, sizing, shared storage, PostgreSQL, MS SQL, ports, latency]
+keywords: [HA requirements, sizing, shared storage, PostgreSQL, MS SQL, Oracle, MySQL, MariaDB, ports, latency]
 ---
 
 # HA System Requirements
@@ -17,7 +17,7 @@ Linkiir is lightweight. A single 4-vCPU instance sustains a few thousand message
 | --- | --- | --- | --- | --- |
 | Linkiir server (×2) | 2–4 cores | 4–8 GB | 50 GB SSD | 4 GB is comfortable for most workloads |
 | Broker node (×3) | 2–4 cores | 4–8 GB | Sized by retention, below | Leave memory free for the operating system's page cache |
-| Log database | 2–4 cores | 8 GB or more | Sized by retention | PostgreSQL or MS SQL. Needs its own HA |
+| Log database | 2–4 cores | 8 GB or more | Sized by retention | PostgreSQL, MS SQL, Oracle or MySQL/MariaDB. Needs its own HA |
 | Shared storage | — | — | 50 GB or more | Under 2 ms round-trip latency, and must honour file locks |
 | Front door | 1–2 cores | 1 GB | — | Or use a load balancer you already run |
 
@@ -62,11 +62,13 @@ Platform notes: on Windows this is typically an SMB share, and the Linkiir servi
 
 | Requirement | Detail |
 | --- | --- |
-| Engine | **PostgreSQL or MS SQL**. Either server has to be able to write to it |
+| Engine | **PostgreSQL, MS SQL, Oracle or MySQL/MariaDB**. Either server has to be able to write to it |
+| Client driver | Installed on **both** servers, because the archiver runs on whichever is active. See [Database Drivers](../administration/configurations/database-drivers.md) |
+| Connection | MySQL/MariaDB must use **Host and Port**. A Unix socket only reaches a database on the same machine, so the readiness check fails it |
 | Reachability | From **both** servers, not only the currently active one |
 | High availability | Provided by your database platform — replication, AlwaysOn, or a managed multi-zone offering |
 
-SQLite serves one writer at a time, which suits a single-server installation. Use PostgreSQL or MS SQL for a pair, and migrate before the build if your current installation is on SQLite. See [Adding HA to an existing installation](planning-your-deployment.md#adding-ha-to-an-existing-installation).
+SQLite serves one writer at a time, which suits DEV and TEST. Use PostgreSQL, MS SQL, Oracle or MySQL/MariaDB for a pair, and migrate before the build if your current installation is on SQLite. See [Adding HA to an existing installation](planning-your-deployment.md#adding-ha-to-an-existing-installation).
 
 A promoted server that cannot reach the database comes up without its archiver, so include both servers in your database firewall rules from the start. See [Log Archive Database](../administration/configurations/log-archive-database.md).
 

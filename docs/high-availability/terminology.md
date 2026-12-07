@@ -66,7 +66,7 @@ Patching the pair without downtime: patch the standby, let it rejoin, step down 
 The single directory holding your settings, users, roles, and projects. Both servers open the **same** directory, at the **same** path, so both work from one set of data. This is the resource an HA deployment depends on most.
 
 **Log database**
-The database holding message history and log records. An HA deployment requires PostgreSQL or MS SQL, because either server has to be able to write to it. SQLite serves one writer at a time, so it suits a single-server installation rather than a pair.
+The database holding message history and log records. An HA deployment requires PostgreSQL, MS SQL, Oracle or MySQL/MariaDB, because either server has to be able to write to it. SQLite serves one writer at a time, so it suits DEV and TEST, not production or a pair.
 
 **Front door**
 Whatever sends client traffic to the active server: a load balancer, a floating virtual IP, or in the simplest posture a DNS change. The pair fails over with or without one, but a client pointed directly at a dead server keeps trying that server.
