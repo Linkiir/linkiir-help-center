@@ -24,6 +24,17 @@ const FeatureList: FeatureItem[] = [
     ),
   },
   {
+    title: 'Administration',
+    to: '/docs/administration/',
+    Svg: require('@site/static/img/feat-administration.svg').default,
+    description: (
+      <>
+        Installation, licensing, upgrades, deployment environments,
+        configuration, backups, security, and troubleshooting.
+      </>
+    ),
+  },
+  {
     title: 'Interface Development',
     to: '/docs/interface-development/',
     Svg: require('@site/static/img/feat-interface-development.svg').default,
@@ -46,13 +57,24 @@ const FeatureList: FeatureItem[] = [
     ),
   },
   {
-    title: 'Administration',
-    to: '/docs/administration/',
-    Svg: require('@site/static/img/feat-administration.svg').default,
+    title: 'AI Clients (MCP)',
+    to: '/docs/ai-clients/',
+    Svg: require('@site/static/img/feat-ai-clients.svg').default,
     description: (
       <>
-        Installation, licensing, upgrades, deployment environments,
-        configuration, backups, security, and troubleshooting.
+        Connect Claude Code, Cursor, VS Code, and other MCP clients so an
+        agent can read, diagnose, and edit your interfaces as you.
+      </>
+    ),
+  },
+  {
+    title: 'Catalogs',
+    to: '/docs/catalogs/',
+    Svg: require('@site/static/img/feat-catalogs.svg').default,
+    description: (
+      <>
+        Subscribe to, use, and publish versioned adapter templates and
+        libraries over git or a folder, including offline delivery.
       </>
     ),
   },
@@ -64,6 +86,17 @@ const FeatureList: FeatureItem[] = [
       <>
         Active/standby pairs, the five supported topologies, system
         requirements, and how HA differs from backup and disaster recovery.
+      </>
+    ),
+  },
+  {
+    title: 'API',
+    to: '/docs/api/',
+    Svg: require('@site/static/img/feat-api.svg').default,
+    description: (
+      <>
+        The Lua Scripting API available inside node scripts, and the Web API
+        the Linkiir server exposes for automation.
       </>
     ),
   },
@@ -86,6 +119,17 @@ const FeatureList: FeatureItem[] = [
       <>
         Open a ticket by email or the support portal, what to expect in your
         inbox, and the 24/7 urgent production support policy.
+      </>
+    ),
+  },
+  {
+    title: 'Release Notes',
+    to: '/docs/release-notes/',
+    Svg: require('@site/static/img/feat-release-notes.svg').default,
+    description: (
+      <>
+        Linkiir Grid product releases, and adapter catalog releases organized
+        by catalog.
       </>
     ),
   },

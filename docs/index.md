@@ -33,6 +33,23 @@ About 20 minutes on a local machine.
   <span class="lnk-card__body">Install Linkiir and build your first interface.</span>
 </a>
 
+<a class="lnk-card lnk-card-link" href="/docs/administration/">
+  <svg class="lnk-card__icon" viewBox="0 0 32 32" aria-hidden="true">
+    <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3.5" y="4" width="25" height="6.5" rx="3.25" />
+      <rect x="3.5" y="13" width="25" height="6.5" rx="3.25" />
+      <rect x="3.5" y="22" width="25" height="6.5" rx="3.25" />
+    </g>
+    <g fill="currentColor">
+      <circle cx="8.2" cy="7.25" r="1.5" />
+      <circle cx="8.2" cy="16.25" r="1.5" />
+      <circle cx="8.2" cy="25.25" r="1.5" />
+    </g>
+  </svg>
+  <span class="lnk-card__title">Administration</span>
+  <span class="lnk-card__body">Licensing, upgrades, deployment environments, configuration, backups, security, troubleshooting.</span>
+</a>
+
 <a class="lnk-card lnk-card-link" href="/docs/interface-development/">
   <svg class="lnk-card__icon" viewBox="0 0 32 32" aria-hidden="true">
     <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -61,21 +78,27 @@ About 20 minutes on a local machine.
   <span class="lnk-card__body">Prebuilt connectors for EHR, CRM, medical device, cloud storage, messaging, and AI systems.</span>
 </a>
 
-<a class="lnk-card lnk-card-link" href="/docs/administration/">
+<a class="lnk-card lnk-card-link" href="/docs/ai-clients/">
   <svg class="lnk-card__icon" viewBox="0 0 32 32" aria-hidden="true">
     <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-      <rect x="3.5" y="4" width="25" height="6.5" rx="3.25" />
-      <rect x="3.5" y="13" width="25" height="6.5" rx="3.25" />
-      <rect x="3.5" y="22" width="25" height="6.5" rx="3.25" />
-    </g>
-    <g fill="currentColor">
-      <circle cx="8.2" cy="7.25" r="1.5" />
-      <circle cx="8.2" cy="16.25" r="1.5" />
-      <circle cx="8.2" cy="25.25" r="1.5" />
+      <path d="M14 5c0 6 3.5 9.5 9.5 9.5C17.5 14.5 14 18 14 24c0-6-3.5-9.5-9.5-9.5C10.5 14.5 14 11 14 5z" />
+      <path d="M24.5 20.5c0 2.6 1.4 4 4 4-2.6 0-4 1.4-4 4 0-2.6-1.4-4-4-4 2.6 0 4-1.4 4-4z" />
     </g>
   </svg>
-  <span class="lnk-card__title">Administration</span>
-  <span class="lnk-card__body">Licensing, upgrades, deployment environments, configuration, backups, security, troubleshooting.</span>
+  <span class="lnk-card__title">AI Clients (MCP)</span>
+  <span class="lnk-card__body">Connect Claude Code, Cursor, VS Code, and other MCP clients so an agent can read, diagnose, and edit your interfaces.</span>
+</a>
+
+<a class="lnk-card lnk-card-link" href="/docs/catalogs/">
+  <svg class="lnk-card__icon" viewBox="0 0 32 32" aria-hidden="true">
+    <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M16 4l12 6-12 6-12-6z" />
+      <path d="M4 16l12 6 12-6" />
+      <path d="M4 22l12 6 12-6" />
+    </g>
+  </svg>
+  <span class="lnk-card__title">Catalogs</span>
+  <span class="lnk-card__body">Subscribe to, use, and publish versioned adapter templates and libraries, including offline delivery.</span>
 </a>
 
 <a class="lnk-card lnk-card-link" href="/docs/high-availability/">
@@ -90,6 +113,19 @@ About 20 minutes on a local machine.
   <span class="lnk-card__title">High Availability</span>
   <span class="lnk-card__body">Active/standby pairs, topologies, system requirements, backup and disaster recovery.</span>
 </a>
+
+<a class="lnk-card lnk-card-link" href="/docs/api/">
+  <svg class="lnk-card__icon" viewBox="0 0 32 32" aria-hidden="true">
+    <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M10.5 9L4 16l6.5 7" />
+      <path d="M21.5 9L28 16l-6.5 7" />
+      <path d="M18.5 6.5l-5 19" />
+    </g>
+  </svg>
+  <span class="lnk-card__title">API</span>
+  <span class="lnk-card__body">The Lua Scripting API used inside node scripts, and the Web API the Linkiir server exposes.</span>
+</a>
+
 <a class="lnk-card lnk-card-link" href="/docs/faq/">
   <svg class="lnk-card__icon" viewBox="0 0 32 32" aria-hidden="true">
     <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -113,6 +149,19 @@ About 20 minutes on a local machine.
   </svg>
   <span class="lnk-card__title">Support</span>
   <span class="lnk-card__body">Open a ticket by email or the support portal, and the 24/7 urgent production support policy.</span>
+</a>
+
+<a class="lnk-card lnk-card-link" href="/docs/release-notes/">
+  <svg class="lnk-card__icon" viewBox="0 0 32 32" aria-hidden="true">
+    <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M7.5 3.5h11l6 6v19h-17z" />
+      <path d="M18.5 3.5v6h6" />
+      <path d="M11.5 16h9" />
+      <path d="M11.5 21h9" />
+    </g>
+  </svg>
+  <span class="lnk-card__title">Release Notes</span>
+  <span class="lnk-card__body">Linkiir Grid product releases, and adapter catalog releases by catalog.</span>
 </a>
 
 </div>
