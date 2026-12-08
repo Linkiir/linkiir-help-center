@@ -32,7 +32,7 @@ Every tool takes GUIDs, which the agent gets from `project_list` and `workflow_l
 | `node_errors` | A node's recent errors, with masked summaries |
 | `logs_search` / `logs_related` | Log records by project, node, level, type, id, time or text (masked text only) |
 | `log_payload` | One record's content, masked. *Not offered when message content is off* |
-| `git_status` / `git_diff` / `git_log` | Uncommitted changes in your development copy, and commit history. Changes to data files are summarised, not shown |
+| `git_status` / `git_diff` / `git_log` | Uncommitted changes in your development copy, and commit history. Changes to data files, and to any file that holds a message (such as a sample saved as `.json`), are not shown; `node_file_read` shows such a file masked |
 | `schema_catalog` / `schema_definition` | HL7 v2, X12, FHIR and CDA messages, segments, data types, tables and templates |
 | `data_map_check` | A Data Map node's checks: issues, required elements filled, auto-map suggestions, out-of-date generated files. Changes nothing |
 | `code_tables` | A Data Map node's code tables |
@@ -50,7 +50,7 @@ All of these work on **your development copy** and commit nothing, except the la
 | `node_entry_rename` / `node_entry_move` | Rename or move a file or folder within a node |
 | `node_sample_create` / `node_sample_update` | Save or change a sample message |
 | `node_update_config` | Change config field values by label. Password fields can't be changed by an agent |
-| `node_run_test` | Run Test, always simulated, on a saved sample (masked) or the agent's own sample message |
+| `node_run_test` | Run Test, always simulated, on a saved sample (masked) or the agent's own sample message. Password fields and secret project variables read as a placeholder |
 | `node_create` | Add a node to a workflow, from a template or a node type |
 | `node_connect` | Connect two nodes |
 | `workflow_create` | Add an empty workflow |

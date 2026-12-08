@@ -231,6 +231,7 @@ Points worth knowing before you use it:
 - **The key has no passphrase**, because nothing can type one during an unattended push. Its protection is file permissions on the server, plus its exclusion from the instance repository.
 - **The private key is never shown, downloaded, or committed.** Only its path is stored on the profile.
 - **A key is per user and self-service.** Anyone can generate and test their own key from their own row; doing it for somebody else needs **Manage users**.
+- **A passing test trusts the host.** The first successful test of a host records its host key on your account, and your pushes, pulls and clones trust it from then on, whether the profile points at a generated key or an existing one elsewhere on the server.
 - **A test can fail where a real push succeeds.** The test deliberately ignores the server's SSH configuration so that a pass proves *this* key works — a host reached through a jump host or a rewritten host name is the case to expect this on.
 - **Generated keys are not in the instance repository**, so they are not carried by the backup remote Linkiir pushes to. After restoring an instance from that remote, regenerate each user's key and register the new public half. A filesystem copy of the working directory does include them. See [Backup and Restore](../backup-restore/index.md).
 
@@ -242,7 +243,7 @@ Points worth knowing before you use it:
 
 Edit the user and, under **Password**, set **New password** and re-type it in **Confirm new password**. Leaving both blank keeps the current password. Once a new one is typed, the [password rules](#password-rules) checklist appears, and **Save** is available only when the password meets them and the two match.
 
-Users can change their own password this way — the Edit button appears on your own row whether or not you hold **Manage users**. Changing your own password also needs your **Current password**, whatever roles you hold, so a session left open cannot be used to lock you out of your account. A wrong current password is refused with *Current password is incorrect*, and nothing is saved.
+Users can change their own password this way — the Edit button appears on your own row whether or not you hold **Manage users**. Changing your own password also needs your **Current password**, whatever roles you hold, so a session left open cannot be used to lock you out of your account. A wrong current password is refused with *Current password is incorrect*, and nothing is saved. Once it is changed, you are signed out of every other browser and your [AI client access tokens](../../ai-clients/connect.md) are revoked; the session you changed it from stays signed in.
 
 An administrator resets someone else's password the same way, without knowing their current one. That signs the user out everywhere, and they are asked to choose their own password at their next sign-in, so only they go on knowing it. There is no "forgot password" flow: a forgotten password is reset by an administrator, and a lost `admin` password from the command line — see [Recover a lost admin password](../../getting-started/first-login.md#recover-a-lost-admin-password).
 

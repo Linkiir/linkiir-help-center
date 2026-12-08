@@ -26,6 +26,8 @@ keywords: [MCP troubleshooting, 401, 403, 404, 429, https_required, invalid_toke
 | Content reads *[withheld: message content is switched off …]* | **Message content** is **Off** | Expected, or ask an administrator to set **Masked** |
 | Run Test results show `█` in fields | The agent ran on a saved sample, which runs masked | Expected. Have the agent pass its own test message instead |
 | A web, database or mail call in Run Test returns a simulated result | Run Test from an agent is always simulated | Expected. Run the script yourself in the editor to test real I/O |
+| A secret reads *[secret withheld from AI Run Test]* in Run Test, or the script fails using it | An agent's Run Test never gets password fields or secret project variables | Expected; the stored secret is fine. Run the script yourself in the editor to test with the real values |
+| `git_diff` says a file *holds a message, so its changes are not shown* | The file is a message, such as a sample saved as `.json`, which a diff can't mask | Expected. The agent can read it masked with `node_file_read` |
 | The agent's change doesn't show on the running interface | Agents change your development copy and never commit | Review the change in **Source Control** and commit it |
 
 The Grid records refused and throttled attempts in **Logs** as `MCP_AUTH_THROTTLED` and `MCP_TOOL_CALL` (outcome *refused*) audit events.

@@ -39,7 +39,7 @@ Every FHIR message and CDA document is masked by a fixed set of [built-in FHIR a
 | **JSON & XML Key Names** | JSON and XML: the value of every key or element with that name, wherever it appears | `ssn` |
 | **Additional JSON & XML Paths** | JSON and XML: values at a path | `Observation.performer.display`, `$.patient.ssn` |
 
-Linkiir recognises the payload's kind from its content. Plain text that is none of the three is left as it is.
+Linkiir recognises the payload's kind from its content. Plain text that is none of the three is left as it is. An HL7 v2 batch file, one that starts with an `FHS` or `BHS` header, is HL7 v2: every message in it is masked.
 
 ### Built-in FHIR and CDA paths
 

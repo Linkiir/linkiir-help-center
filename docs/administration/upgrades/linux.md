@@ -29,6 +29,7 @@ The installer:
 - Aborts if processes do not release within the stop timeout.
 - Replaces `/opt/linkiir`.
 - Preserves `/etc/linkiir/config.ini`, `/etc/linkiir/linkiir.env`, and `/var/lib/linkiir`.
+- Keeps the queue settings in `config.ini`, so it doesn't ask for broker details again. A `--queue` mode or broker option that differs from them is ignored, with a warning; to change the queue, edit the `[queue]` section of `config.ini`.
 
 After upgrade:
 

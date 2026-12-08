@@ -60,6 +60,8 @@ If it reports that the verb is implemented by the platform installer, treat back
 
 **Settings → Instance → Backup** pushes the instance's settings, users and roles to an empty git repository over SSH, on demand with **Back Up Now** or on a schedule with **Scheduled Backups**. **Restore from Remote** pulls an instance back from such a repository and replaces this grid's settings, users, projects, and template groups with it, re-cloning each project and template group from its own remote.
 
+A restore replaces only what a backup carries: the settings files and each user's profile. Everything else on this grid stays as it is, including each user's SSH key and trusted hosts, logs, staged updates and the HA lease. A user who isn't in the backup is removed, along with their key.
+
 :::caution[The Linkiir encryption key is not in the backup remote]
 The Linkiir encryption key is never committed to the instance repository, so it is not pushed to the backup remote and does not come back with a restore. Keep a copy of it separately, somewhere secure. To restore encrypted values — stored passwords and secrets — on another grid, set the original key on that grid; without it they must be re-entered.
 :::
@@ -78,6 +80,8 @@ The Linkiir encryption key is never committed to the instance repository, so it 
 An undo saves the settings the change made back to what they were before it, the same way as changing them by hand, so the same checks apply. For example, a role created by the change can't be removed while a user still holds it, and a backup repository coming back must still be empty. Anything else changed since is left as it is. When a setting the change made has been changed again since, the undo is refused and says which setting. The undo is a change of its own: it appears at the top of the history, and the change it undid is marked **Undone**.
 
 Undoing a change needs the permission that changing that setting needs, such as **Manage roles** for a role.
+
+Everyone sees the list of changes. Opening one to see its files needs one of the permissions that change instance settings: **Server settings**, **Backup settings**, **Manage users**, **Manage roles**, **Security settings**, **Logging settings**, **Notification settings** or **Software updates**. Without one, the changes are listed but don't open. A change to a user's account also needs **Manage users** to see, and a password is never shown: a password change shows only that the password changed.
 
 Other changes can't be undone, and the button says why:
 
@@ -111,7 +115,7 @@ Use it to move a project between environments or to keep a versioned artifact of
 9. Run controlled interface tests before accepting traffic.
 
 :::note[Generated SSH keys are not in the instance repository]
-Keys Linkiir generates for a user are deliberately excluded from the instance repository, so they are not carried by the backup remote Linkiir pushes to and do not come back with an instance restored from it. Regenerate each user's key afterwards and register the new public half with the git host. A filesystem copy of the working directory does include them, so encrypt and restrict those copies. See [Users and Roles](../configurations/user-roles.md#generate-an-ssh-key).
+Keys Linkiir generates for a user are deliberately excluded from the instance repository, so they are not carried by the backup remote Linkiir pushes to. **Restore from Remote** keeps the key and trusted hosts each user already has on the grid being restored, so restoring a grid onto itself needs nothing more. On a new host, regenerate each user's key afterwards and register the new public half with the git host. A filesystem copy of the working directory does include them, so encrypt and restrict those copies. See [Users and Roles](../configurations/user-roles.md#generate-an-ssh-key).
 :::
 
 :::note[Everyone is signed out after a restore]

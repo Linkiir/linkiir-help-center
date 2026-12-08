@@ -19,7 +19,7 @@ keywords: [MCP, access token, lkp_, Claude Code, Cursor, VS Code, claude mcp add
 
 The token, which starts with `lkp_`, is shown **once**. Linkiir keeps only a fingerprint of it, so copy it now. The same window has ready-to-paste setup for Claude Code, Cursor and VS Code, with your Grid's address and the token already filled in.
 
-Treat the token like a password: anyone who has it can act as you, within its access, until it expires or you revoke it. Revoke it from the same list when you no longer need it, or if it may have leaked.
+Treat the token like a password: anyone who has it can act as you, within its access, until it expires or you revoke it. Revoke it from the same list when you no longer need it, or if it may have leaked. Changing your password revokes all of your tokens, as does an administrator resetting your password or disabling your account, so create new ones afterwards.
 
 ## 2. Add Linkiir to your client
 

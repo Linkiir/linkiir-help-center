@@ -98,9 +98,9 @@ Sign in as `admin` with that password. The card switches to **Choose a new passw
 Points worth knowing:
 
 - **Only `admin`.** Other accounts are reset by an administrator in **Settings → Users**. That reset signs the user out, and they choose their own password at their next sign-in, the same way. The command takes no options.
-- **Run it as the account the Grid runs as.** It writes the `admin` account's file in the working directory, so it needs the same access to that directory as the Grid. It works whether the Grid is running or stopped.
+- **Run it as the account the Grid runs as, or with `sudo`.** It writes the `admin` account's file in the working directory, so it needs the same access to that directory as the Grid. Run as root, it first switches to the account that owns the working directory's `users` folder, the one the Grid runs as, so everything it writes stays readable by the Grid. It works whether the Grid is running or stopped.
 - **Nothing else changes.** Roles, status and the rest of the account are left as they were. If `admin` is disabled, the command says so: it cannot sign in until another administrator enables it.
-- **Sessions already open as `admin`** are held at the password change too, and that change asks for the current password, which is now the temporary one.
+- **Everyone signed in as `admin` is signed out**, and `admin`'s [AI client access tokens](../ai-clients/connect.md) are revoked.
 - **An `admin` managed by your directory** ([External Authentication](../administration/external-auth/index.md)) is refused: reset its password in the directory.
 - The reset is recorded in the instance's history. The temporary password is not written anywhere but the terminal.
 

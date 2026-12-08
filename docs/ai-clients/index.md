@@ -58,6 +58,10 @@ When an agent runs Run Test, no message is pushed, and no database, web, mail, f
 
 If an agent saves a script that adds `live = true`, it is told to tell you.
 
+## Run Test never gets your secrets
+
+When an agent runs Run Test, password fields and secret project variables read as `[secret withheld from AI Run Test]` instead of their real value, and the run isn't given the key to decrypt them. A script that only passes a password on to a connection runs as usual, since that call is simulated anyway. A script that works with the value itself, for example decoding a key or signing a request with it, can fail on the placeholder. The agent is told which values were replaced and that such a failure doesn't mean the stored secret is wrong. Run the script yourself in the editor to test it with the real values.
+
 ## PHI
 
 - **Messages and samples are always masked** for an agent, with your Grid's [PHI masking](../administration/configurations/phi-masking.md) policy, even if your own role may unmask them.
