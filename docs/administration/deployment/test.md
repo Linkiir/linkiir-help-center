@@ -10,7 +10,7 @@ TEST validates complete connectivity and operational behavior before production.
 
 - Separate environment and credentials.
 - Production-like queue security and topic configuration.
-- PostgreSQL or MS SQL when multi-archiver behavior or production query performance must be tested.
+- SQLite for the Log DB, or the database PROD will use (PostgreSQL, MS SQL, Oracle or MySQL/MariaDB) when multi-archiver behavior, production query performance, or the PROD database connection must be tested.
 - Representative message volume and failure scenarios.
 
 ## Test plan

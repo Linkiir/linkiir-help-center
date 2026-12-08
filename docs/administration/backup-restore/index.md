@@ -40,7 +40,7 @@ Restoring the working directory is therefore the cheaper route for replacing a s
 1. Confirm platform health.
 2. Quiesce configuration changes; for a consistent full backup, stop Grid and supervised child processes.
 3. Back up the working directory and configuration.
-4. Back up the Log DB using database-native tools when PostgreSQL/MS SQL is external.
+4. Back up the Log DB using database-native tools when it is an external database (PostgreSQL, MS SQL, Oracle or MySQL/MariaDB).
 5. Back up broker data only when the broker architecture and recovery plan require it; queue backup is separate from Linkiir project backup.
 6. Encrypt the backup and restrict access.
 7. Record version, queue mode, database version, and timestamp.

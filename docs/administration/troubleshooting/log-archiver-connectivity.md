@@ -52,11 +52,13 @@ A connection test is available without any Kafka tooling installed. See [Kafka C
 ## Log DB side
 
 - Verify host, port, database name, and credentials.
-- On MS SQL, confirm Microsoft **ODBC Driver 18 for SQL Server** is installed. See [Database Drivers](../configurations/database-drivers.md).
+- Confirm the database's client driver is installed on the Archiver host: Microsoft **ODBC Driver 18 for SQL Server** for MS SQL, psqlODBC for PostgreSQL, Oracle Instant Client for Oracle, and libmysqlclient or MariaDB Connector/C for MySQL/MariaDB. See [Database Drivers](../configurations/database-drivers.md).
+- For Oracle and MySQL/MariaDB, **Test Connection** reports the Archiver and the Grid separately. If only one fails, the problem is on that side: usually the Archiver's client library, or a CA certificate or TNS file the Grid's account can't read.
 - Confirm the account can read and write the Linkiir schema, and could create it during installation or upgrade.
-- Check free disk space and, on PostgreSQL or MS SQL, transaction log capacity. A full disk stops history cleanly and silently.
+- Check free disk space and, on an external database, its log capacity: the transaction log on MS SQL, WAL on PostgreSQL, redo and archive logs on Oracle, binary logs on MySQL/MariaDB. A full disk stops history cleanly and silently.
 - Confirm firewall and TLS rules between the Linkiir host and the database.
 - On SQLite, confirm only one Archiver is configured. SQLite does not support concurrent writers.
+- On MySQL/MariaDB, an Archiver that won't start with a message naming `max_allowed_packet` needs that server setting raised, or **Max Payload Size** lowered. See [Log Archive Database](../configurations/log-archive-database.md#mysql--mariadb).
 
 ## History stops but nothing looks broken
 

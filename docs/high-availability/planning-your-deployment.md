@@ -39,7 +39,7 @@ These are yours to provide, and they are where HA deployments succeed or fail.
 | Decision | What to record | Reference |
 | --- | --- | --- |
 | **Shared storage** | Platform, the absolute path both servers will use, measured latency, whether file locking works | [System Requirements](system-requirements.md#shared-storage) |
-| **Log database** | PostgreSQL or MS SQL, its HA arrangement, and confirmation both servers can reach it | [System Requirements](system-requirements.md#log-database) |
+| **Log database** | PostgreSQL, MS SQL, Oracle or MySQL/MariaDB, its HA arrangement, and confirmation both servers can reach it | [System Requirements](system-requirements.md#log-database) |
 | **Front door** | Which load balancer or virtual IP, and who administers it | [System Requirements](system-requirements.md#front-door) |
 | **Broker cluster** | Three nodes, self-hosted or managed, and which offering | [System Requirements](system-requirements.md#message-broker-cluster) |
 
@@ -89,7 +89,7 @@ Linkiir will not let HA be enabled until all seven of these pass, so a half-buil
 | Check | What must be true |
 | --- | --- |
 | **Working directory writable** | The shared working directory is writable by the service account |
-| **Log backend supports concurrent writers** | The log database is PostgreSQL or MS SQL |
+| **Log backend supports concurrent writers** | The log database is PostgreSQL, MS SQL, Oracle or MySQL/MariaDB, and MySQL/MariaDB uses Host and Port |
 | **License includes HA** | Enterprise with the HA feature |
 | **Node identity configured** | Each server has a stable identity |
 | **Pair has exactly two nodes** | Both servers registered, and no third installation present |
@@ -100,7 +100,7 @@ Linkiir will not let HA be enabled until all seven of these pass, so a half-buil
 
 **Infrastructure**
 - Three broker nodes, healthy, with replication factor 3
-- Log database is PostgreSQL or MS SQL, reachable from both servers, with its own HA
+- Log database is PostgreSQL, MS SQL, Oracle or MySQL/MariaDB, reachable from both servers, with its own HA, and its client driver installed on both
 - Shared directory at the same absolute path on both, file locking verified, latency under 2 ms
 - Time synchronised on both servers
 
@@ -137,7 +137,7 @@ Linkiir will not let HA be enabled until all seven of these pass, so a half-buil
 You can start with a single server and add HA later, without rebuilding your projects. It involves:
 
 1. Moving the working directory onto shared storage.
-2. Migrating the log database from SQLite to PostgreSQL or MS SQL, if it is not there already.
+2. Migrating the log database from SQLite to PostgreSQL, MS SQL, Oracle or MySQL/MariaDB, if it is not there already.
 3. Adding the second Linkiir server, the three-node broker cluster, and the front door.
 4. Having the license re-issued for a pair.
 

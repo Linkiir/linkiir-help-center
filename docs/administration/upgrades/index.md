@@ -101,15 +101,17 @@ If your server has **no internet access**, Grid can't download the update itself
 If you have the *Manage updates* permission, the About page includes an **Update Settings** card where you can:
 
 - turn automatic update checking on or off,
-- choose the update channel,
+- choose the release channel: `stable` (the default) or `beta`. See [Upgrade to the Latest Beta](beta-channel.md),
 - set how often Grid checks for updates,
 - set a proxy URL, if your network requires one to reach the update server.
 
 These settings only control **checking** and **downloading**. Installing an update is always a deliberate action you confirm on the About page.
 
+## Release channels
+Grid follows the **stable** channel by default. To get beta releases through the rolling upgrade, change the channel to **beta** in **Settings ▸ About ▸ Update Settings**. See [Upgrade to the Latest Beta](beta-channel.md).
 ## After the upgrade
 
-A release that changes the Log DB's browse indexes rebuilds them on first start. On SQLite the **Logs** page says so while it runs — searching is slow and new records are not archived until it finishes — and it runs once. On PostgreSQL and MS SQL the Archiver creates the new indexes as it starts. Allow for it in the maintenance window on a large log database. See [Log Archive Database](../configurations/log-archive-database.md#browse-indexes-are-rebuilt-after-an-upgrade).
+A release that changes the Log DB's browse indexes rebuilds them on first start. On SQLite the **Logs** page says so while it runs — searching is slow and new records are not archived until it finishes — and it runs once. On PostgreSQL, MS SQL, Oracle and MySQL/MariaDB the Archiver creates the new indexes as it starts. Allow for it in the maintenance window on a large log database. See [Log Archive Database](../configurations/log-archive-database.md#browse-indexes-are-rebuilt-after-an-upgrade).
 
 ## Troubleshooting
 

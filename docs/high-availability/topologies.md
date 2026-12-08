@@ -40,7 +40,7 @@ flowchart TB
         K3[Broker 3]
     end
     SMB[(SMB share:<br/>shared working directory)]
-    DB[(MS SQL or PostgreSQL)]
+    DB[(Log database)]
     LB --> A
     LB -. standby .-> B
     A --> SMB
@@ -82,7 +82,7 @@ flowchart TB
         K3[Broker 3]
     end
     NFS[(Shared working directory)]
-    DB[(PostgreSQL)]
+    DB[(Log database)]
     LB --> A
     LB -. standby .-> B
     A --> NFS
@@ -126,7 +126,7 @@ flowchart TB
         K3[Broker 3]
     end
     NFS[(Shared working directory)]
-    DB[(PostgreSQL)]
+    DB[(Log database)]
     LB --> A
     LB -. standby .-> B
     A --> NFS
@@ -166,7 +166,7 @@ flowchart TB
         end
     end
     PV[(Shared volume:<br/>working directory)]
-    DB[(PostgreSQL)]
+    DB[(Log database)]
     ING --> A
     ING -. standby .-> B
     A --> PV

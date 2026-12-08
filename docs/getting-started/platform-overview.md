@@ -43,7 +43,7 @@ A Linkiir installation is one package that brings up everything below. You do no
 | **Runtime** | Runs your nodes and scripts. Starts and stops with your workflows. |
 | **Message queue** | Carries messages between nodes so a slow or stopped downstream node does not lose data. Apache Kafka, either bundled with the package or your own cluster. |
 | **Log Archiver** | Copies message payloads and node events into the Log DB so you can search them later. Runs quietly in the background. |
-| **Log DB** | Where message history lives. SQLite for a local install; PostgreSQL or MS SQL for production. |
+| **Log DB** | Where message history lives. SQLite for DEV and TEST; PostgreSQL, MS SQL, Oracle or MySQL/MariaDB for production. |
 
 The Grid supervises the Runtime and Log Archiver for you. If the Grid is running and healthy, they are too — check `http://127.0.0.1:8080/api/health` to confirm.
 

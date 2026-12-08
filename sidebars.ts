@@ -32,6 +32,7 @@ const sidebars: SidebarsConfig = {
         ]},
         {type: 'category', label: 'Upgrades', link: {type: 'doc', id: 'administration/upgrades/index'}, items: [
           'administration/upgrades/windows', 'administration/upgrades/linux', 'administration/upgrades/macos',
+          'administration/upgrades/beta-channel',
         ]},
         {type: 'category', label: 'Deployment', link: {type: 'doc', id: 'administration/deployment/index'}, items: [
           'administration/deployment/dev', 'administration/deployment/test', 'administration/deployment/prod',
