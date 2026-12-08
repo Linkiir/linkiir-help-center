@@ -76,7 +76,7 @@ A message you have already shaped, such as a trading partner's ORU^R01 with its 
 
 1. Select **+ Message**, then **From another schema…** at the top.
 2. Pick the message. The schemas of the same kind in every project you are on are listed by project and workflow, each folded until you open it or search. **Load a schema file…** reads one from your computer instead.
-3. Check **Name here**. A message is known by its name, so to keep both your own ORU^R01 and the standard one, call yours something like `ORU_R01_LAB`. A name the schema already has is replaced only when you agree.
+3. Check **Name here**. A message is known by its name, so to keep both your own ORU^R01 and the standard one, call yours something like `ORU_R01_LAB`. A name the schema already has is replaced only when you agree. A name is one line; one with a line break is refused.
 
 The copy is exact: the message reads just as it did where it came from. Where this schema defines one of its segments, data types or code sets differently, the copy brings its own beside it, such as a second `OBX` or a `CWE_2`, used only by the copied message. The schema's other messages don't change.
 

@@ -78,7 +78,7 @@ Your own code sits at the top of the node. Everything the Map view manages is in
 | `mapping/init.lua`, `mapping/maps/<name>.lua` | The code generated from the maps | Generated: don't edit |
 | `mapping/helpers/*.lua` | Conversion helpers the generated code uses (`hl7v2.lua`, `fhir.lua`, `convert.lua`, `normalize.lua`, …) | Kept up to date by the Map view |
 | `mapping/codetables/<name>.lua` | The node's [code tables](code-tables.md): codes to translate, as a Lua table | The **Code tables** tab |
-| `lkcodemap/` | The **lkcodemap** library, which applies code tables at run time. Linked to every Data Map node | Linkiir. Linked for you when the Map view opens |
+| `lkcodemap/` | The **lkcodemap** library, which applies code tables at run time. Linked to every Data Map node | Linkiir. Added to an older node with **Add lkcodemap** in its Map view |
 | `linked_tables.json` | Only with database rows: the tables of [linked Database nodes](formats.md#linked-database-nodes) you chose **Don't ask again** for | The Map view and the Database node's Configure dialog |
 
 Nodes made before the `mapping` folder existed are moved into it the first time they are opened, and any custom Lua inside their maps is moved into `custom.lua` as named functions. Nodes that called the destination the **target** have `target.json` renamed `destination.json` the same way. The change shows in Source Control: commit it when you're ready.

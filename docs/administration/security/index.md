@@ -100,6 +100,7 @@ Fields that hold a path on the Linkiir server, such as a File node's directories
 | Out of the box | The Linkiir working directory |
 | No folders listed | Any folder the account Linkiir runs as can read. Only do this on a server where that account's reach is already narrow. |
 | Links and `..` | Followed to where they really lead. A link pointing out of a listed folder does not open. |
+| A path outside the folders | Never opened or looked at, including a network path such as `\\server\share` on Windows: the browser goes straight to the listed folder, or offers the list when there are several |
 | Who can browse | Anyone holding a permission that saves one of these fields: **Edit config values**, **Server settings**, **HTTP server settings**, **Database settings**, **Backup settings**, **Manage catalogs** or **Manage users**. Others see the button disabled. |
 | Who can change the folders | Holders of **Security settings** |
 

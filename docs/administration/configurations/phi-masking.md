@@ -25,7 +25,7 @@ The masking happens on the server, for everyone. **Masked PHI is sent unless a u
 
 Masked values are replaced with `██████`. A message that still contains that character is refused for resubmission, so a masked view can never be published back onto a queue.
 
-Fetching unmasked content with any of the **PHI** buttons is recorded as a `LOG_PHI_UNMASKED_VIEW` [audit event](../security/index.md#audit-events), once per sign-in for each project. Masked views aren't recorded.
+Fetching unmasked content with any of the **PHI** buttons is recorded as a `LOG_PHI_UNMASKED_VIEW` [audit event](../security/index.md#audit-events), once per sign-in for each project. That covers messages, and node and system events whose text masking would hide something in, such as a script printing the message it handles. Masked views aren't recorded.
 
 ---
 
@@ -66,11 +66,13 @@ A new installation masks the following, on top of the built-in FHIR paths:
 
 | Kind | Masked by default |
 | --- | --- |
-| HL7 v2 | PID-2, 3, 5, 6, 7, 9, 11, 12, 13, 14, 18, 19 · NK1-2, 4, 5 · IN1-16, 17, 18, 19 · GT1-3, 5, 6 |
+| HL7 v2 | PID-2, 3, 4, 5, 6, 7, 9, 11, 12, 13, 14, 18, 19, 20, 21 · NK1-2, 4, 5 · IN1-16, 17, 18, 19 · GT1-3, 5, 6 · MRG-1 to 7 · PV1-19 |
 | Key names | None |
 | Additional paths | None |
 
 **Reset everything to defaults** on the card puts these back. It does not affect the built-in FHIR paths.
+
+PID-4, PID-20, PID-21, MRG and PV1-19 joined the defaults in 1.3.0. A policy whose HL7 fields were still the earlier defaults, saved for a key name or path, picks them up as well. A field list you changed is kept as you set it.
 
 ### Writing a path
 
@@ -122,7 +124,7 @@ That requires reading the whole document. If any rule could apply to a JSON or X
 ██████ Hidden: this message could not be read to mask its PHI
 ```
 
-This happens with malformed messages, and with summaries and queue previews that are cut off partway. Masking the part that could be read would risk showing the rest. In the Logs table, such a row's **Preview** reads *Content hidden (PHI) — select to view*.
+This happens with malformed messages, and with summaries and queue previews that are cut off partway. That includes JSON cut off before its `resourceType`, when it holds a key a FHIR resource masks, such as `name` or `address`. Masking the part that could be read would risk showing the rest. In the Logs table, such a row's **Preview** reads *Content hidden (PHI) — select to view*.
 
 ---
 
@@ -133,6 +135,8 @@ Search on the Logs page reaches into message bodies. While the page shows masked
 Checking each row against its masked text takes longer, so each request is limited in how much it searches. When the limit is reached before a page fills, the table says **Older messages haven't been searched yet**, and **Keep searching** carries on from there. A search that stops early means only that the term matched many messages, not which ones.
 
 Each search of masked message content is recorded as a system event. The live tail repeating a search isn't. The event records the term and how many rows the masking hid, and that detail is itself always masked: only someone with **Unredact PHI** can read it.
+
+A search of the whole message, with PHI shown, is recorded the same way, and also as a `LOG_PHI_UNMASKED_VIEW` for each project it found messages in: knowing which messages hold a term is itself a view of their content.
 
 ---
 

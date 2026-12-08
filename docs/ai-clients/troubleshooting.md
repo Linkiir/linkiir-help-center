@@ -16,7 +16,7 @@ keywords: [MCP troubleshooting, 401, 403, 404, 429, https_required, invalid_toke
 | **401**: *must sign in to Linkiir again* | You sign in through LDAP, OpenID Connect or SAML, and your last sign-in is older than the maximum session length | Sign in to Linkiir in the browser; the same token works again |
 | **403**, *https_required* | The client reached the Grid over plain HTTP from another machine | Use the Grid's `https://` address. Plain HTTP only works from the Grid's own server |
 | **403**, *Cross-origin request rejected* | The request came from a web page on another site | Use a desktop or command-line client, not a browser page |
-| **429** with *Retry-After* | Too many bad tokens from this address, or for this token, within 15 minutes | Fix the token, then wait the number of seconds given |
+| **429** with *Retry-After* | Too many bad tokens from this address, or for this token, within 15 minutes | Fix the token, then wait the number of seconds given. Bad tokens are counted apart from browser sign-ins, so a client retrying one never locks people at the same address out of the sign-in page |
 | A tool answers *Rate limited* | The token used its calls for this minute | Wait, or ask an administrator to raise **Calls per Minute** |
 | A tool answers *No tool named …* | The tool isn't offered to this token: an edit tool for a read token, a Full tool for a read or edit token, or the token's kind is no longer allowed (it then acts as a read token); or a message-content tool with content off | Create an Edit or Full token, or ask an administrator to change the setting |
 | A tool answers *This Linkiir access token is read-only* | A read token tried to change something | Use an Edit or Full token |

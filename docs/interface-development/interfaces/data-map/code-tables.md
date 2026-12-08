@@ -202,7 +202,7 @@ The **Validation** list warns about code tables too. For example:
 
 The code that applies a code table at run time is **lkcodemap**, a library Linkiir ships with the Grid. Every Data Map node links it. You'll see it in the node's **Libraries** panel, and its files in the node's `lkcodemap` folder.
 
-A new Data Map node links it when it is made. Opening an older node's Map view links it for you, or moves it to the version the maps need. If that doesn't work, the Map view says **The maps need the lkcodemap library to run**, with **Add lkcodemap** (or **Update lkcodemap**) to try again. Commit the change with the rest of the node.
+A new Data Map node links it when it is made. Opening an older node's Map view doesn't change the node: when it lacks lkcodemap, or has an older version than the maps need, the Map view says **The maps need the lkcodemap library to run**, with **Add lkcodemap** (or **Update lkcodemap**). Adding it needs the **Manage shared libraries** permission; without it the button is greyed out and says so. Commit the change with the rest of the node.
 
 Any other node can use lkcodemap too, with a code table written as plain Lua. See [Code Tables in Lua](../../lua-programming/code-tables.md).
 

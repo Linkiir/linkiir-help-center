@@ -83,9 +83,12 @@ What blocks a move:
 - The workflow is running. Stop it first.
 - Messages are still queued in the workflow. Let them process, or clear the queues.
 - Linkiir can't reach its runtime or its message broker, so it can't confirm the workflow is stopped and its queues are empty.
+- The workflow was started, or messages reached it, while the move was getting ready. The move checks again just before it changes anything.
 - The destination has a library of the same name and version with different contents. Rename or remove one of them first.
 
 The workflow keeps its nodes, settings and scripts, and the same IDs. Its git history isn't carried over: it starts with a single commit in the new project, and its earlier commits stay in the old project's history. In the Workflow Builder's history it starts with **Moved here from project** and the old project's name. A node set to run a particular commit runs its newest version after the move, since that commit belongs to the old project.
+
+If a move fails partway, both projects are left as they were, and no library it copied stays behind in the destination.
 
 Moving needs the **Edit workflows** permission.
 
