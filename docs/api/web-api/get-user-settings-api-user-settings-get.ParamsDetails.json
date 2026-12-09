@@ -1,0 +1,1 @@
+{"parameters":[{"name":"type","in":"query","required":false,"schema":{"anyOf":[{"type":"string"},{"type":"null"}],"description":"Filter the list to a single account type. Only `external` is supported; omitted returns every user.","title":"Type"},"description":"Filter the list to a single account type. Only `external` is supported; omitted returns every user."}]}

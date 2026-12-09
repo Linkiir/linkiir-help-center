@@ -14,7 +14,7 @@ keywords: [MCP, access token, lkp_, Claude Code, Cursor, VS Code, claude mcp add
 3. Give it a name that says where it will be used, for example *Claude Code on my laptop*.
 4. Choose **Read**, **Edit** or **Full** access. **Edit** and **Full** are only offered when your administrator allows them. A Full token acts as you without asking first; read [A Full token acts without asking you](index.md#a-full-token-acts-without-asking-you) before you make one.
 5. Choose how long it lasts. A Full token has a shorter maximum.
-6. Optionally, limit it to some of your projects. A Full token starts limited: pick the projects it needs, or clear **Only these projects** to give it all of yours.
+6. Optionally, tick **Only these projects** and pick the projects the token may reach. Left clear, it reaches every project you can, now and later. For a Full token, pick only the projects it needs.
 7. Click **Create Token**.
 
 The token, which starts with `lkp_`, is shown **once**. Linkiir keeps only a fingerprint of it, so copy it now. The same window has ready-to-paste setup for Claude Code, Cursor and VS Code, with your Grid's address and the token already filled in.

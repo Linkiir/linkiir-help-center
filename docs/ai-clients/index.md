@@ -65,8 +65,9 @@ When an agent runs Run Test, password fields and secret project variables read a
 ## PHI
 
 - **Messages and samples are always masked** for an agent, with your Grid's [PHI masking](../administration/configurations/phi-masking.md) policy, even if your own role may unmask them.
-- **Content masking can't read is withheld,** not sent. Masking reads HL7 v2, JSON and XML. Anything else, such as X12 or CSV, is replaced with a note.
+- **Content masking can't read is withheld,** not sent. Masking reads HL7 v2, X12, JSON and XML. Anything else, such as CSV, is replaced with a note.
 - **When an agent runs Run Test on a saved sample,** it runs on the masked copy, so its output contains nothing the agent wasn't already shown.
+- **Run Test shows an agent only what the run was given.** In its output, a word or number shows only if the sample it ran on or the node's own code and schemas contain it. Anything else reads as `█`, such as data a script read from a file beside it. Values the script makes itself, such as the current time, read as `█` too.
 - **An administrator can turn message content off** for agents altogether. See [Set up AI clients](setup.md).
 
 :::warning[Your AI provider sees what the agent reads]

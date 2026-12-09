@@ -2,7 +2,7 @@
 title: AI Client Tools
 sidebar_label: Tools
 description: Every tool an AI client can use on Linkiir Grid over MCP, what each returns, and which need an edit or Full token.
-keywords: [MCP tools, AI client, node_run_test, node_file_save, logs_search, schema_definition, data_map_check]
+keywords: [MCP tools, AI client, node_run_test, node_file_save, node_file_edit, node_file_copy, project_create, data_map_generate, logs_search, schema_definition, data_map_check]
 ---
 
 # AI Client Tools
@@ -41,19 +41,23 @@ Every tool takes GUIDs, which the agent gets from `project_list` and `workflow_l
 
 ## Edit tools (Edit and Full tokens, when allowed)
 
-All of these work on **your development copy** and commit nothing, except the last three, which write to the shared project as the workflow builder does.
+All of these work on **your development copy** and commit nothing, except the last four, which write to the shared project as the workflow builder and the Projects page do.
 
 | Tool | What it does |
 | --- | --- |
 | `node_file_save` | Replace a file's content, creating it if needed. Warns if the change adds `live = true` |
+| `node_file_edit` | Change part of a code file without sending the whole file: replace exact text, once or everywhere. Several changes apply together or not at all. Sample and other data files are replaced whole with `node_file_save` |
+| `node_file_copy` | Copy a file or folder from another node, in any project the token can reach, or within one node. The content stays in Linkiir and doesn't pass through the AI client, which suits large files such as a Data Map's schemas |
 | `node_file_create` / `node_folder_create` | Create an empty file or a folder |
 | `node_entry_rename` / `node_entry_move` | Rename or move a file or folder within a node |
 | `node_sample_create` / `node_sample_update` | Save or change a sample message |
 | `node_update_config` | Change config field values by label. Password fields can't be changed by an agent |
-| `node_run_test` | Run Test, always simulated, on a saved sample (masked) or the agent's own sample message. Password fields and secret project variables read as a placeholder |
+| `node_run_test` | Run Test, always simulated, on a saved sample (masked) or the agent's own sample message. Password fields and secret project variables read as a placeholder. In what it returns, a word or number shows only if the sample or the node's code has it; anything else reads as █, including values the script makes, such as the time |
+| `data_map_generate` | Do what saving in the Map view does: turn a Data Map node's maps into the code it runs, and write the files that are out of date. A generated file changed by hand is left alone and named |
 | `node_create` | Add a node to a workflow, from a template or a node type |
 | `node_connect` | Connect two nodes |
 | `workflow_create` | Add an empty workflow |
+| `project_create` | Create an empty project, owned by you. Not offered to a token limited to certain projects |
 
 ## Full tools (Full tokens, when allowed)
 

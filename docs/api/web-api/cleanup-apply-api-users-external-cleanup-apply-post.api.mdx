@@ -1,0 +1,76 @@
+---
+id: cleanup-apply-api-users-external-cleanup-apply-post
+title: "Run external-user cleanup"
+description: "Delete the confirmed users that still match the rules (Requirement 11)."
+sidebar_label: "Run external-user cleanup"
+hide_title: true
+hide_table_of_contents: true
+api: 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
+sidebar_class_name: "post api-method"
+info_path: docs/api/web-api/linkiir-api
+custom_edit_url: null
+hide_send_button: true
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Run external-user cleanup"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"post"}
+  path={"/api/users/external/cleanup/apply"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Delete the confirmed users that still match the rules (Requirement 11).
+
+Re-evaluates the rules and deletes only users both confirmed and still
+matching: a user who signed in since the scan is skipped and a forged name
+is ignored. A user who would leave a project with no collaborator is kept
+and reported under `kept`. For each other one it destroys sessions, removes
+them from every project's collaborators (auditing each), deletes their
+folder and activity file, then makes one commit and emits one
+`EXTERNAL_USER_CLEANUP` for the run.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails>
+  
+</ParamsDetails>
+
+<RequestSchema
+  {...require("./cleanup-apply-api-users-external-cleanup-apply-post.RequestSchema.json")}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  {...require("./cleanup-apply-api-users-external-cleanup-apply-post.StatusCodes.json")}
+>
+  
+</StatusCodes>
+
+
+      

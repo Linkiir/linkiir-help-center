@@ -212,7 +212,7 @@ There is nothing to switch on or off. Tailing does not count as user activity, s
 
 ## Reading a message
 
-Click a row to open it in the **message inspector**, which slides open beside the table with the message's metadata, its related messages, and its body. HL7 messages render one segment per line. The inspector only appears while a message is open, so the table has the full width the rest of the time.
+Click a row to open it in the **message inspector**, which slides open beside the table with the message's metadata, its related messages, and its body. HL7 v2, X12 and JSON messages open on **Parsed Message**: HL7 v2 and X12 broken down by segment, field and component, numbered as the Data Map names them (`PID-5.1`, `NM1-3`, `SV1-1.2`), and JSON as a tree you can expand. **Raw Message** shows the message as it was stored, HL7 one segment per line. The inspector only appears while a message is open, so the table has the full width the rest of the time.
 
 To make the inspector wider or narrower, drag the grip on its left edge (hover over it for **Drag to resize**). From the keyboard, **Tab** to the grip, then **←** widens the inspector and **→** narrows it.
 

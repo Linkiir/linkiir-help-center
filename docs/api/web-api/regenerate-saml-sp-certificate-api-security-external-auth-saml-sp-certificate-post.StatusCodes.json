@@ -1,0 +1,1 @@
+{"responses":{"200":{"description":"The replaced SP key pair's new certificate (base64 DER) and its expiry. The IdP must re-import the updated metadata.","content":{"application/json":{"schema":{}}}},"400":{"description":"SAML is not configured on this Grid, or the key pair could not be stored."}}}

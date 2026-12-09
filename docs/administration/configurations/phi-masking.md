@@ -1,7 +1,7 @@
 ---
 title: PHI Masking
-description: Choose which HL7 v2 fields, JSON keys, XML elements and FHIR and CDA paths are masked in the message content Linkiir sends, in Settings → Security → PHI Masking.
-keywords: [PHI, masking, redaction, unredact, hide PHI, HL7, FHIR, CDA, C-CDA, JSON, XML, log search]
+description: Choose which HL7 v2 fields, JSON keys, XML elements and FHIR and CDA paths are masked in the message content Linkiir sends, in Settings → Security → PHI Masking. X12 is masked by built-in rules.
+keywords: [PHI, masking, redaction, unredact, hide PHI, HL7, X12, EDI, FHIR, CDA, C-CDA, JSON, XML, log search]
 ---
 
 # PHI Masking
@@ -31,7 +31,7 @@ Fetching unmasked content with any of the **PHI** buttons is recorded as a `LOG_
 
 ## What is masked
 
-Every FHIR message and CDA document is masked by a fixed set of [built-in FHIR and CDA paths](#built-in-fhir-and-cda-paths). On top of those, the policy has three parts. Each applies to its kind of payload:
+Every FHIR message and CDA document is masked by a fixed set of [built-in FHIR and CDA paths](#built-in-fhir-and-cda-paths), and every X12 interchange by [built-in X12 elements](#built-in-x12-elements). On top of those, the policy has three parts. Each applies to its kind of payload:
 
 | Part | Applies to | Example |
 | --- | --- | --- |
@@ -39,7 +39,7 @@ Every FHIR message and CDA document is masked by a fixed set of [built-in FHIR a
 | **JSON & XML Key Names** | JSON and XML: the value of every key or element with that name, wherever it appears | `ssn` |
 | **Additional JSON & XML Paths** | JSON and XML: values at a path | `Observation.performer.display`, `$.patient.ssn` |
 
-Linkiir recognises the payload's kind from its content. Plain text that is none of the three is left as it is. An HL7 v2 batch file, one that starts with an `FHS` or `BHS` header, is HL7 v2: every message in it is masked.
+Linkiir recognises the payload's kind from its content: HL7 v2, X12 (it starts with `ISA`), JSON or XML. Plain text that is none of these is left as it is. An HL7 v2 batch file, one that starts with an `FHS` or `BHS` header, is HL7 v2: every message in it is masked.
 
 ### Built-in FHIR and CDA paths
 
@@ -55,6 +55,47 @@ These paths are masked in every FHIR message, JSON or XML, and every CDA documen
 | `ClinicalDocument` (CDA) | `recordTarget` (the whole patient: identifiers, name, address, telecom, birth time, guardian) · `participant` and `informant` (next of kin, emergency contacts, the insurance subscriber) · `componentOf.encompassingEncounter.id` (the visit number) · each section's narrative `text`, in sections and the sections nested inside them |
 
 The built-in paths only apply inside FHIR resources and CDA documents. Other JSON and XML, such as an API's own response format, is not masked by them. Add key names or `$` paths for those.
+
+### Built-in X12 elements
+
+Every X12 interchange is masked by fixed rules. The policy has no X12 part: whether an element holds a patient's details depends on the loop it sits in. An `N3` after the subscriber's `NM1` is the subscriber's address, but after the billing provider's `NM1` it is the provider's. The **PHI Masking** card lists the rules, locked, under **Built-in X12 Elements**.
+
+**In a person's loop.** A loop belongs to a person when it starts with an `NM1` whose entity code (NM1-1) is a person, or with an 834 member's `INS`. It runs until the next `NM1`, `HL` or other loop (`N1`, `LX`, `CLM`, `CLP`, `SVC`, `SBR`, `HD`, `EB`, `ENT`, or an envelope segment). The person entity codes are:
+
+| Code | Person | Code | Person |
+| --- | --- | --- | --- |
+| `IL` | Insured or subscriber | `EY` | Employee (820) |
+| `QC` | Patient | `GB` | Other insured |
+| `03` | Dependent | `GD` | Guardian |
+| `74` | Corrected insured (835) | `J6` | Power of attorney |
+| `70` | Prior incorrect insured (834) | `LR` | Legal representative |
+| `31` | Postal mailing address (834) | `QD` | Responsible party |
+| `E1` | Person legally responsible for a child | `S1` | Parent |
+| `EI` | Executor of estate | `S3` | Custodial parent |
+| `EXS` | Ex-spouse | `TZ` | Significant other |
+
+In such a loop, these elements are masked:
+
+| Segment | Masked |
+| --- | --- |
+| `NM1` | 3, 4, 5, 6, 7 (name), 9 (identifier) |
+| `N2`, `N3` | 1, 2 (additional name, address) |
+| `N4` | 1, 2, 3, 7 (city, state, postal code, country subdivision) |
+| `REF` | 2, 3 (identifier, description) |
+| `PER` | 2 (contact name), 4, 6, 8 (phone numbers, email) |
+| `TRN` | 2 (the trace number a 276/277 claim loop carries for its patient) |
+
+**Anywhere in the interchange:**
+
+| Segment | Masked |
+| --- | --- |
+| `DMG` | 2 (date of birth) |
+| `PAT` | 6 (date of death) |
+| `CLM`, `CLP` | 1 (patient control number) |
+| `IK4`, `AK4` | 4 (the copy of a rejected element a 999 or 997 quotes back) |
+| `REF` | 2, when REF-1 is `SY` (SSN), `EA` (medical record number), `EJ` (patient account number), `1W`, `0F`, `23`, `49`, `ABB`, `HJ`, `Q4` (member, subscriber, client, family unit, personal, ID card and prior identifiers), `3H` (case number), `F6` (Medicare number) or `NQ` (Medicaid number) |
+
+The submitter, receiver, providers and payers are left as they are, as are amounts, codes, dates of service and free text such as `NTE` and `MSG`. Only the masked values change: `ISA`'s padding, the delimiters and any line breaks between segments stay as they were.
 
 :::note[No PHI masking rule matches]
 A message that no rule matches is shown in full. This is most often JSON or XML that isn't FHIR or CDA and that no key name or path in the policy covers. In the resubmit window this is called out: *No PHI masking rule matches this message, so nothing in it is hidden.*
@@ -101,7 +142,7 @@ A path steps through arrays and repeated elements on its own: `Patient.name` mas
    - **HL7v2 Fields**: one row per segment, with its field numbers separated by commas. **Add segment** adds a row.
    - **JSON & XML Key Names**: one key name per line.
    - **Additional JSON & XML Paths**: one path per line, masked on top of the built-in FHIR paths. A built-in path typed here is already covered, so it isn't saved again; the card says which.
-3. Check the **Preview**. The server runs the policy you are editing, built-in paths included, against sample HL7v2, FHIR JSON and FHIR XML messages, so you can see what a change hides before saving it. Previewing saves nothing.
+3. Check the **Preview**. The server runs the policy you are editing, built-in paths included, against sample HL7v2, FHIR JSON, X12 and FHIR XML messages, so you can see what a change hides before saving it. The X12 sample shows the built-in X12 rules, which no edit changes. Previewing saves nothing.
 4. Select **Save**.
 
 The next log read, export or queue preview uses the new policy. Nothing needs restarting. Each save is recorded in the instance's history.
@@ -125,6 +166,8 @@ That requires reading the whole document. If any rule could apply to a JSON or X
 ```
 
 This happens with malformed messages, and with summaries and queue previews that are cut off partway. That includes JSON cut off before its `resourceType`, when it holds a key a FHIR resource masks, such as `name` or `address`. Masking the part that could be read would risk showing the rest. In the Logs table, such a row's **Preview** reads *Content hidden (PHI) — select to view*.
+
+HL7 v2 and X12 are read a segment at a time, so a summary cut off partway is masked up to where it stops. An X12 summary cut off inside its `ISA` is shown as it is: `ISA` holds no patient data.
 
 ---
 

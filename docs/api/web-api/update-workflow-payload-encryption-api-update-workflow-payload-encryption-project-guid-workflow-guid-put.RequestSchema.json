@@ -1,0 +1,1 @@
+{"title":"Body","body":{"required":true,"content":{"application/json":{"schema":{"properties":{"enabled":{"type":"boolean","title":"Enabled"}},"type":"object","required":["enabled"],"title":"PayloadEncryptionRequest","description":"``{\"enabled\": <bool>}``. ``StrictBool`` rejects ``0``/``1``/``\"true\"`` so\na toggle cannot be flipped by a loosely-typed body (422)."}}}}}

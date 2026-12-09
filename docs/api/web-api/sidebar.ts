@@ -126,6 +126,12 @@ const sidebar: SidebarsConfig = {
         },
         {
           type: "doc",
+          id: "api/web-api/get-project-sync-status-api-get-project-sync-status-guid-get",
+          label: "Get whether a project's dev clone is behind its hub",
+          className: "api-method get",
+        },
+        {
+          type: "doc",
           id: "api/web-api/get-project-git-log-api-get-project-git-log-guid-get",
           label: "Get project git log",
           className: "api-method get",
@@ -528,6 +534,12 @@ const sidebar: SidebarsConfig = {
         },
         {
           type: "doc",
+          id: "api/web-api/kill-node-api-kill-node-post",
+          label: "Force kill a node whose stop stalled",
+          className: "api-method post",
+        },
+        {
+          type: "doc",
           id: "api/web-api/get-node-status-api-node-status-get",
           label: "Get a single node's status",
           className: "api-method get",
@@ -572,6 +584,24 @@ const sidebar: SidebarsConfig = {
           type: "doc",
           id: "api/web-api/update-node-details-api-update-node-details-project-guid-workflow-guid-node-guid-put",
           label: "Update a node's name, type, and description",
+          className: "api-method put",
+        },
+        {
+          type: "doc",
+          id: "api/web-api/update-project-payload-encryption-api-update-project-payload-encryption-guid-put",
+          label: "Turn Kafka payload encryption on or off for every node in a project",
+          className: "api-method put",
+        },
+        {
+          type: "doc",
+          id: "api/web-api/update-workflow-payload-encryption-api-update-workflow-payload-encryption-project-guid-workflow-guid-put",
+          label: "Turn Kafka payload encryption on or off for every node in a workflow",
+          className: "api-method put",
+        },
+        {
+          type: "doc",
+          id: "api/web-api/update-node-payload-encryption-api-update-node-payload-encryption-project-guid-workflow-guid-node-guid-put",
+          label: "Turn Kafka payload encryption on or off for one node",
           className: "api-method put",
         },
         {
@@ -1302,6 +1332,12 @@ const sidebar: SidebarsConfig = {
         },
         {
           type: "doc",
+          id: "api/web-api/get-detected-drivers-api-database-drivers-detected-get",
+          label: "Detect installed database driver libraries",
+          className: "api-method get",
+        },
+        {
+          type: "doc",
           id: "api/web-api/get-server-settings-api-server-settings-get",
           label: "Get server settings",
           className: "api-method get",
@@ -1518,9 +1554,75 @@ const sidebar: SidebarsConfig = {
         },
         {
           type: "doc",
+          id: "api/web-api/auth-config-api-auth-config-get",
+          label: "Auth Config",
+          className: "api-method get",
+        },
+        {
+          type: "doc",
+          id: "api/web-api/cleanup-scan-api-users-external-cleanup-scan-post",
+          label: "Preview external-user cleanup",
+          className: "api-method post",
+        },
+        {
+          type: "doc",
+          id: "api/web-api/cleanup-apply-api-users-external-cleanup-apply-post",
+          label: "Run external-user cleanup",
+          className: "api-method post",
+        },
+        {
+          type: "doc",
+          id: "api/web-api/get-external-auth-api-security-external-auth-get",
+          label: "Read external-authentication settings",
+          className: "api-method get",
+        },
+        {
+          type: "doc",
+          id: "api/web-api/put-external-auth-api-security-external-auth-put",
+          label: "Save external-authentication settings",
+          className: "api-method put",
+        },
+        {
+          type: "doc",
+          id: "api/web-api/test-external-auth-api-security-external-auth-test-post",
+          label: "Test an external-authentication connection",
+          className: "api-method post",
+        },
+        {
+          type: "doc",
+          id: "api/web-api/regenerate-saml-sp-certificate-api-security-external-auth-saml-sp-certificate-post",
+          label: "Regenerate the SAML SP certificate",
+          className: "api-method post",
+        },
+        {
+          type: "doc",
+          id: "api/web-api/import-saml-metadata-api-security-external-auth-saml-metadata-post",
+          label: "Import SAML IdP metadata",
+          className: "api-method post",
+        },
+        {
+          type: "doc",
           id: "api/web-api/get-version-info-api-version-info-get",
           label: "Get version and directory info",
           className: "api-method get",
+        },
+        {
+          type: "doc",
+          id: "api/web-api/get-kafka-encryption-settings-api-settings-kafka-encryption-get",
+          label: "Get Kafka payload-encryption settings and keyring status",
+          className: "api-method get",
+        },
+        {
+          type: "doc",
+          id: "api/web-api/update-kafka-encryption-settings-api-settings-kafka-encryption-put",
+          label: "Update Kafka payload-encryption settings",
+          className: "api-method put",
+        },
+        {
+          type: "doc",
+          id: "api/web-api/rotate-kafka-kek-api-settings-kafka-encryption-rotate-kek-post",
+          label: "Rotate the Kafka payload-encryption key-encryption key",
+          className: "api-method post",
         },
       ],
     },
@@ -1778,6 +1880,12 @@ const sidebar: SidebarsConfig = {
           type: "doc",
           id: "api/web-api/set-guide-completed-api-current-user-guide-post",
           label: "Record whether the current user has completed the new-user guide",
+          className: "api-method post",
+        },
+        {
+          type: "doc",
+          id: "api/web-api/csp-report-api-csp-report-post",
+          label: "Csp Report",
           className: "api-method post",
         },
         {

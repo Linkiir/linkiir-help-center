@@ -105,11 +105,49 @@ To remove a rule, right-click its link and select **Delete link**, or right-clic
 | --- | --- |
 | **Function** | How the value is converted (see below) |
 | **Source**, **Destination** | The two ends, as paths: `PID-5`, `Patient.name[]`, `2010BA/NM1-3`, `patients.mrn` |
+| **Occurrence** | HL7 v2 only: which segment and which repetition of the field the rule reads, under **Source**, or writes, under **Destination** (see below) |
 | Function options | For example, a code map's codes, a date's **Output format**, or a fixed value |
 | **Normalize data** | Clean-up applied to the value before it is written (see below) |
 | **When empty** | When the source has no value: **skip the field**, or **reject the message** |
 | **Applies to** | In a map that takes several message types, which of them the rule applies to |
 | **Note** | Your own comment. It is written into the generated code beside the rule |
+
+### The 2nd segment or repetition
+
+A rule reading HL7 v2 reads the first segment of its name, and the first repetition of the field that has a value. To read a later one, set the rule's **Occurrence**. The number goes into the source path:
+
+| Source | Reads |
+| --- | --- |
+| `DG1-3.1` | Field 3.1 of the first DG1 |
+| `DG1[2]-3.1` | Field 3.1 of the 2nd DG1 |
+| `PID-3[2].1` | Component 1 of the 2nd repetition of PID-3 |
+
+This is for a destination that spreads the segments over separate fields, such as a table with columns `ICD10_1` to `ICD10_8` filled from the 1st to the 8th DG1. Make one link from `DG1-3.1` to each column, and set **Occurrence** on each. When the message has fewer segments or repetitions, the rule reads nothing and the field stays empty.
+
+Inside a segment, row or resource made once per segment, the count starts again for each one. For example, in a row made per OBX, `NTE[2]-3` is the 2nd note of that result.
+
+To make one output item for each segment, use **made per** instead (see [Items made inside other items](#items-made-inside-other-items)).
+
+On the board, the link starts at the plain field and its label shows the number, for example **Copy · DG1[2]**.
+
+A rule building HL7 v2 takes an **Occurrence** under **Destination** the same way, to write the 2nd segment or repetition. This is the other direction: columns `ICD10_1` to `ICD10_3` become the 1st to 3rd DG1, or repetitions 1 to 3 of `OBR-31`.
+
+| Destination | Writes |
+| --- | --- |
+| `DG1-3.1` | Field 3.1 of the first DG1 |
+| `DG1[2]-3.1` | Field 3.1 of the 2nd DG1 |
+| `PID-13[2].1` | Component 1 of the 2nd repetition of PID-13 |
+
+- **No number.** With **Occurrence** left empty, the rule writes the first segment and the first repetition. When the source repeats, such as a FHIR list, it writes one repetition per value instead.
+- **Nothing to write.** A segment or repetition left empty isn't sent, and the ones after it move up. When `ICD10_2` is empty and `ICD10_3` has a value, the message has two DG1s, and the second one holds `ICD10_3`.
+- **None to write.** When every one is empty, none is sent, so an order with no diagnoses has no DG1. A segment the message must have is the exception: one empty one is sent.
+- **Fixed values.** A fixed value or other value of the map's own, such as `W` in `DG1[2]-6`, goes into a segment written by number only when the source gives that segment something. An empty `ICD10_2` leaves out the 2nd DG1, fixed Diagnosis Type and all.
+- **Required fields.** Each segment written by number needs its own required fields, so the checks list `DG1[2]-6` as well as `DG1-6`.
+- **Set ID.** Use the **Set ID** function on field 1 to number the segments 1, 2, 3 in the order the message has them, after any empty ones are left out. One Set ID rule, on `DG1-1`, numbers the 2nd and later DG1s too.
+- **Inside another segment.** When the segment is under a segment made per item, the count starts again in each one. For example, with DG1 under an ORC made per order, `DG1[2]` is each order's 2nd DG1.
+- **Not with made per.** A segment can't be made per item and written by number in the same map. Use one or the other.
+
+On the board, the link ends at the plain field, and its label shows the number, for example **Copy → DG1[2]**.
 
 ---
 
@@ -367,7 +405,7 @@ Samples go into the file exactly as they are, so anyone with the file can read t
 Select **Import** in the map picker or, in a node with no maps yet, **Import existing map** beside **New map** on the **Create your first map** card. The **Import existing map** window offers two sources:
 
 - **Another Data Map node.** Your projects' Data Map nodes are listed by project, each with what it converts and how many maps it has; select a node to see its maps, then select a map. The search box finds projects, nodes, maps and message types. A node whose formats differ from this one is shown, but its maps can't be picked, and the reason is given. A node that hasn't been opened in the Map view since an update is listed under **can't be read yet**: open it once on the Scripting page to list its maps.
-- **A map file.** **Open a map file** takes a file saved with **Export**.
+- **A map file.** **Open a map file** takes a file saved with **Export**. A file exported from a newer Linkiir that uses something this grid doesn't have is refused, and the message names the release to upgrade to.
 
 The **Import map** window then shows, before anything changes:
 
