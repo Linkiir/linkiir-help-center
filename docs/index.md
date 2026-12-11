@@ -12,7 +12,7 @@ Linkiir is a healthcare integration platform for designing, testing, deploying, 
 
 [**Getting Started**](getting-started/index.md) takes you from a downloaded package to a running interface in three steps:
 
-1. [Download and install](getting-started/quick-install.md) — macOS Docker bundle, Windows installer, or Linux.
+1. [Download and install](getting-started/installation/index.md) — Windows installer, Linux, or Docker.
 2. [Reset the admin user](getting-started/first-login.md) — set the administrator password.
 3. [Import a Demo Project](getting-started/demo-project.md) — a core-nodes Feature Demo (HL7 over LLP to a SQLite-backed JSON API), or an HL7 v2 to FHIR demo built on the FHIR adapter catalog.
 
@@ -170,8 +170,8 @@ About 20 minutes on a local machine.
 
 | I want to | Go to |
 | --- | --- |
-| Install on Windows | [Install on Windows](administration/installation/windows.md) |
-| Install on macOS | [Install on macOS](administration/installation/macos.md) |
+| Install on Windows | [Install on Windows](getting-started/installation/windows.md) |
+| Install with Docker | [Install with Docker](getting-started/installation/docker.md) |
 | Recover a lost administrator password | [Reset the Admin User](getting-started/first-login.md) |
 | Receive HL7 v2 over MLLP | [Source Nodes](interface-development/interfaces/source-nodes.md) |
 | Connect to Epic, Cerner, Salesforce, S3, or Slack | [Adapters](adapters/index.md) |

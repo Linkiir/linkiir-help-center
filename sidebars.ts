@@ -6,8 +6,11 @@ const sidebars: SidebarsConfig = {
     {
       type: 'category', label: 'Getting Started', link: {type: 'doc', id: 'getting-started/index'},
       items: [
+        {type: 'category', label: 'Installation', link: {type: 'doc', id: 'getting-started/installation/index'}, items: [
+          'getting-started/installation/windows', 'getting-started/installation/linux', 'getting-started/installation/docker',
+          'getting-started/installation/aws-marketplace',
+        ]},
         'getting-started/platform-overview',
-        'getting-started/quick-install',
         'getting-started/first-login',
         {
           type: 'category', label: 'Demo Projects',
@@ -22,10 +25,6 @@ const sidebars: SidebarsConfig = {
     {
       type: 'category', label: 'Administration', link: {type: 'doc', id: 'administration/index'},
       items: [
-        {type: 'category', label: 'Installation', link: {type: 'doc', id: 'administration/installation/index'}, items: [
-          'administration/installation/windows', 'administration/installation/linux', 'administration/installation/macos',
-          'administration/installation/aws-marketplace',
-        ]},
         {type: 'category', label: 'Licensing', link: {type: 'doc', id: 'administration/licensing/index'}, items: [
           'administration/licensing/license-types', 'administration/licensing/license-id-code',
           'administration/licensing/capacity-and-expiry', 'administration/licensing/license-transfer',

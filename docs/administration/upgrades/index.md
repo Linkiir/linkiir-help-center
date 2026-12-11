@@ -20,7 +20,7 @@ The built-in rolling upgrade was introduced in **version 1.1.0**. If you're on *
 
 ## Before you begin
 
-- **You need the *Manage updates* permission.** Without it, the About page shows your version and update status but no **Check now**, **Download**, or **Install** controls. Ask an administrator to grant it or to perform the upgrade.
+- **You need the *Software updates* permission.** Without it, the About page shows your version and update status but no **Check now**, **Download**, or **Install** controls. Ask an administrator to grant it or to perform the upgrade.
 - **Confirm the backup is current and restorable**, and back up the master encryption key. Installing an update restarts the Grid, so take your normal backup first.
 - **Record the current version and queue mode**, and review the release notes and any schema changes.
 - **Pause production changes and schedule a maintenance window.** Installing an update stops services, restarts the Grid, and interrupts any running workflows. The Grid can be unreachable for up to 15 minutes, and you'll be signed out and sign in again once it's back.
@@ -98,7 +98,7 @@ If your server has **no internet access**, Grid can't download the update itself
 
 ## Update settings
 
-If you have the *Manage updates* permission, the About page includes an **Update Settings** card where you can:
+If you have the *Software updates* permission, the About page includes an **Update Settings** card where you can:
 
 - turn automatic update checking on or off,
 - choose the release channel: `stable` (the default) or `beta`. See [Upgrade to the Latest Beta](beta-channel.md),
@@ -116,7 +116,7 @@ A release that changes the Log DB's browse indexes rebuilds them on first start.
 ## Troubleshooting
 
 **I don't see Check now / Download / Install.**
-You need the *Manage updates* permission. Ask an administrator.
+You need the *Software updates* permission. Ask an administrator.
 
 **The page keeps reloading during an install.**
 The About page reloads on its own once the Grid is reachable again. If it keeps reloading, wait for the restart to finish, then sign in and reopen **Settings ▸ About** to see the result. Your install continues on the server regardless of the browser.

@@ -65,4 +65,4 @@ Keep that in mind when writing scripts: if you create a new message from an inbo
 
 ## Next
 
-Continue with [Download and Install](quick-install.md).
+Continue with [Download and Install](installation/index.md).

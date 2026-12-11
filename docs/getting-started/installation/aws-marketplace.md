@@ -6,7 +6,7 @@ title: Install from AWS Marketplace
 
 The Linkiir (BYOL) AMI is a preinstalled Ubuntu image that includes Linkiir Grid, bundled Kafka, and SQLite for temporary Log Archiver storage. Deploy it into your own AWS account, then configure a production database separately.
 
-AWS infrastructure charges apply separately. This is a Bring Your Own License (BYOL) product, so a valid Linkiir license is required for full use. See [Licensing](../licensing/index.md) for activation.
+AWS infrastructure charges apply separately. This is a Bring Your Own License (BYOL) product, so a valid Linkiir license is required for full use. See [Licensing](../../administration/licensing/index.md) for activation.
 
 ## Requirements
 
@@ -35,7 +35,7 @@ AWS infrastructure charges apply separately. This is a Bring Your Own License (B
 
 Never open Kafka or database ports to the internet.
 
-A security-group rule alone does not make a localhost listener reachable. The service bind address, host firewall, routing, and any reverse proxy must also allow the connection. Port 8081 is separate from the Grid dashboard. See [HTTP Server Settings](../configurations/http-server.md).
+A security-group rule alone does not make a localhost listener reachable. The service bind address, host firewall, routing, and any reverse proxy must also allow the connection. Port 8081 is separate from the Grid dashboard. See [HTTP Server Settings](../../administration/configurations/http-server.md).
 
 ## Connect to the instance
 
@@ -65,7 +65,7 @@ Sign in for the first time with the bootstrap web username `admin` and password 
 2. When **Choose a new password** appears, enter **New password** and **Confirm new password**.
 3. Click **Set new password** to complete the required change and access the dashboard.
 
-The bootstrap password no longer works after this change. Create named accounts for daily use afterward. See [Create Grid User Accounts](../../getting-started/first-login.md) for the full procedure and password rules.
+The bootstrap password no longer works after this change. Create named accounts for daily use afterward. See [Create Grid User Accounts](../first-login.md) for the full procedure and password rules.
 
 :::caution[Secure initial access]
 Never expose an installation that still uses bootstrap credentials. Complete the password change over the private connection before enabling remote dashboard access.
@@ -73,7 +73,7 @@ Never expose an installation that still uses bootstrap credentials. Complete the
 
 ## Enable remote dashboard access
 
-After first-login setup, configure the Grid bind address and HTTPS or a TLS reverse proxy as described in [Security](../security/index.md).
+After first-login setup, configure the Grid bind address and HTTPS or a TLS reverse proxy as described in [Security](../../administration/security/index.md).
 
 Use `http://EC2_HOST:8080/` only over a trusted private network. For production, use your HTTPS URL.
 
@@ -87,12 +87,12 @@ SQLite is temporary, single-machine storage intended for development and testing
 4. Test connectivity, restart the Log Archiver instances, and verify that new events are archived.
 5. Configure backups, encryption, retention, and monitoring.
 
-The AMI does not provision or configure RDS automatically. See [Log Archive Database](../configurations/log-archive-database.md) for the full procedure and [Database Drivers](../configurations/database-drivers.md) for driver requirements.
+The AMI does not provision or configure RDS automatically. See [Log Archive Database](../../administration/configurations/log-archive-database.md) for the full procedure and [Database Drivers](../../administration/configurations/database-drivers.md) for driver requirements.
 
 ## Verify
 
 - The dashboard is reachable through your chosen access method and first-login setup is complete.
-- Linkiir and the bundled broker are running. See [Install on Linux](linux.md#verify).
+- Linkiir and the bundled broker are running. See [Install on Linux](linux.md).
 - The intended Linkiir license is activated.
 - A test workflow runs and its messages reach the configured log archive.
 - Free disk space, backups, and retention policies are confirmed before production use.

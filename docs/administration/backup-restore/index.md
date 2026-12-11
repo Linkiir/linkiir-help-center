@@ -19,10 +19,14 @@ The Linkiir working directory contains projects, workflows, settings, and local 
 Linkiir encrypts stored passwords and secrets with the Linkiir encryption key. It is generated at install and is never part of the instance's git history, so back it up on its own:
 
 - Windows: `LINKIIR_SECRET_KEY` in `C:\ProgramData\Linkiir\config\linkiir.env`
-- Linux: `LINKIIR_SECRET_KEY` in `/etc/linkiir/linkiir.env`
+- Linux: `LINKIIR_SECRET_KEY` in `/var/lib/linkiir/.linkiir.env`
 - Docker: `LINKIIR_SECRET_KEY` in `.env`
 
 Losing the key does not delete projects, workflows, users, or message history. What breaks is every encrypted value — broker and Log DB passwords, notification and external authentication secrets, and password fields in node configuration: they can no longer be decrypted and must be re-entered. User passwords are unaffected — they are hashed independently of this key.
+
+### The payload encryption keyring
+
+When [payload encryption](../security/index.md#7-message-payload-encryption) is on, the keys that encrypt messages on the queue are kept in `settings/.linkiir-keyring` in the working directory, themselves encrypted with the Linkiir encryption key. A copy of the working directory includes the keyring, but the backup remote does not (see below). Back up the keyring and the encryption key together: without both, encrypted messages still on the queue can't be read.
 
 ## The License ID travels with the working directory
 
@@ -64,6 +68,8 @@ A restore replaces only what a backup carries: the settings files and each user'
 
 :::caution[The Linkiir encryption key is not in the backup remote]
 The Linkiir encryption key is never committed to the instance repository, so it is not pushed to the backup remote and does not come back with a restore. Keep a copy of it separately, somewhere secure. To restore encrypted values — stored passwords and secrets — on another grid, set the original key on that grid; without it they must be re-entered.
+
+The payload encryption keyring isn't pushed either. **Restore from Remote** leaves the keyring already on the grid in place, so restoring a grid onto itself needs nothing more. On a new grid, copy the original keyring into `settings/` in the working directory, along with the key, or messages encrypted by the old grid can't be read.
 :::
 
 ## Undoing one settings change
@@ -106,7 +112,7 @@ Use it to move a project between environments or to keep a versioned artifact of
 
 1. Install the same compatible Linkiir version and package type.
 2. Stop Linkiir services.
-3. Restore configuration, working data, and the original Linkiir encryption key.
+3. Restore configuration, working data, and the original Linkiir encryption key. Check that the working data includes the payload encryption keyring, `settings/.linkiir-keyring`.
 4. Restore the external Log DB separately when applicable.
 5. Reconnect to the intended broker; do not accidentally point a restored TEST system at PROD.
 6. Start Linkiir.

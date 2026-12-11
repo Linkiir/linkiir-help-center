@@ -115,7 +115,7 @@ Linkiir generates a master encryption key at install time and uses it to encrypt
 | Platform | Key location |
 | --- | --- |
 | Windows | `C:\ProgramData\Linkiir\config\linkiir.env` |
-| Linux | `/etc/linkiir/linkiir.env` |
+| Linux | `/var/lib/linkiir/.linkiir.env` |
 | Docker | `LINKIIR_SECRET_KEY` in `.env` |
 
 Restrict its filesystem permissions, and include it in your backups — see [Backup and Restore](../backup-restore/index.md). Losing it does not affect projects, users, or message history; it makes the stored broker and database passwords unrecoverable.
@@ -184,11 +184,20 @@ Search reaches message content, not only the summary line. While the Logs page s
 
 ## 7. Message payload encryption
 
-:::info[Not available]
-Linkiir does not encrypt message payloads at the application level before they enter the queue. Payloads sit in the broker in the form the interface produced.
+Linkiir can encrypt message payloads before they enter the queue, so they sit in the broker as ciphertext. Payloads are sealed with AES-256-GCM. Each data key rotates after an hour or 10,000 messages, by default, and is itself encrypted with a key held only by Linkiir.
 
-Rely on broker TLS, storage-level encryption, access control, and network isolation. Do not assume payloads in the queue are encrypted by Linkiir.
-:::
+Encryption is off until you turn it on for what should be encrypted:
+
+| What | Where to turn it on |
+| --- | --- |
+| Messages a node sends | **Payload Encryption** on the node's **Advanced** tab. To cover every node at once, use **Payload Encryption** in **Edit workflow** or in the project popout. Needs the **Change payload encryption** permission. |
+| System events, alerts, and resubmitted messages | **What's encrypted** in **Settings → Queue → Encryption**. An alert or resubmit built from an encrypted message is always encrypted. |
+
+The **Master switch** in **Settings → Queue → Encryption** is on by default. Turning it off stops Linkiir encrypting anything. Encrypted messages show a lock in the queue view.
+
+**Back up the keyring with the master key.** The encryption keys are kept in `settings/.linkiir-keyring` in the working directory, encrypted with the master key. An instance backup does not include the keyring, and a restore leaves the local one in place. Without the keyring and the master key, encrypted messages can't be read.
+
+Payload encryption covers message content only. Keep using broker TLS, storage-level encryption, access control, and network isolation for the connection and everything else on the broker.
 
 ---
 

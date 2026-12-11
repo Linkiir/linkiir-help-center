@@ -27,7 +27,16 @@ Linkiir splits configuration between the installation and the individual project
 | **Project** | The project popout | Variables, credentials, node templates, libraries, Git remote |
 | **Node** | The node's configuration in the Workflow Builder | Route paths, listen ports, directories, hosts, intervals |
 
-The **Settings** tabs are **About**, **License**, **Database**, **Environment**, **Logging**, **Notifications**, **Catalogs**, **Code lists**, **Roles**, **Users**, **Http Server**, **Instance**, **Security**, and **AI Clients**. Each is described below.
+The **Settings** tabs come in four groups. Each is described below.
+
+| Group | Tabs |
+| --- | --- |
+| General | **About**, **License**, **Instance**, **Environment** |
+| Access | **Users**, **Roles**, **External Authentication**, **Security**, **AI Clients** |
+| Infrastructure | **Database**, **Http Server**, **High Availability**, **Queue** |
+| Operations | **Logging**, **Notifications**, **Catalogs**, **Code lists** |
+
+A tab you lack the permission for is read-only, or hidden where noted.
 
 Keep secrets out of project source. Back up configuration and the master encryption key together.
 
@@ -39,17 +48,30 @@ Brief descriptions of each Settings tab in the Grid.
 
 ### About
 
-Displays the Linkiir version, build information, and system details. Read-only — no configuration here.
+The Linkiir version, build details (commit, working directory, application directory), and updates. When a new version is available, check for it, download it, and install it here. **Update Settings** controls automatic update checks, the update channel, how often to check, and a proxy URL. Installing an update needs the **Software updates** permission. See [Upgrades](../upgrades/index.md).
 
 ### License
 
 Manage your Linkiir license: view current state, apply a license code, and handle transfers. See [Licensing](../licensing/index.md) for full details.
 
-### Database
+### Instance
 
-The **Database Drivers** card: the absolute paths of the database client libraries, for a library that isn't where Linkiir looks (**MySQL**, **PostgreSQL**, **OCI Oracle**, **ODBC**). Leave a path empty to let Linkiir find it. Oracle Instant Client is only loaded from the path set here. See [Database Drivers](database-drivers.md).
+The Grid's own web server, instance backup, and the history of instance changes.
 
-The Log Archive connection itself is under **Logging**.
+**Web Server**
+
+| Field | Description |
+| --- | --- |
+| Instance Name | Hostname shown for the web server. |
+| Instance Port | Port the Grid listens on (default `8080`). |
+| HTTPS | Serve the Grid over TLS. Certificate File and Private Key File are both required when on. |
+| Certificate File, Private Key File | Paths on the server to the certificate (`.crt` or `.pem`) and key (`.key` or `.pem`). These are files already on the server, not uploads. |
+
+Changing the port or any HTTPS field restarts the Grid, so the button reads **Save & Restart**. The page loses its connection for up to about 30 seconds, and every running node stops and comes back. On Docker, the port is set in `.env` instead: see [Install with Docker](../../getting-started/installation/docker.md).
+
+**Backup** sends the instance to a remote Git repository, on a schedule or on demand, and restores from it. See [Backup and Restore](../backup-restore/index.md).
+
+**History** lists the instance's saved changes. Open one to see what it changed.
 
 ### Environment
 
@@ -66,38 +88,37 @@ Add, edit, or remove entries. Changes take effect on the next node start — run
 Use environment variables for values that change between TEST and PROD, so the same project code runs in both without modification.
 :::
 
-### Logging
+### Users
 
-Everything about recording message history: the archive database, the Log Archiver instances writing to it, how long records are kept, and how long the queue keeps them. Four cards, each edited and saved on its own.
+Create and manage user accounts, assign roles, and manage SSH keys for Git. See [Users and Roles](user-roles.md).
 
-**Database Configuration** — the archive database connection. See [Log Archive Database](log-archive-database.md).
+### Roles
 
-**Instance Count & Policy Tuning**
+Define roles with specific permission sets. Assign roles to users to control what they can do. See [Users and Roles](user-roles.md).
 
-| Field | Description |
+### External Authentication
+
+Sign-in through your directory with LDAP (Active Directory), OpenID Connect (Entra ID, Okta), or SAML, and a daily report and cleanup of external users who have left the directory. Needs the **Manage external authentication** permission, and is hidden without it. See [External Authentication](../external-auth/index.md).
+
+### Security
+
+How long sign-ins last, which server folders the file browser may open, and what is masked in message content. Needs the **Security settings** permission; editing PHI masking also needs **Unredact PHI**.
+
+| Card | Description |
 | --- | --- |
-| Archiver Instances | Number of parallel archiver processes (default 1; locked to 1 for SQLite). |
-| Max Payload Size (MB) | Largest single message payload archived. A larger payload is not archived — the record stays indexed and searchable, but its body is unavailable, so content search cannot reach it. |
-| Batch Size | Records batched per write (default 500). |
-| Batch Interval (ms) | Maximum wait before flushing a partial batch (default 1000). |
+| Sessions | **Idle Timeout** and **Max Session Length**, in minutes. See [Sessions](../security/index.md#3-sessions). |
+| File Browser | The folders the **Browse** button beside a file path field may open. See [Server file browsing](../security/index.md#4-server-file-browsing). |
+| PHI Masking | Which HL7 v2 fields, JSON keys, XML elements and FHIR paths are masked. Masked PHI is sent unless a user with **Unredact PHI** requests unmasked content. See [PHI Masking](phi-masking.md). |
 
-**Log Retention Purge**
+### AI Clients
 
-| Field | Description |
-| --- | --- |
-| Log Retention Days | How many days of archived records to keep. `0` keeps everything. |
-| Purge Time | Time of day the daily purge runs, in the server's local time (default `02:00`). |
+Whether AI agents such as Claude Code, Cursor or VS Code may connect to this Grid over the Model Context Protocol, which kinds of access token users may create, whether agents see message content, token lifetimes and call limits, and the endpoint address to give users. Shown only when the licence includes the **AI** feature. Needs the **Security settings** permission. See [Set up AI clients](../../ai-clients/setup.md).
 
-The card also reports when the next purge is due and what the last one did, and carries the **Purge Now** button. See [Log Retention and Purge](log-retention-purge.md).
+### Database
 
-**Queue Configuration**
+The **Database Drivers** card: the absolute paths of the database client libraries, for a library that isn't where Linkiir looks (**MySQL**, **PostgreSQL**, **OCI Oracle**, **ODBC**). Leave a path empty to let Linkiir find it. Oracle Instant Client is only loaded from the path set here. See [Database Drivers](database-drivers.md).
 
-| Field | Description |
-| --- | --- |
-| Queue Retention (days) | How long the broker keeps records on Linkiir's topics. `0` keeps them until the disk fills. Separate from Log Retention Days. |
-| Kafka Bootstrap Servers | The broker address the archivers connect to (read-only, from `config.ini`). |
-
-The fleet's status — each instance, its heartbeat, and its assigned partitions — sits above the cards, with **Restart All**. For archiver troubleshooting, see [Log Archiver Connectivity](../troubleshooting/log-archiver-connectivity.md).
+The Log Archive connection itself is under **Logging**.
 
 ### Http Server
 
@@ -117,6 +138,49 @@ Controls the embedded HTTP(S) server that every **Source HTTP** node on the inst
 Changing the port or any TLS field restarts the Runtime, so the button reads **Save & Restart**. Every running node stops and comes back with it. See [HTTP Server Settings](http-server.md).
 :::
 
+### High Availability
+
+The state of an active/standby Grid pair: each node's status, the lease and quorum, and the failover timings, with controls to enable or disable HA and hand the active role to the other node. Shown only when the licence includes the **High Availability** feature. The controls need the **Manage High Availability** permission. See [HA Deployment](../deployment/ha.md).
+
+### Queue
+
+The message queue the Runtime and Log Archiver use. Two cards. For the broker itself, see [Kafka Configuration](kafka-redpanda.md).
+
+**Configuration** needs the **Logging settings** permission.
+
+| Field | Description |
+| --- | --- |
+| Queue retention in days | How long the broker keeps records on Linkiir's topics, which is how far back a node or the archiver can replay. `0` keeps them until the disk fills. Separate from **Log Retention Days** under **Logging**. |
+| Kafka Bootstrap Servers | The broker addresses the Runtime and Log Archiver connect to (read-only, set in `config.ini`). |
+
+**Encryption** needs the **Security settings** permission. The **Master switch** (on by default) allows payload encryption, which you then turn on per node, workflow, or project. **What's encrypted** turns it on for system events, alerts, and resubmitted messages. **Advanced** sets how long a data key is used, and how many messages it seals, before it rotates, and whether a custom topic passed to `linkiir.flow.push` in a Lua script is encrypted. You can also rotate the encryption key here. See [Message payload encryption](../security/index.md#7-message-payload-encryption).
+
+### Logging
+
+Everything about recording message history: the archive database, the Log Archiver instances writing to it, and how long records are kept. Three cards, each edited and saved on its own. How long the queue keeps records is under **Queue**.
+
+**Database Configuration** — the archive database connection. See [Log Archive Database](log-archive-database.md).
+
+**Instance Count & Policy Tuning**
+
+| Field | Description |
+| --- | --- |
+| Instance count | Number of parallel archiver processes (default 1; locked to 1 for SQLite). |
+| Max Payload Size (MB) | Largest single message payload archived. A larger payload is not archived — the record stays indexed and searchable, but its body is unavailable, so content search cannot reach it. |
+| Batch Size | Records batched per write (default 500). |
+| Batch Interval (ms) | Maximum wait before flushing a partial batch (default 1000). |
+
+**Log Retention Purge**
+
+| Field | Description |
+| --- | --- |
+| Log Retention Days | How many days of archived records to keep. `0` keeps everything. |
+| Purge Time | Time of day the daily purge runs, in the server's local time (default `02:00`). |
+
+The card also reports when the next purge is due and what the last one did, and carries the **Purge Now** button. See [Log Retention and Purge](log-retention-purge.md).
+
+The fleet's status — each instance, its heartbeat, and its assigned partitions — sits above the cards, with **Restart All**. For archiver troubleshooting, see [Log Archiver Connectivity](../troubleshooting/log-archiver-connectivity.md).
+
 ### Notifications
 
 Configure alert delivery channels (Email, Alert Node), notification rules, and the notification engine. See [Notification Settings](../notifications/settings.md) for a full walkthrough.
@@ -128,37 +192,3 @@ Install Linkiir's adapter catalogs from a list, subscribe to any other catalog o
 ### Code lists
 
 Import official code systems, such as LOINC, ICD-10-CM, SNOMED CT and CVX, or your own CSV list, so map builders can search, name and check codes in a Data Map's code tables. Running nodes never read them. Needs the **Manage code lists** permission, and is hidden without it. See [Code Lists](code-lists.md).
-
-### Roles
-
-Define roles with specific permission sets. Assign roles to users to control what they can do. See [Users and Roles](user-roles.md).
-
-### Users
-
-Create and manage user accounts, assign roles, and manage SSH keys for Git. See [Users and Roles](user-roles.md).
-
-### Instance
-
-Displays the instance identifier and the working directory path. Used for support and diagnostics.
-
-| Field | Description |
-| --- | --- |
-| Instance ID | A unique identifier for this Linkiir installation. |
-| Working Directory | Filesystem path where settings, state, and project data are stored. |
-| Backup Settings | Configure automated instance backup (remote Git). |
-
-See [Backup and Restore](../backup-restore/index.md) for backup configuration details.
-
-### Security
-
-How long sign-ins last, which server folders the file browser may open, and what is masked in message content. Needs the **Security settings** permission; editing PHI masking also needs **Unredact PHI**.
-
-| Card | Description |
-| --- | --- |
-| Sessions | **Idle Timeout** and **Max Session Length**, in minutes. See [Sessions](../security/index.md#3-sessions). |
-| File Browser | The folders the **Browse** button beside a file path field may open. See [Server file browsing](../security/index.md#4-server-file-browsing). |
-| PHI Masking | Which HL7 v2 fields, JSON keys, XML elements and FHIR paths are masked. Masked PHI is sent unless a user with **Unredact PHI** requests unmasked content. See [PHI Masking](phi-masking.md). |
-
-### AI Clients
-
-Whether AI agents such as Claude Code, Cursor or VS Code may connect to this Grid over the Model Context Protocol, which kinds of access token users may create, whether agents see message content, token lifetimes and call limits, and the endpoint address to give users. Shown only when the licence includes the **AI** feature. Needs the **Security settings** permission. See [Set up AI clients](../../ai-clients/setup.md).

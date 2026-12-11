@@ -9,7 +9,7 @@ Grid follows the **stable** release channel by default. Switch the channel to **
 | `stable` | General releases. This is the default on every new install. |
 | `beta` | The latest beta releases, published ahead of the next stable release. |
 ## Switch to the beta channel
-You need the *Manage updates* permission.
+You need the *Software updates* permission.
 1. Open **Settings ▸ About**.
 2. On the **Update Settings** card, click **Edit**.
 3. In **Channel**, enter `beta`.

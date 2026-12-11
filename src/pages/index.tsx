@@ -11,8 +11,8 @@ import styles from './index.module.css';
 type QuickLink = {label: string; to: string};
 
 const QUICK_LINKS: QuickLink[] = [
-  {label: 'Install on Windows', to: '/docs/administration/installation/windows'},
-  {label: 'Install on macOS', to: '/docs/administration/installation/macos'},
+  {label: 'Install on Windows', to: '/docs/getting-started/installation/windows'},
+  {label: 'Install with Docker', to: '/docs/getting-started/installation/docker'},
   {
     label: 'Recover a lost administrator password',
     to: '/docs/getting-started/first-login',

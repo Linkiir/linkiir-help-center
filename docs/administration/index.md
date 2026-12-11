@@ -8,7 +8,6 @@ Administration covers the complete Linkiir platform lifecycle.
 
 ## Areas
 
-- [Installation](installation/index.md): Windows, Linux, and macOS.
 - [Licensing](licensing/index.md): Activation, capacity and expiry, and transfer to a replacement installation.
 - [Upgrades](upgrades/index.md): In-place procedures by operating system.
 - [Deployment](deployment/index.md): DEV, TEST, PROD, HA, and moving projects between environments.
