@@ -144,7 +144,7 @@ How they combine:
 | --- | --- |
 | `node` | `node-state-change`, `message-enqueued`, `message-dequeued`, `script-print`, `error-occurred` |
 | `data` | `alert-delivered` |
-| `system` | `runtime-crash-loop`, `runtime-down`, `archiver-crash-loop`, `archiver-down`, `log-db-unreachable`, `engine-crash-loop`, `external-auth-test`, `ldap-directory-unavailable`, `external-auth-notice`, `external-user-profile-updated`, `kafka-encryption-keyring-missing` |
+| `system` | `runtime-crash-loop`, `runtime-down`, `archiver-crash-loop`, `archiver-down`, `log-db-unreachable`, `queue-disk-low`, `engine-crash-loop`, `external-auth-test`, `ldap-directory-unavailable`, `external-auth-notice`, `external-user-profile-updated`, `kafka-encryption-keyring-missing` |
 | `audit` | Every event listed under [Audit events](../security/index.md#what-is-tracked), such as `user-login`, `workflow-update`, `node-config-update` and `log-phi-unmasked-view` |
 
 #### Example searches

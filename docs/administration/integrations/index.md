@@ -170,15 +170,27 @@ With the node stopped and the **Reposition queues** permission, you can move the
 
 | Action | Effect |
 | --- | --- |
-| **Resume from this message**, on the selected message | The node starts from that message. The panel says what that does before you confirm: it skips the waiting messages before it, or runs already-processed messages again. |
+| **Resume from this message**, on the selected message | The node starts from that message. It skips the waiting messages before it, or runs already-processed messages again. |
 | **Replay all** | Goes back to the oldest retained message, so every processed message runs again. |
 | **Skip all** | Jumps past everything waiting, without processing it. |
 
-**Replay all** and **Skip all** ask you to confirm, with the number of messages affected.
+Each one asks you to confirm, with the number of messages affected. **Resume from this message** opens a confirmation titled with what it does, such as **Run 1 processed message again?** or **Skip 3 waiting messages?**, and starts on **Cancel**. **Replay all** and **Skip all** confirm in place, beside the buttons.
 
-Nothing is deleted. Messages stay on the queue until retention removes them, so a move can be undone by moving back. Replayed messages are sent on to downstream systems a second time, so confirm the receiver tolerates duplicates. To run one specific message again, [resubmitting it](../logs/index.md#resubmitting-a-message) from the Logs page is usually safer.
+Nothing is deleted. A message stays on the queue until every node reading it has processed it and **Keep Processed Messages** under **Settings → Queue** has passed, so a move can be undone by moving back. See [How long messages are kept](../configurations/kafka-redpanda.md#how-long-messages-are-kept). Replayed messages are sent on to downstream systems a second time, so confirm the receiver tolerates duplicates. To run one specific message again, [resubmitting it](../logs/index.md#resubmitting-a-message) from the Logs page is usually safer.
 
 While the node is running, the controls are locked and say why. Stop the node first. **Refresh** reloads the queue.
+
+### A node that won't start until you choose
+
+Sometimes a node has messages waiting but no record of how many it already handled, or the messages after where it stopped were deleted before it read them. Rather than guess where to resume, the node goes to an error state when started, and won't run until someone chooses. Its queue view says why. Choose one:
+
+| Action | Effect |
+| --- | --- |
+| **Process all** | Handles every message still in the queue. When there's no record of what the node handled, this may repeat some it handled before. |
+| **Skip all** | Starts with new messages only. |
+| **Resume from this message** | Starts from the message you select. |
+
+Only the parts of the queue that were held move. Once you choose, start the node as usual.
 
 ---
 
@@ -254,5 +266,5 @@ Anyone who can see a workflow can read its queue. See [Users and Roles](../confi
 
 - [Project Settings](../configurations/project-settings.md)
 - [Log Search and Message History](../logs/index.md)
-- [Kafka Configuration](../configurations/kafka-redpanda.md): queue retention
+- [Queue Broker](../configurations/kafka-redpanda.md): how long the queue keeps messages, and where a node resumes
 - [Alerting and Notifications](../notifications/index.md)

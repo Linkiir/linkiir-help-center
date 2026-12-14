@@ -94,7 +94,7 @@ Linkiir will not let HA be enabled until all seven of these pass, so a half-buil
 | **Node identity configured** | Each server has a stable identity |
 | **Pair has exactly two nodes** | Both servers registered, and no third installation present |
 | **Peer reachable** | Each server can reach the other |
-| **Kafka has more than one broker** | The three-node broker cluster is reachable |
+| **The queue has more than one broker** | The three-node broker cluster is reachable |
 
 ## Before you go live
 

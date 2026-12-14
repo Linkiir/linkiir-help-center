@@ -36,7 +36,7 @@ Read `checks.archiver.detail` and `checks.queue.detail`. Each names its own reas
 | --- | --- |
 | Queue check fails | Broker connectivity |
 | Queue fine, archiver reports database errors | Log DB connectivity or permissions |
-| Both fine, history still missing | Retention, or the Archiver is behind |
+| Both fine, history still missing | The Archiver is behind, or has no instances |
 | History stops at a specific time and never resumes | Check for an error at that timestamp in the service logs |
 
 ## Broker side
@@ -47,7 +47,7 @@ Read `checks.archiver.detail` and `checks.queue.detail`. Each names its own reas
 - Verify the CA certificate path resolves on the Linkiir host — in Docker, that means the path **inside the container**.
 - Confirm the service account can read Linkiir's topics and commit consumer-group offsets. Missing offset-commit permission is easy to overlook and produces exactly this symptom.
 
-A connection test is available without any Kafka tooling installed. See [Kafka Configuration](../configurations/kafka-redpanda.md) — it reports the first stage that failed, so a wrong port is not mistaken for a wrong password.
+A connection test is available without any Kafka tooling installed: the plug button beside each broker in **Settings → Queue → Broker**, in edit mode. It reports what failed, so a wrong port is not mistaken for a wrong password, and on an external broker it also checks the account may create, write and read topics. See [Testing the connection](../configurations/kafka-redpanda.md#testing-the-connection).
 
 ## Log DB side
 
@@ -65,14 +65,14 @@ A connection test is available without any Kafka tooling installed. See [Kafka C
 | Cause | Check |
 | --- | --- |
 | Log DB disk or transaction log full | Free space on the database server |
-| Broker retention shorter than the outage | If records aged out during downtime, that history is unrecoverable |
+| Archiver instance count set to 0 | With no instances, nothing holds messages for the Archiver, and processed messages are deleted after **Keep Processed Messages** |
 | Archiver behind after a long outage | Watch whether lag is decreasing; if so, wait |
 | Only one instance working, others idle | More Archivers than the workload can split across. Extra instances stay idle by design. |
 
-:::warning[Aged-out records cannot be recovered]
-If the broker discarded records before they were copied to the Log DB, that history is gone. It cannot be rebuilt from the Log DB, because it never arrived.
+:::note[The broker waits for the Archiver]
+Linkiir deletes a message from the queue only once every reader has processed it, and the Archiver is one of those readers while it has at least one instance. An Archiver that is behind, or stopped, loses nothing: it catches up from where it stopped.
 
-This is why lag alerting matters more than it appears to: lag approaching your retention window is the warning that history is about to be lost permanently. See [Kafka Configuration](../configurations/kafka-redpanda.md).
+What a long outage costs is broker disk, since the broker keeps everything the Archiver hasn't copied. Watch it. See [How long messages are kept](../configurations/kafka-redpanda.md#how-long-messages-are-kept).
 :::
 
 ## Recovery
@@ -81,7 +81,7 @@ This is why lag alerting matters more than it appears to: lag approaching your r
 2. Restart the affected Archiver instance without changing its consumer group.
 3. Confirm it is assigned work and that lag is decreasing.
 4. Search for the first record after recovery to confirm history is flowing again.
-5. Compare the gap against your retention window to establish what, if anything, was permanently lost.
+5. Search across the gap to confirm it has filled in.
 
 Duplicate records are prevented automatically, so a redelivery during recovery does not produce duplicate rows in log search.
 
@@ -104,6 +104,6 @@ If the cause is not clear, collect a diagnostics bundle and send it to support. 
 
 ## Related
 
-- [Kafka Configuration](../configurations/kafka-redpanda.md)
+- [Queue Broker](../configurations/kafka-redpanda.md)
 - [Log Archive Database](../configurations/log-archive-database.md)
 - [Troubleshooting](index.md)

@@ -88,7 +88,7 @@ Running, but with reduced redundancy — for example two of three broker nodes r
 ## Recovery objectives
 
 **RPO — Recovery Point Objective**
-How much data you can afford to lose, measured in time. A Linkiir failover has an **RPO of zero**: in-flight messages wait in the broker, archiving resumes from committed offsets, and a redelivered message is not stored twice.
+How much data you can afford to lose, measured in time. A Linkiir failover has an **RPO of zero**: in-flight messages wait in the broker, archiving resumes from its saved queue position, and a redelivered message is not stored twice.
 
 **RTO — Recovery Time Objective**
 How long you can afford to be down. For an unplanned Linkiir failover this is roughly 30 seconds end to end, including your load balancer.

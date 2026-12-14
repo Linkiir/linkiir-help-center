@@ -15,7 +15,7 @@ Configuration is divided between platform settings, environment-specific connect
 - [Code Lists](code-lists.md) — official code systems (LOINC, ICD-10-CM, SNOMED CT, …) imported for searching and checking codes while building maps
 - [Log Archive Database](log-archive-database.md)
 - [Log Retention and Purge](log-retention-purge.md) — how long message history is kept, and how the space comes back
-- [Kafka Configuration](kafka-redpanda.md)
+- [Queue Broker](kafka-redpanda.md)
 
 ## Where a setting lives
 
@@ -144,20 +144,21 @@ The state of an active/standby Grid pair: each node's status, the lease and quor
 
 ### Queue
 
-The message queue the Runtime and Log Archiver use. Two cards. For the broker itself, see [Kafka Configuration](kafka-redpanda.md).
+The message queue the Grid, Runtime and Log Archiver pass messages through. Each card needs its own permission. For the broker itself, see [Queue Broker](kafka-redpanda.md).
+
+**Broker** needs the **Server settings** permission. It chooses **Bundled broker**, installed with Linkiir, or **External broker**, a Kafka cluster you run, with its **Bootstrap Servers** and, for an external broker, its security protocol, SASL account and TLS files. The plug button beside each broker tests it before you save. **Save & Restart** restarts the whole Grid on the new connection, and stays disabled while any workflow is running; the card names the ones still running. Switching broker while messages wait on the current one needs a tick in the confirmation, since those messages stay on that broker. See [Changing the broker](kafka-redpanda.md#changing-the-broker).
 
 **Configuration** needs the **Logging settings** permission.
 
 | Field | Description |
 | --- | --- |
-| Queue retention in days | How long the broker keeps records on Linkiir's topics, which is how far back a node or the archiver can replay. `0` keeps them until the disk fills. Separate from **Log Retention Days** under **Logging**. |
-| Kafka Bootstrap Servers | The broker addresses the Runtime and Log Archiver connect to (read-only, set in `config.ini`). |
+| Keep Processed Messages (days) | How long a queue keeps messages after every node reading it has processed them — the window you can replay from. Messages a node hasn't processed are never deleted, however long it is stopped. `0` keeps processed messages too. Separate from **Log Retention Days** under **Logging**. See [How long messages are kept](kafka-redpanda.md#how-long-messages-are-kept). |
 
-**Encryption** needs the **Security settings** permission. The **Master switch** (on by default) allows payload encryption, which you then turn on per node, workflow, or project. **What's encrypted** turns it on for system events, alerts, and resubmitted messages. **Advanced** sets how long a data key is used, and how many messages it seals, before it rotates, and whether a custom topic passed to `linkiir.flow.push` in a Lua script is encrypted. You can also rotate the encryption key here. See [Message payload encryption](../security/index.md#7-message-payload-encryption).
+**Encryption** needs the **Security settings** permission. The **Master switch** (on by default) allows payload encryption, which you then turn on per node, workflow, or project. **What's encrypted** turns it on for system events, alerts, and resubmitted messages. **Advanced** sets how long a data key is used, and how many messages it seals, before it rotates, and whether a custom topic passed to `linkiir.flow.push` in a Lua script is encrypted. **Encryption keys** rotates the encryption key. See [Message payload encryption](../security/index.md#7-message-payload-encryption).
 
 ### Logging
 
-Everything about recording message history: the archive database, the Log Archiver instances writing to it, and how long records are kept. Three cards, each edited and saved on its own. How long the queue keeps records is under **Queue**.
+Everything about recording message history: the archive database, the Log Archiver instances writing to it, and how long records are kept. Three cards, each edited and saved on its own. How long the queue keeps processed messages is under **Queue**.
 
 **Database Configuration** — the archive database connection. See [Log Archive Database](log-archive-database.md).
 

@@ -106,7 +106,7 @@ A **rejection** is an ACK whose MSA-1 code is `AE` (application error), `AR` (ap
 | Setting | Behaviour | Use when |
 | --- | --- | --- |
 | `Stop channel` | The node stops | Safest default. A rejection needs a human decision, and stopping preserves order and prevents a flood of failures. |
-| `Queue message` | The message is held and the node continues | Rejections are expected for individual messages and must be retained for review. |
+| `Queue message` | The node keeps the message and tries it again, waiting 1 second, then twice as long each time up to 30 seconds. Nothing after it is sent until it is accepted, and the node keeps running. | The receiver is expected to recover on its own, and the feed should wait for it rather than stop. |
 | `Discard message` | The message is dropped and the node continues | Rarely appropriate for clinical or financial data. Choose it only when loss is genuinely acceptable. |
 
 Start with `Stop channel`. It surfaces a receiver problem immediately instead of letting hundreds of messages fail unnoticed. Stopping is safe: unprocessed messages wait in the durable queue.
@@ -210,13 +210,17 @@ Between **General** and **Advanced**, the **Configure** dialog has two tabs:
 | `Integer index` | A receiver that expects a sequence. |
 | `Padded integer index` | A receiver that sorts filenames as text. |
 
-Timestamp naming collides under load when two messages land in the same interval, and index naming restarts from **Next File Index** if that value is ever reset. Use `Unique ID` unless a receiver requires otherwise.
+A file already in the folder is never overwritten. When a name is taken, the node uses the next file ID, or, if the ID can't change yet (two messages in the same timestamp interval), the same name with `_1`, `_2` and so on before the extension: `output.hl7` becomes `output_1.hl7`. Timestamp naming gets these counters under load, and index naming gets them if **Next File Index** is reset to a number already used. Use `Unique ID` unless a receiver requires otherwise.
 
 ### The temporary extension matters
 
 Linkiir writes to a temporary name and renames on completion, so a downstream watcher configured to pick up `*.txt` never sees a partial file.
 
 Keep **Temporary File Extension** different from the extension in **Output File Mask**. If they match, a reader can grab a file mid-write — which is exactly the failure the temporary name exists to prevent.
+
+### When a file can't be written
+
+If writing a message to **Output Directory** fails, for example on a full disk or a folder the service can't write to, the node tries the same message again, up to 5 attempts in all, waiting a little longer each time. Nothing after it is written in the meantime. If the last attempt fails too, the node stops with the reason, and writes the message again when it restarts. A failed message is never skipped.
 
 ### FTP upload
 

@@ -141,7 +141,7 @@ generally useful, ask Linkiir to include it instead and you keep the updates.
 | --- | --- |
 | `unknown Message Type '...'` in the node log | The **Message Type** value does not match a template. Re-pick it from the dropdown rather than typing it. |
 | Nothing arrives downstream | **Live Mode** is off — messages are generated but not queued. |
-| `push failed after N of M` | The queue refused a write. Check the broker is running and the topic exists; see [Kafka and Redpanda](../administration/configurations/kafka-redpanda.md). |
+| `push failed after N of M` | The queue refused a write. Check the broker is running and the topic exists; see [Queue Broker](../administration/configurations/kafka-redpanda.md). |
 | `{{SOMETHING}}` visible in output | A template references a token that does not exist. Unsubstituted tokens are left visible on purpose rather than blanked, so the typo is obvious. |
 
 ## Next

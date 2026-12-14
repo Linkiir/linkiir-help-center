@@ -65,7 +65,7 @@ The Grid is a full administrative surface: it edits interfaces, reads message pa
 
 Node listeners are a separate decision from the Grid. An LLP listener has to be reachable by the sending system and by nothing else — restrict it at the network layer, not by hoping nobody finds the port.
 
-Use secure broker protocols such as `SSL` or `SASL_SSL` where your broker requires them. See [Kafka Configuration](../configurations/kafka-redpanda.md).
+Use secure broker protocols such as `SSL` or `SASL_SSL` where your broker requires them. See [Queue Broker](../configurations/kafka-redpanda.md).
 
 ### Outbound connections from interfaces
 

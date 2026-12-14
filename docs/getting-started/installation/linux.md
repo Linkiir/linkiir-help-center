@@ -33,7 +33,7 @@ This installs Kafka alongside Linkiir, for DEV and TEST.
 sudo /bin/bash -c "$(curl -fsSL https://download.linkiir.com/grid-linux-external.sh)"
 ```
 
-The installer asks for your broker details and tests the connection before it starts Linkiir.
+The installer asks for your broker details and tests the connection before it starts Linkiir. You can change the broker later in **Settings → Queue → Broker**.
 
 **Ports.** Change a port in the Grid, or in its file.
 

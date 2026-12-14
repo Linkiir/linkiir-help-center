@@ -30,7 +30,7 @@ On Linux, if Docker needs `sudo`, run the command with `sudo` in front.
 /bin/bash -c "$(curl -fsSL https://download.linkiir.com/grid-docker-external.sh)"
 ```
 
-The installer asks for your broker details and tests the connection before it starts Linkiir.
+The installer asks for your broker details and tests the connection before it starts Linkiir. You can change the broker later in **Settings → Queue → Broker**; once it has been saved there, the broker settings in `.env` are no longer used.
 
 **Ports.** If a port is already in use, change it in `/opt/linkiir/.env`, then run `./scripts/linkiirctl restart`.
 

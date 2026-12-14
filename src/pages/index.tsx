@@ -38,7 +38,7 @@ const QUICK_LINKS: QuickLink[] = [
     to: '/docs/administration/deployment/import-export',
   },
   {
-    label: 'Connect your own Kafka or Redpanda',
+    label: 'Connect your own Kafka cluster',
     to: '/docs/administration/configurations/kafka-redpanda',
   },
   {

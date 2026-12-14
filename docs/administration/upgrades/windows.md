@@ -47,6 +47,7 @@ Get-Content "C:\ProgramData\Linkiir\logs\installer\readiness.txt"
 - Backs up the configuration to `C:\ProgramData\Linkiir\backups\pre-upgrade-<timestamp>`.
 - Replaces the program files.
 - Keeps projects, logs, users, queue data, `config.ini`, and `linkiir.env`.
+- Keeps the bundled broker installed on a bundled install that was moved to an external broker in **Settings → Queue**, so you can switch back to it.
 - Re-registers the services and waits for Linkiir Grid to be ready.
 
 </details>

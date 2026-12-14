@@ -121,7 +121,7 @@ Connect `Map ADT` to this node. It has no script.
 
 **Ack Verification — `Original ID and message type`.** The ACK must match the message that was sent. Without this, an ACK for one message can be credited to another, and you will believe messages were delivered that were not.
 
-**Ack Error Handling — `Stop channel`.** A negative ACK means the receiver rejected the message and a person needs to decide what happens next. `Queue message` retains rejections and keeps going; `Discard message` drops them. For clinical data, start with `Stop channel`.
+**Ack Error Handling — `Stop channel`.** A negative ACK means the receiver rejected the message and a person needs to decide what happens next. `Queue message` keeps trying the rejected message, holding back everything after it; `Discard message` drops it and moves on. For clinical data, start with `Stop channel`.
 
 **Wait for Ack — on.** Without it, a message counts as delivered once written to the socket, which tells you nothing about whether the receiver accepted it.
 

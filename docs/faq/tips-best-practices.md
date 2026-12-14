@@ -12,9 +12,9 @@ Practices worth adopting early, when they cost nothing, rather than after an inc
 
 **Use PostgreSQL, MS SQL, Oracle or MySQL/MariaDB for production message history, including HA.** SQLite is fine for DEV and TEST. Production wants central backup, real tooling, and room to scale.
 
-**Keep broker retention longer than your worst plausible outage.** Retention is what gives message-history recording time to catch up after downtime. Too short, and an extended outage costs you history permanently.
+**Size broker disk for your worst plausible outage.** Linkiir never deletes a message that a node or the Log Archiver hasn't processed, so an outage costs disk, not history: everything sent while a node or the Archiver is down waits on the broker until it catches up.
 
-**Alert on lag before it approaches retention.** This is the single alert that prevents unrecoverable gaps in message history.
+**Alert on lag and broker disk together.** Lag says something isn't keeping up; disk says how long you can let it.
 
 **Set up external monitoring, because there is no built-in alerting.** Linkiir will not tell you an interface failed. Watch `/api/health`, broker lag, Log DB capacity, and per-interface inactivity from your own monitoring system.
 

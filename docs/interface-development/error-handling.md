@@ -111,15 +111,16 @@ For an outbound call from a script, let the error propagate rather than looping.
 
 | Guarantee | Detail |
 | --- | --- |
-| Messages are not lost | Unprocessed messages wait in the queue |
+| Messages are not lost | Unprocessed messages wait in the queue, however long the node is stopped. The queue never deletes a message a node hasn't processed. |
 | Order is preserved | Delivery resumes in order when the node restarts |
+| A normal stop finishes its message | Stopping or restarting a node lets it finish the message it is handling first, so that message isn't handled again on restart. A node still busy after 10 seconds is forced to stop. |
 | No silent gap | The failure appears in the node state and in log search |
 
 This is why stopping is a safe response to an error. You are pausing a durable queue, not dropping traffic.
 
 ## Duplicates are possible
 
-Delivery is at-least-once. A message can be delivered twice if processing is interrupted between doing the work and confirming it.
+Delivery is at-least-once. A message can be delivered twice if processing is interrupted between doing the work and confirming it: a crash, a killed process, or a node forced to stop. After such an interruption a transform repeats at most its last two messages, and a destination at most its last one.
 
 Design the receiver's side for it:
 

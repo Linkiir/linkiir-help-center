@@ -31,7 +31,7 @@ Administration covers the complete Linkiir platform lifecycle.
 | Let people sign in with their company account | [External Authentication](external-auth/index.md) |
 | See what a user did in Linkiir | [Audit events](security/index.md#audit-events) |
 | Set project variables and secrets | [Project Settings](configurations/project-settings.md) |
-| Connect my own Kafka cluster | [Kafka Configuration](configurations/kafka-redpanda.md) |
+| Connect my own Kafka cluster | [Queue Broker](configurations/kafka-redpanda.md) |
 | Replace the server Linkiir runs on | [Backup and Restore](backup-restore/index.md), then [License Transfer](licensing/license-transfer.md) |
 | Survive a server failure without an outage | [High Availability](../high-availability/index.md) |
 | Get alerted when an interface fails | [Alerting and Notifications](notifications/index.md) |
@@ -43,7 +43,7 @@ Administration covers the complete Linkiir platform lifecycle.
 
 - Confirm `/api/health` reports `healthy`, or that you understand every `degraded` sub-check.
 - Confirm the Runtime and Log Archiver checks in that response are `ok`.
-- Review consumer lag against broker retention, and Log DB capacity.
+- Review consumer lag, broker disk usage, and Log DB capacity.
 - Review ERROR and WARN events.
 - Confirm workflows that should be running are, and that none sit in a failed state holding license capacity.
 - Confirm scheduled backups completed and include the master encryption key.

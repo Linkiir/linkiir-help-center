@@ -1624,6 +1624,24 @@ const sidebar: SidebarsConfig = {
           label: "Rotate the Kafka payload-encryption key-encryption key",
           className: "api-method post",
         },
+        {
+          type: "doc",
+          id: "api/web-api/get-queue-connection-api-settings-queue-get",
+          label: "Get the queue broker connection",
+          className: "api-method get",
+        },
+        {
+          type: "doc",
+          id: "api/web-api/put-queue-connection-api-settings-queue-put",
+          label: "Save the queue broker connection",
+          className: "api-method put",
+        },
+        {
+          type: "doc",
+          id: "api/web-api/get-running-workflows-api-settings-queue-running-get",
+          label: "Workflows that hold a broker change",
+          className: "api-method get",
+        },
       ],
     },
     {
@@ -1706,6 +1724,18 @@ const sidebar: SidebarsConfig = {
           type: "doc",
           id: "api/web-api/reposition-queue-api-reposition-queue-post",
           label: "Move a node's position in its queue",
+          className: "api-method post",
+        },
+      ],
+    },
+    {
+      type: "category",
+      label: "Queue",
+      items: [
+        {
+          type: "doc",
+          id: "api/web-api/test-queue-connection-api-queue-test-post",
+          label: "Test Queue Connection",
           className: "api-method post",
         },
       ],

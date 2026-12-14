@@ -6,12 +6,12 @@ title: Commonly Asked Questions
 
 ## Which broker should I use?
 
-Linkiir ships with a bundled Apache Kafka broker and also supports connecting to your own external Kafka cluster. Redpanda is compatible since it implements the Kafka protocol, but is not bundled or officially supported.
+Linkiir's queue runs on Apache Kafka: either the bundled broker installed with Linkiir, or an external Kafka cluster you run. Linkiir supports Apache Kafka only.
 
 | Choose | When |
 | --- | --- |
-| **Bundled Kafka** | Local DEV or TEST. Self-contained, no external dependencies. |
-| **Your own external cluster** | Production. Replication, patching, storage, monitoring, and support stay with the team that already owns them. |
+| **Bundled broker** | Local DEV or TEST. Self-contained, no external dependencies. |
+| **External broker** | Production. Replication, patching, storage, monitoring, and support stay with the team that already owns them. |
 
 For production, the deciding factor is usually which one your organisation can already operate well, not a technical difference in how Linkiir behaves.
 
@@ -19,9 +19,9 @@ For production, the deciding factor is usually which one your organisation can a
 
 Yes, and it is a common path: build and test on the bundled broker, then point the same installation at production infrastructure when it is ready.
 
-Your projects, workflows, settings, and message history are preserved. The connection is tested before the switch is committed, so a failed test leaves you running exactly as before.
+Change it in **Settings → Queue → Broker**, then **Save & Restart**. Your projects, workflows, settings, and message history are preserved. The plug button beside each broker tests the connection before you save, and Save tests it again and tells you the result before anything changes.
 
-Let running workflows drain first — in-flight messages are not migrated. See [Kafka Configuration](../administration/configurations/kafka-redpanda.md).
+Stop every workflow first: Save stays disabled while any is running. Messages are not moved between brokers. Any still waiting on the current broker stay there, and the confirmation asks you to tick a box saying so; if you switch back, they are picked up where they were. To leave nothing behind, stop inbound traffic and let the queues empty before you switch. See [Changing the broker](../administration/configurations/kafka-redpanda.md#changing-the-broker).
 
 ## Should production use SQLite for the Log DB?
 
@@ -57,12 +57,9 @@ No. Message history is recorded independently of your workflows. Your nodes stil
 
 ## Can message history be lost?
 
-Only in one situation: if the broker discards records before they are copied to the Log DB. That happens when the Archiver is behind for longer than your retention window — typically after an extended outage.
+Not because the broker removed messages first. Linkiir deletes a message from the queue only after every reader of it has processed it, and the Log Archiver is one of those readers while it has at least one instance. An Archiver that falls behind, or is stopped, catches up from where it stopped, however long that takes.
 
-Two things prevent it:
-
-- Keep broker retention comfortably longer than your worst plausible outage.
-- Alert on lag well before it approaches that window.
+The cost is disk: the broker keeps everything the Archiver hasn't copied yet, so watch the broker's disk during a long Archiver outage. History can be lost if the Archiver's instance count is set to 0, since nothing then holds messages for it, or if someone deletes or changes Linkiir's topics directly on the broker.
 
 Records already written to the Log DB are safe, and a redelivery during recovery does not create duplicate rows in log search. See [Message History Is Not Being Recorded](../administration/troubleshooting/log-archiver-connectivity.md).
 
@@ -74,7 +71,7 @@ Until you decide otherwise. A fresh installation keeps everything, so the Log DB
 
 Set **Log Retention Days** under **Settings → Logging** to have records past that age deleted daily, and the space returned to the disk afterwards. **Purge Now** applies the same rule immediately, after telling you exactly what it would delete. See [Log Retention and Purge](../administration/configurations/log-retention-purge.md).
 
-Note that this is a different setting from **Queue Retention (days)**, which is how long the broker holds records before the Archiver has copied them.
+Note that this is a different setting from **Keep Processed Messages (days)** under **Settings → Queue**, which is how long the queue keeps messages after every node and the Archiver have processed them.
 
 ## Can I search inside a message, not just its metadata?
 

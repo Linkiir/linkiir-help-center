@@ -1,0 +1,70 @@
+---
+id: put-queue-connection-api-settings-queue-put
+title: "Save the queue broker connection"
+description: "Writes the broker connection into config.ini. Nothing changes until the grid restarts (POST /api/restart_grid). Refused while any node is running. Switching to a different broker while messages wait on the current one needs leave_waiting_messages=true: they stay there, picked up again if the Grid switches back. A bundled save is refused when the bundled broker can't be reached."
+sidebar_label: "Save the queue broker connection"
+hide_title: true
+hide_table_of_contents: true
+api: eJztWW1v48YR/isD5oPvrhL90qYN1LqAzz30jPgurmXnCpiOtBJX0sbUkuEuLauCiv6I/sL+kj6zS4qU9RJfckC/1AZscjk7Mzsvz8yQi8CKsQk6d0FXWqs0ru9bQSzNMFeZVakOOsGnXFlpyE4kDfL0QeY0TLWWQ35MStuU70dqHCqtQvqY2gn40HAi9BjbCm1V4jaPcxVTLo0VuTX06uq77g0dikwdlms9Jngd0rUcFUbGNJuoRJLQc9JpLEkZygutwTuk7kzZoRMD6YJiNRrJXGpbKei3TqUxgnWYCWUJyrIWwyJ3lKmWpKWMDSVSPMoe04Bhr9p0avNCdnjLnKDenK9y2aJMDR+gXJGRGAsFA4wc27/y4YxTCwIHYvgQ0hkNCh0noDaQ4A6wOpr02lQElWGFPsAhJAgFGMVh0ArSTOaCbX0RwxlZYXs/FbKQvdoJPRixZ0r/lU9Bh72ZyMVUWpmzixeBxg14bD8wyBW7G/vzOW5y+VOhcgmhI5EY2QoMNJqKoLMI7DxjPoM0BSsdcMCMRJHYFalVNmGKS5ZEn7wk+lBJWi7vPX84/m0az5lnLY4N3wpwPAs/8SORZYkaOhsc/mg4JhcNZbKcLWQV+OJuilBpqGhsDsnQUOpiymFeGrz9IEYPgtefYB0tEg77SusPzGPZ4vNZMBAZjJs/OiNuMq42va2IqVsSN8wSMDsjEXvKznvQ2KbDNNmn59Xl2cXHm3d/v8Fat3vJf8+6l721ZV7gZw3Vu6UMuqpkNLWod7M6wiRwPuepMtN9uuDS7WSZ59dnH9rd92ftk69/v3b/9fHJmiLgDodX3DdswcKRCrkPyd1mdXxuK8KtbDJhzCzNYxcqev7dyMX6OsNla7WiiyQJls9VvaqYMFcwHYpekvqY26setp4LuqxINxRkVhydIw5g+XKe9Z79zB/k/MVMvwWU7WSGkFWjeW+SGvvMJ3WaV8y+d7T0vqJt8OLkXYJduTcd/AiMWkOTO5+jDQf8jRHrfAVnt1mMYwMkmA9qQ5Zq45P75OiI/62Xp24xHAJYRkWCyuGJgy8OH18YGl6KBrvT+kUJvCMZf3n+YedEmN5G2u2MlPfC0JfMry+dUr82i35l4nAk+YLUE49CJWKQ7GfwtuwXzlbUDRafF5Qlp63BORE9vZ4J21yLXo+z4SXZvi1jtuXARlQ/D9VtAbgZUXuiZIvDN324zS377FxbbDesBc/76putDbXwnXaGRonMJJ0ZUpa7aqqO20Lrmsy5heSO1PWx6CyNTXPuFz1q/u7kZBMovxeJit2J6V2ep/kvR8lYWliFrzAZTM0mAUy79vQFZRmDhBzLHJW5jieR52LeCLlm2k3NeC9Q+14zWDHbTeqMQTf8dMk9MLfOTF4+vnALeDK0Tw02q1iv6M7Zlk/2Z/OBbePVL+kaIVO7yHtotyn+4l2wTdgqQW9urjYY+vh4ag8RrF0xzRLpR4ME0xpbWOkHpTg0EPQyWVsxaZEP3fwANyQ8yWUtknlOp5R4opD/hzM5CGGyRaSJqMgTPI+CibVZ5/Dw+OQP4RF+jzvfHH1z5Ka/anA5dINLFLTcPje5GGxd7JjP8MhNF+VwUc0WtPT7BxgrGopxRIfIVgV7/EMuqN2+uyMjJVoGN4UQjyEYvJJ0Rvf3FZN2G6BoDKx3nqYPCuMgb4mCswKph7nWR2MUVLPlhbZ5Ghc+kTmDQ8dmIkUMlHCHuYsCzysK7rGwxt6JXUYaI6VOrTMws9WOiWT/vcLfsLTA60hLHUc6QzjbV0wcslNbbl/I53/t2lzMf5O0HB3dSGgnuNliejxkM13Xc9m7JxchdWO0MT5tKTnBVmDvrE00z1uXYAPn66W6z6hTd6ODCPZB/urpepkPtgC/718ZBUZpEwTKLKCzqwu/y3gWx+Fvw6OtyF7t+CQHvIsxmkOEk9Ld2waNtx2A3shkRPIpS9Hw0n/+9W+mirSBZqs9yC66vaCCKWxKU6G5UsDOnP2mRTDVwwhhjEsuSPiXqEEucsWXggOmlFY5HzEa6a++orfCSLq9vuTbG37XcWDAgUbqCV1CVgxQHWhQ0nRWqnPpgdJttqBEbTIplYO9oXEKDSM9B25QOtPlMUNi80gfWsanDri4godTUX8rVPShfKT9KyT/FogcDCXzSv9nSYnfd5A2JyRJliJFqARhAyuQqIn59YzPwhB93ZiUhk5DSY8KAvv1W6okHSvdZ5uPpSVRbULt5txtuUzFoo5xJWy5zMeTrEakS7OQGFlY39GUHq5MbSSjni19jcZAu7P1+/2kgC5Ao+OVilCDo8FDMZulRUOR2SKXbn1dObDxhO4M13uBG36skftnoNuxqxB7A+Vca9HmuuqxLtroMYCc63B9sIiCCgKioBMFBxSGq/GDrw9YXFBhQk1TzRclzfJgDUpX536Op1HgHlUxSyMUVRl3oCsz2oK2YLhi5vCW/nlKmEt3M+a8dJlhhS1MyfkZD6zgKBvPHIiXgisXIm3LanHaoCyND7t3pW2vKszKAPWuHXoanqJlzK8iC8vBWPMpPUszwS8wEWJawvCVXpVWzTp2WsvrTIUdTiDmh7sf/nj/G+xzZRViH07/5GL8z1HAp8PiCb/7ZQhw72lLdVPiLN/MWQcFSJRVbK/6kZNtcY2cfWlDAtJehac7g7su4ebzS/jJZ9Rwl/9b0MzhpW9Y/Jgg6M2by4uP315cXL95Qy6sjMNYeFQl1sMCZ9FMzBl5IFoMJ25+QO4UUwZG6q81JP0SX0SS4/xzmqRJzFQVtg3QgyIYsB9VZcIQLwbpo6wQ+Vom7CrnXbrr+gIJ4IbX7l+F4aGpVtpsdqVj+RRO49cVLFK/8uKbvgsCQ+7luZNR1jLy6Oo/OcgEsbMa2ICSRsEIwn8+8MKgGjfVjHKonFzhy26jyy+qWahrhTbnsuc1flHPTv//QPK//UBSzj88fB1mCUSyh5Hmbix13e4dKo9ybWn5jasV+I4X7TE3LkyxWHBzc5snyyUv+68gPBnFynA41d9B0EXu+4jyKJLC9a/cfD+i8fIvde54rvUw4th6Ls0q2di7MYzzoOx3nAGnM7uXttn0X93euDbdf2Qpu/hczHgoxV/XBKcupt2g7tb8NFjw+NwJPEv++S92F829
+sidebar_class_name: "put api-method"
+info_path: docs/api/web-api/linkiir-api
+custom_edit_url: null
+hide_send_button: true
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Save the queue broker connection"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"put"}
+  path={"/api/settings/queue"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Writes the broker connection into config.ini. Nothing changes until the grid restarts (POST /api/restart_grid). Refused while any node is running. Switching to a different broker while messages wait on the current one needs leave_waiting_messages=true: they stay there, picked up again if the Grid switches back. A bundled save is refused when the bundled broker can't be reached.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails
+  {...require("./put-queue-connection-api-settings-queue-put.ParamsDetails.json")}
+>
+  
+</ParamsDetails>
+
+<RequestSchema
+  {...require("./put-queue-connection-api-settings-queue-put.RequestSchema.json")}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  {...require("./put-queue-connection-api-settings-queue-put.StatusCodes.json")}
+>
+  
+</StatusCodes>
+
+
+      

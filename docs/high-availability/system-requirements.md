@@ -28,7 +28,7 @@ retention_hours × 3600 × messages_per_second × average_message_bytes
   × replication_factor ÷ node_count × 1.3
 ```
 
-The trailing factor is headroom for index and overhead. Size for your retention policy, not for your average day.
+Here `retention_hours` is the **Keep Processed Messages** window plus the longest a node or the Log Archiver may be stopped, since messages not yet processed are never deleted. The trailing factor is headroom for index and overhead. Size for that, not for your average day.
 
 ### Sizing examples
 
@@ -81,7 +81,7 @@ A promoted server that cannot reach the database comes up without its archiver, 
 | Reachability | From both Linkiir servers |
 | Platform | Linux is recommended for broker nodes. Running them on Windows is supported but not recommended in production |
 
-A managed offering is fine provided it is a real broker cluster with replication and quorum, rather than only a protocol-compatible endpoint. If you are evaluating a managed service, confirm the specific offering with Linkiir support during planning. See [Kafka Configuration](../administration/configurations/kafka-redpanda.md).
+A managed Kafka offering is fine provided it is a real Apache Kafka cluster with replication and quorum, rather than only a protocol-compatible endpoint. If you are evaluating a managed service, confirm the specific offering with Linkiir support during planning. See [Queue Broker](../administration/configurations/kafka-redpanda.md).
 
 ## Network ports
 

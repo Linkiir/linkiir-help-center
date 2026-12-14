@@ -8,10 +8,10 @@ Message history grows until something removes it. Linkiir has two independent re
 
 | Setting | Acts on | Effect of expiry |
 | --- | --- | --- |
-| **Queue Retention (days)** | Records on the broker's `linkiir.*` topics | The window a node or the Archiver can still replay from. See [Kafka Configuration](kafka-redpanda.md#setting-queue-retention). |
+| **Keep Processed Messages (days)** | Messages on the broker's `linkiir.*` topics that every reader, the Log Archiver included, has already processed | The window a node can still replay from. Messages not yet processed, by a node or by the Archiver, are never deleted. See [Queue Broker](kafka-redpanda.md#how-long-messages-are-kept). |
 | **Log Retention Days** | Rows in the Log DB — the archive behind the Logs page | How far back message history goes. Purged records are gone, payloads included. |
 
-Both live under **Settings → Logging**, in separate cards.
+**Keep Processed Messages (days)** is under **Settings → Queue → Configuration**; **Log Retention Days** is under **Settings → Logging**.
 
 ---
 
@@ -88,7 +88,7 @@ There is no default retention: a fresh installation keeps everything until you d
 - Set it from your organisation's record-retention policy, not from disk pressure.
 - Message **content** search only reaches messages whose payload is still in the archive. A short retention narrows what "did the message arrive?" can be answered from. See [Log Search and Message History](../logs/index.md).
 - Size the volume for the retention you set, plus the headroom the first rebuild needs.
-- Purged history is not recoverable from the broker either, unless the records are also still inside the queue retention window — which is normally much shorter.
+- Purged history is not recoverable from the broker either, unless the messages are also still inside the **Keep Processed Messages** window — which is normally much shorter.
 
 ---
 
@@ -108,5 +108,5 @@ Running a purge is deliberately the same permission as configuring one: it appli
 
 - [Log Archive Database](log-archive-database.md)
 - [Log Search and Message History](../logs/index.md)
-- [Kafka Configuration](kafka-redpanda.md)
+- [Queue Broker](kafka-redpanda.md)
 - Web API: `GET /api/settings/logs/purge`, `GET /api/settings/logs/purge/preview`, `POST /api/settings/logs/purge`

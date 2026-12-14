@@ -80,7 +80,7 @@ What is preserved across it:
 | | Outcome |
 | --- | --- |
 | Messages in flight | Wait in the broker, then processed by the promoted server. None lost |
-| Duplicate processing | None. Archiving resumes from committed offsets, and a redelivered message is not stored twice |
+| Duplicate processing | None. Archiving resumes from its saved queue position, and a redelivered message is not stored twice |
 | Signed-in users | Stay signed in. A session issued by one server is accepted by the other |
 | Running workflows | Stop with the failed server, restart on the promoted one |
 | The recovered server | Rejoins as **standby** and does not take the role back |

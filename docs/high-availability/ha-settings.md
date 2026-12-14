@@ -47,7 +47,7 @@ Once HA is enabled the header changes to show **ACTIVE** or **STANDBY**, a summa
      ● Node identity configured
      ● Pair has exactly two nodes
      ● Peer reachable
-     ● Kafka has more than one broker · 3 brokers reachable
+     ● The queue has more than one broker · 3 brokers reachable
 ```
 
 ## Check both servers are listed
@@ -95,7 +95,7 @@ The labels below are the ones on screen. "Node" and "peer" are the page's words 
 | **Node identity configured** | Each server has a stable identity |
 | **Pair has exactly two nodes** | Both servers are registered, and no third installation is present |
 | **Peer reachable** | Each server can reach the other at the address shown |
-| **Kafka has more than one broker** | The broker cluster is reachable. It reports how many nodes answered |
+| **The queue has more than one broker** | The broker cluster is reachable. It reports how many brokers answered |
 
 Each failure says what to fix. Click **Re-run checks** after fixing something rather than reloading the page.
 
