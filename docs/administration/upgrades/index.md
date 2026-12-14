@@ -10,7 +10,7 @@ The platform-specific installer procedures are still supported and remain the fa
 
 - [Windows Upgrade](windows.md)
 - [Linux Upgrade](linux.md)
-- [macOS Upgrade](macos.md)
+- [Docker Upgrade](docker.md)
 
 Use them for air-gapped servers, for Docker/container installs that upgrade by recreating the container, or to recover when a rolling upgrade won't complete.
 
@@ -80,9 +80,7 @@ You can try again later (for example after a newer release). If the rolling upgr
 
 ## Docker installs
 
-**Docker installs do not upgrade themselves from the About page.** A container is meant to be replaced, not modified in place — an in-place change would be lost the next time the container is recreated. So instead of **Download**/**Install** buttons, the About page shows a **Container-managed install** notice, and you upgrade by manually downloading the new image and recreating the container.
-
-Your configuration and data live outside the container (in your mounted data directory), so they carry over when the container is recreated. Always download the version you intend to run and recreate the container from it. The [macOS Upgrade](macos.md) page covers the container-based flow in more detail.
+**Docker installs do not upgrade themselves from the About page.** A container is meant to be replaced, not modified in place. Instead of **Download**/**Install** buttons, the About page shows a **Container-managed install** notice. You upgrade by downloading the new bundle and recreating the containers. Your data and `.env` are kept. See [Upgrade with Docker](docker.md).
 
 :::note
 If the card says no image is published for a release, that version isn't available as a container image yet — check the release notes or contact support.
@@ -92,9 +90,9 @@ If the card says no image is published for a release, that version isn't availab
 
 If your server has **no internet access**, Grid can't download the update itself. In that case you manually download, copy and install from the installer.
 
-1. On an internet-connected machine, download the release files for your platform and queue type.
+1. On an internet-connected machine, download the package for your platform and queue type from the [download page](https://linkiir.com/downloads/latest/).
 2. Copy the file to the offline server.
-3. Install from the local files by running the platform-specific installer for your operating system: [Windows](windows.md), [Linux](linux.md), or [macOS](macos.md).
+3. Install from the local files by running the platform-specific installer for your operating system: [Windows](windows.md), [Linux](linux.md), or [Docker](docker.md).
 
 ## Update settings
 
@@ -131,4 +129,4 @@ The new version didn't pass its health check, so Grid restored the previous vers
 Docker installs upgrade by recreating the container, not from the About page. See [Docker installs](#docker-installs).
 
 **The rolling upgrade won't complete.**
-Fall back to the platform-specific installer for your operating system: [Windows](windows.md), [Linux](linux.md), or [macOS](macos.md).
+Fall back to the platform-specific installer for your operating system: [Windows](windows.md), [Linux](linux.md), or [Docker](docker.md).

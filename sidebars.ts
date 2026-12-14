@@ -30,7 +30,7 @@ const sidebars: SidebarsConfig = {
           'administration/licensing/capacity-and-expiry', 'administration/licensing/license-transfer',
         ]},
         {type: 'category', label: 'Upgrades', link: {type: 'doc', id: 'administration/upgrades/index'}, items: [
-          'administration/upgrades/windows', 'administration/upgrades/linux', 'administration/upgrades/macos',
+          'administration/upgrades/windows', 'administration/upgrades/linux', 'administration/upgrades/docker',
           'administration/upgrades/beta-channel',
         ]},
         {type: 'category', label: 'Deployment', link: {type: 'doc', id: 'administration/deployment/index'}, items: [
@@ -254,6 +254,7 @@ const sidebars: SidebarsConfig = {
             'release-notes/catalogs-devtools',
           ],
         },
+        'release-notes/older-versions',
       ],
     },
   ],

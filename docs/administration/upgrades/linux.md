@@ -5,35 +5,31 @@ title: Upgrade on Linux
 # Upgrade on Linux
 
 :::note
-Most Linux (systemd) installs upgrade themselves from **Settings ▸ About** — see [Upgrades](index.md) for the built-in rolling upgrade. Use this installer procedure when the built-in upgrade can't be used or won't complete, for example when staging a release on an air-gapped server or recovering from a failed rolling upgrade.
+Most installs upgrade from **Settings ▸ About**. See [Upgrades](index.md). Use these steps when that can't be used or won't complete, for example on a server without internet access.
 :::
 
-Use the same package variant and queue mode as the installed system.
+## Upgrade
 
-```bash
-tar xzf linkiir-1.1.0-linux-x64-kafka.tar.gz
-cd linkiir-1.1.0-linux-x64-kafka
-sudo ./install.sh --queue bundled-kafka
-```
+1. Download the package from the [download page](https://linkiir.com/downloads/latest/) and copy it to the server. Pick `kafka` if Linkiir runs its own Kafka, or `external` if it connects to your broker. If you pick the wrong one, the installer stops without changing anything.
+2. Run:
 
-Check the current queue mode before upgrading:
+   ```bash
+   tar xzf linkiir-@VERSION@-linux-x64-kafka.tar.gz
+   cd linkiir-@VERSION@-linux-x64-kafka
+   sudo ./install.sh
+   ```
 
-```bash
-grep '^mode' /etc/linkiir/config.ini
-```
+When it finishes, open Linkiir Grid and check the version in **Settings ▸ About**.
 
-The installer:
+Your settings, data, queue settings, and master key are kept.
 
-- Backs up `/etc/linkiir/` to `/var/lib/linkiir/backups/pre-upgrade-<timestamp>/`.
-- Stops Grid and then the bundled queue.
-- Aborts if processes do not release within the stop timeout.
+<details>
+<summary>What the installer does</summary>
+
+- Backs up `/etc/linkiir` to `/var/lib/linkiir/backups/pre-upgrade-<timestamp>`.
+- Stops Linkiir Grid, then the bundled Kafka.
 - Replaces `/opt/linkiir`.
-- Preserves `/etc/linkiir/config.ini` and `/var/lib/linkiir`, which holds the master key (`.linkiir.env`).
-- Keeps the queue settings in `config.ini`, so it doesn't ask for broker details again. A `--queue` mode or broker option that differs from them is ignored, with a warning; to change the queue, edit the `[queue]` section of `config.ini`.
+- Keeps `/etc/linkiir/config.ini` and `/var/lib/linkiir`, which holds the master key.
+- Keeps the queue settings in `config.ini`, so it doesn't ask for broker details again. To change the queue, edit the `[queue]` section of `config.ini`.
 
-After upgrade:
-
-```bash
-systemctl status linkiir-grid
-curl -s http://127.0.0.1:8080/api/health
-```
+</details>

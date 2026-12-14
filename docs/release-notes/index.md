@@ -28,6 +28,8 @@ change.
   [Upgrades](../administration/upgrades/index.md).
 - To take a newer adapter, read the [catalogs release notes](./catalogs.md) and
   [Subscribing to a Catalog](../catalogs/subscribing.md).
+- To install an earlier Grid release, see
+  [Older Version Downloads](./older-versions.md).
 
 ## Versioning
 

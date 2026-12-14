@@ -5,39 +5,48 @@ title: Upgrade on Windows
 # Upgrade on Windows
 
 :::note
-Most Windows installs upgrade themselves from **Settings ▸ About** — see [Upgrades](index.md) for the built-in rolling upgrade. Use this installer procedure when the built-in upgrade can't be used or won't complete.
+Most installs upgrade from **Settings ▸ About**. See [Upgrades](index.md). Use these steps when that can't be used or won't complete.
 :::
 
-Run the new installer over the existing installation. Do **not** uninstall first.
+## Upgrade
 
-## Procedure
+Run the new installer over the existing install. Don't uninstall first.
 
-1. Back up `C:\ProgramData\Linkiir` and verify the backup.
-2. Run the new `LinkiirSetup-<version>-x64.exe` as Administrator.
-3. On **Existing Installation**, confirm the installed version and queue mode.
-4. Select **Keep my current queue configuration** unless the broker must change.
-5. Complete the upgrade.
-6. Check readiness:
+1. Back up `C:\ProgramData\Linkiir`.
+2. Download `LinkiirSetup-@VERSION@-x64.exe` from the [download page](https://linkiir.com/downloads/latest/) and run it as Administrator.
+3. On **Existing Installation**, keep **Keep my current queue configuration** selected, unless the broker must change.
+4. Click **Install**.
+
+When the installer finishes, open Linkiir Grid and check the version in **Settings ▸ About**.
+
+Your projects, settings, logs, users, and master key are kept.
+
+<details>
+<summary>Silent upgrade</summary>
+
+```powershell
+LinkiirSetup-@VERSION@-x64.exe /VERYSILENT /SUPPRESSMSGBOXES /NORESTART
+```
+
+Leave out the queue parameters to keep the current queue configuration.
+
+To check the result:
 
 ```powershell
 Get-Content "C:\ProgramData\Linkiir\logs\installer\readiness.txt"
 ```
 
-## Installer behavior
+`READY` means Linkiir Grid is up. Otherwise the file starts with `NOTREADY|` followed by the reason.
 
-The upgrade process:
+</details>
 
-- Stops `LinkiirGrid`, then bundled `LinkiirKafka`.
-- Terminates supervised Runtime and Archiver processes that still hold program files.
-- Backs up configuration to `C:\ProgramData\Linkiir\backups\pre-upgrade-<timestamp>`.
-- Replaces immutable program files.
-- Preserves projects, logs, users, queue data, `config.ini`, and `linkiir.env`.
-- Re-registers services and waits for readiness.
+<details>
+<summary>What the installer does</summary>
 
-## Silent upgrade
+- Stops `LinkiirGrid`, then the bundled `LinkiirKafka`.
+- Backs up the configuration to `C:\ProgramData\Linkiir\backups\pre-upgrade-<timestamp>`.
+- Replaces the program files.
+- Keeps projects, logs, users, queue data, `config.ini`, and `linkiir.env`.
+- Re-registers the services and waits for Linkiir Grid to be ready.
 
-```powershell
-LinkiirSetup-1.1.0-x64.exe /VERYSILENT /SUPPRESSMSGBOXES /NORESTART
-```
-
-Do not pass queue parameters when the current queue configuration should remain unchanged.
+</details>
