@@ -13,9 +13,11 @@ title: Install on Windows
 ## Install
 
 1. Download `LinkiirSetup-@VERSION@-x64.exe` from the [download page](https://linkiir.com/downloads/latest/) and run it as Administrator.
-2. Choose a queue mode:
-   - **Install Apache Kafka for me** for DEV and TEST.
-   - **Connect to my own Kafka broker** for production. Enter the broker details and click **Test Connection**.
+2. Choose an installation type:
+   - **Standard Install** installs Apache Kafka on this computer.
+   - **High Availability Install** makes this server one node of an active/standby pair. Enter your Kafka cluster's broker details and click **Test Connection**, then enter the shared working directory. See [High Availability](../../administration/deployment/ha.md).
+
+   To run a single server on your own Kafka broker, choose **Standard Install** and change the broker in **Settings → Queue** afterwards, or use the external broker silent install below.
 3. Click **Install**.
 
 When the installer finishes, open Linkiir Grid at `http://127.0.0.1:8080`.
