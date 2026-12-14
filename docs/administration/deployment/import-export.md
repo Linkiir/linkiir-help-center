@@ -72,6 +72,8 @@ A bundle is an ordinary zip. Open it to confirm what you are handing over. `link
 
 The project appears in the list, ready to open. Nothing needs restarting — the runtime picks up the new project on its own.
 
+A [Data Map](../../interface-development/interfaces/data-map/index.md) node runs the code made from its maps. A bundle exported from a grid already holds that code. A project built outside a grid, such as one a migration tool produced, may hold the maps without it. The import then makes the code, as saving the node in the Map view would, so the node is ready to run. A map that can't be turned into code is left without it, and its node still imports; open it in the Map view to see why.
+
 ### When names and identifiers collide
 
 Linkiir gives every project, workflow, and node a stable identifier separate from its display name. Importing normally preserves those identifiers, which is what keeps a project promoted from DEV to TEST recognisably the same project.
