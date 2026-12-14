@@ -139,7 +139,7 @@ Linkiir can generate that key for a user — **Settings → Users → Edit → t
 | Passphrase | None. Nothing can type one during an unattended push; file permissions are the compensating control. |
 | Exposure | The private key is never returned by the API, shown in the interface, or downloadable. Only its path is recorded on the user's profile. |
 | Version history | Excluded from the instance repository, so it is never committed and never pushed to the configured backup remote |
-| Who can create one | The user themselves, or a holder of **Manage users** for somebody else |
+| Who can create one | The user themselves, or a holder of **Manage users** who also holds every permission that user has |
 
 Two consequences to plan for:
 

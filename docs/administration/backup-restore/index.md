@@ -85,7 +85,7 @@ The payload encryption keyring isn't pushed either. **Restore from Remote** leav
 
 An undo saves the settings the change made back to what they were before it, the same way as changing them by hand, so the same checks apply. For example, a role created by the change can't be removed while a user still holds it, and a backup repository coming back must still be empty. Anything else changed since is left as it is. When a setting the change made has been changed again since, the undo is refused and says which setting. The undo is a change of its own: it appears at the top of the history, and the change it undid is marked **Undone**.
 
-Undoing a change needs the permission that changing that setting needs, such as **Manage roles** for a role.
+Undoing a change needs the permission that changing that setting needs, such as **Manage roles** for a role. Undoing a role change that would turn a permission back on also needs you to hold that permission, as editing the role would (see [You can only grant what you hold](../configurations/user-roles.md#you-can-only-grant-what-you-hold)).
 
 Everyone sees the list of changes. Opening one to see its files needs one of the permissions that change instance settings: **Server settings**, **Backup settings**, **Manage users**, **Manage roles**, **Security settings**, **Logging settings**, **Notification settings** or **Software updates**. Without one, the changes are listed but don't open. A change to a user's account also needs **Manage users** to see, and a password is never shown: a password change shows only that the password changed.
 

@@ -105,8 +105,8 @@ Instance-wide settings. Nothing here grants access to projects, logs, or the Bui
 
 | Permission | Grants |
 | --- | --- |
-| **Manage users** | Create and delete users, and assign roles to them |
-| **Manage roles** | Create, edit, and delete roles and their permissions |
+| **Manage users** | Create and delete users, and assign roles to them, up to the permissions you hold yourself (see [You can only grant what you hold](#you-can-only-grant-what-you-hold)) |
+| **Manage roles** | Create, edit, and delete roles, turning on only the permissions you hold yourself |
 | **Security settings** | Session timeouts and password policy, which server folders the file browser may open, the PHI masking policy (which also needs **Unredact PHI**), and whether AI clients may connect (**Settings → AI Clients**) |
 | **Server settings** | Instance label, port, and TLS certificates, and the queue broker under **Settings → Queue → Broker** |
 | **Database settings** | The instance's database connection |
@@ -121,13 +121,34 @@ Instance-wide settings. Nothing here grants access to projects, logs, or the Bui
 | **Manage code lists** | Import and delete the official code lists used while building maps. See [Code Lists](code-lists.md). Searching and checking codes against a list needs only a scripting permission |
 | **Manage external authentication** | Configure LDAP, OpenID Connect, or SAML sign-in, and clean up external users. See [External Authentication](../external-auth/index.md). |
 
+### You can only grant what you hold
+
+**Manage users** and **Manage roles** never hand out more than their holder has. Without that rule, either one would be every permission: create a role with everything ticked, assign it to yourself, sign in again. So:
+
+| You can't | Because |
+| --- | --- |
+| Tick a permission you don't hold, when creating or editing a role | The role would grant it |
+| Assign a role holding a permission you don't, to anyone including yourself | It would grant that permission |
+| Create a user with such a role | You could then sign in as them |
+| Edit, reset the password of, disable, delete, or generate an SSH key for a user holding a permission you don't | Resetting a more powerful account's password is a way to become it |
+
+What stays allowed:
+
+- **Removing access.** A permission already on a role can be kept or cleared, and a role a user already has can be taken off, whatever you hold. The [last access administrator](#delete-a-user) is still protected.
+- **Your own account.** Your profile, password and SSH key are always yours to change. Adding a role to yourself follows the same rule as adding it to anyone.
+- **The built-in `admin`.** It holds every permission, so it can grant anything.
+
+In the interface, a permission you can't tick, a role you can't assign, and the **Edit** and delete buttons on a user you can't manage are disabled, and their hover text says why.
+
+So a role meant for granting access has to hold everything it will grant. An administrator who should give out `developer` needs every permission `developer` has. There is no way to give someone the power to grant a permission without also giving them that permission.
+
 **Browsing the server's folders takes a permission that saves a path.** The **Browse** button beside a file path field opens the Linkiir server's own disk, so it needs one of **Edit config values**, **Server settings**, **HTTP server settings**, **Database settings**, **Backup settings**, **Manage catalogs** or **Manage users**. Without one, the button is disabled and its hover text says why. Which folders it opens is set in **Settings → Security → File Browser**. See [Server file browsing](../security/index.md#4-server-file-browsing).
 
 ---
 
 ## Roles
 
-**Settings → Roles** lists every configured role, with a pill for each permission it holds. Anyone can read this tab; changing it needs **Manage roles**.
+**Settings → Roles** lists every configured role, with a pill for each permission it holds. Anyone can read this tab; changing it needs **Manage roles**, and you can only turn on permissions you hold yourself (see [You can only grant what you hold](#you-can-only-grant-what-you-hold)).
 
 A fresh installation has one role, `admin`, marked **built-in**. It always holds every permission — including permissions added by a later version — and cannot be edited or deleted, so its row has no actions. It is the role assigned to the seeded administrator account.
 
@@ -135,14 +156,14 @@ A fresh installation has one role, `admin`, marked **built-in**. It always holds
 
 1. Click **Add Role**.
 2. Enter a **Role name**.
-3. Tick permissions. Each group heading ticks or clears its whole group, and **Select all** / **Clear all** covers the catalog.
+3. Tick permissions. Each group heading ticks or clears its whole group, and **Select all** / **Clear all** covers the catalog. A permission you don't hold is disabled, and the group headings and **Select all** skip it.
 4. Click **Save**.
 
 Role names must be unique.
 
 ### Change or remove a role
 
-**Edit** on the row reopens the same checklist. The role name itself cannot be changed after creation — create a new role and reassign its users instead.
+**Edit** on the row reopens the same checklist. The role name itself cannot be changed after creation — create a new role and reassign its users instead. A permission the role already holds stays available to clear even if you don't hold it; one it doesn't hold can be ticked only if you do.
 
 The trash icon deletes a role. Users keep the role name on their record, and a name with no matching role grants nothing, so deleting a role quietly narrows its holders' access rather than breaking their sessions. Check who is assigned before removing one. A deleted role is also taken off every project it collaborates on, so a role created later under the same name doesn't inherit that access.
 
@@ -161,7 +182,7 @@ Nothing here is built in; these are combinations worth considering.
 | `operator` | **Start/stop**, **Clear errors**, **Clear queues**, **View log messages** | Running the platform day to day without changing it |
 | `support` | **View log messages** | Answering "did the message arrive?" without changing or starting anything |
 | `analyst` | **View log messages**, **Export log messages** | Reporting and reconciliation |
-| `access-admin` | **Manage users**, **Manage roles**, **Add collaborators**, **Remove collaborators** | Granting access without being able to read what is inside a project |
+| `access-admin` | **Manage users**, **Manage roles**, **Add collaborators**, **Remove collaborators**, plus every permission of the roles it will assign | Running accounts and project membership. It can only assign roles whose permissions it also holds |
 
 Withhold the Scripting and Node Configuration groups from operational roles. They are what separate running an interface from changing one.
 
@@ -173,13 +194,13 @@ Withhold the Scripting and Node Configuration groups from operational roles. The
 
 ## Users
 
-**Settings → Users** lists every account with the roles assigned to it. Managing accounts needs **Manage users**.
+**Settings → Users** lists every account with the roles assigned to it. Managing accounts needs **Manage users**, and reaches only accounts and roles within your own permissions (see [You can only grant what you hold](#you-can-only-grant-what-you-hold)).
 
 ### Create a user
 
 1. Click **Add User**. The form is in four groups: **Profile**, **Roles**, **Git access** and **Password**.
 2. Under **Profile**, fill in **Username**, **Name**, and **Email address**. All three are required, and the email address must be well formed.
-3. Under **Roles**, select every role that applies.
+3. Under **Roles**, select every role that applies. A role holding a permission you don't is disabled.
 4. Under **Git access**, optionally set **SSH private key path**.
 5. Under **Password**, set a **Password**, and re-type it in **Confirm password**. A checklist under the fields ticks off the [password rules](#password-rules) as you type. **Save** stays unavailable until the password meets them all and the two match.
 6. Click **Save**.
@@ -230,14 +251,14 @@ Points worth knowing before you use it:
 - **Ed25519 is the default.** Choose **RSA 4096** for Azure DevOps, which does not accept Ed25519 keys.
 - **The key has no passphrase**, because nothing can type one during an unattended push. Its protection is file permissions on the server, plus its exclusion from the instance repository.
 - **The private key is never shown, downloaded, or committed.** Only its path is stored on the profile.
-- **A key is per user and self-service.** Anyone can generate and test their own key from their own row; doing it for somebody else needs **Manage users**.
+- **A key is per user and self-service.** Anyone can generate and test their own key from their own row; doing it for somebody else needs **Manage users** and every permission that user holds.
 - **A passing test trusts the host.** The first successful test of a host records its host key on your account, and your pushes, pulls and clones trust it from then on, whether the profile points at a generated key or an existing one elsewhere on the server.
 - **A test can fail where a real push succeeds.** The test deliberately ignores the server's SSH configuration so that a pass proves *this* key works — a host reached through a jump host or a rewritten host name is the case to expect this on.
 - **Generated keys are not in the instance repository**, so they are not carried by the backup remote Linkiir pushes to. After restoring an instance from that remote, regenerate each user's key and register the new public half. A filesystem copy of the working directory does include them. See [Backup and Restore](../backup-restore/index.md).
 
 ### Edit a user
 
-**Edit** opens the account under a strip showing its name, the username it signs in as, whether it is **Local** or **External**, and its status. The username cannot change, so it is shown there rather than as a field. Below are the same four groups as the **Add user** form: **Profile**, **Roles**, **Git access** and **Password**. Without **Manage users**, the role pills on your own account are locked.
+**Edit** opens the account under a strip showing its name, the username it signs in as, whether it is **Local** or **External**, and its status. The username cannot change, so it is shown there rather than as a field. Below are the same four groups as the **Add user** form: **Profile**, **Roles**, **Git access** and **Password**. Without **Manage users**, the role pills on your own account are locked. With it, a role you couldn't assign is disabled unless the user already has it, in which case you can take it off. On a user holding a permission you don't, **Edit** and the trash icon are disabled.
 
 ### Change a password
 
@@ -245,7 +266,7 @@ Edit the user and, under **Password**, set **New password** and re-type it in **
 
 Users can change their own password this way — the Edit button appears on your own row whether or not you hold **Manage users**. Changing your own password also needs your **Current password**, whatever roles you hold, so a session left open cannot be used to lock you out of your account. A wrong current password is refused with *Current password is incorrect*, and nothing is saved. Once it is changed, you are signed out of every other browser and your [AI client access tokens](../../ai-clients/connect.md) are revoked; the session you changed it from stays signed in.
 
-An administrator resets someone else's password the same way, without knowing their current one. That signs the user out everywhere, and they are asked to choose their own password at their next sign-in, so only they go on knowing it. There is no "forgot password" flow: a forgotten password is reset by an administrator, and a lost `admin` password from the command line — see [Recover a lost admin password](../../getting-started/first-login.md#recover-a-lost-admin-password).
+An administrator resets someone else's password the same way, without knowing their current one, provided they hold every permission that user has. That signs the user out everywhere, and they are asked to choose their own password at their next sign-in, so only they go on knowing it. There is no "forgot password" flow: a forgotten password is reset by an administrator, and a lost `admin` password from the command line — see [Recover a lost admin password](../../getting-started/first-login.md#recover-a-lost-admin-password).
 
 ### External users
 
@@ -259,7 +280,7 @@ The **Activity** button (the pulse icon) on each row opens the Logs page filtere
 
 ### Delete a user
 
-The trash icon, with a confirmation. Deleting an account ends its sessions.
+The trash icon, with a confirmation. Deleting an account ends its sessions. You can't delete an account holding a permission you don't.
 
 :::warning[You cannot remove the last access administrator]
 A change that would leave nobody holding both **Manage users** and **Manage roles** is refused — whether by deleting that user or by editing their roles down. There is no superuser to fall back on, so an installation that lost them would need manual recovery on the server.
@@ -322,7 +343,7 @@ Being explicit so you can plan around it:
 
 ## Recovering a lost administrator password
 
-Another administrator can reset it from **Settings → Users**. When there is none, `linkiirctl reset_admin_password` on the server sets a temporary password on `admin`, to be replaced at the next sign-in. See [Recover a lost admin password](../../getting-started/first-login.md#recover-a-lost-admin-password).
+Another administrator holding every permission `admin` has can reset it from **Settings → Users**. When there is none, `linkiirctl reset_admin_password` on the server sets a temporary password on `admin`, to be replaced at the next sign-in. See [Recover a lost admin password](../../getting-started/first-login.md#recover-a-lost-admin-password).
 
 ---
 
