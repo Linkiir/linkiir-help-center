@@ -12,7 +12,7 @@ title: Install on Windows
 
 ## Install
 
-1. Run `LinkiirSetup-1.3.0-x64.exe` as Administrator.
+1. Download `LinkiirSetup-@VERSION@-x64.exe` from the [download page](https://linkiir.com/downloads/latest/) and run it as Administrator.
 2. Choose a queue mode:
    - **Install Apache Kafka for me** for DEV and TEST.
    - **Connect to my own Kafka broker** for production. Enter the broker details and click **Test Connection**.
@@ -26,13 +26,13 @@ When the installer finishes, open Linkiir Grid at `http://127.0.0.1:8080`.
 Bundled Kafka:
 
 ```powershell
-LinkiirSetup-1.3.0-x64.exe /VERYSILENT /SUPPRESSMSGBOXES /NORESTART
+LinkiirSetup-@VERSION@-x64.exe /VERYSILENT /SUPPRESSMSGBOXES /NORESTART
 ```
 
 External broker:
 
 ```powershell
-LinkiirSetup-1.3.0-x64.exe /VERYSILENT /SUPPRESSMSGBOXES /NORESTART `
+LinkiirSetup-@VERSION@-x64.exe /VERYSILENT /SUPPRESSMSGBOXES /NORESTART `
   /QueueMode=external `
   /BootstrapServers="broker1.example.com:9093,broker2.example.com:9093" `
   /SecurityProtocol=SASL_SSL `

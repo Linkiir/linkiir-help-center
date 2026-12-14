@@ -42,11 +42,11 @@ The installer asks for your broker details and tests the connection before it st
 | Grid (`8080`) | **Settings → Instance**: set **Port**, click **Save & Restart** | `"port"` in `/var/lib/linkiir/settings/instance.json` |
 | Source HTTP (`8081`) | [**Settings → Http Server**](../../administration/configurations/http-server.md): set **Port**, click **Save & Restart** | `"port"` in `/var/lib/linkiir/settings/http_server.json` |
 
-**Offline install.** For a machine without internet access, download the package from the [download page](https://linkiir.com/download/#linux) and copy it over. Pick `kafka` or `external`.
+**Offline install.** For a machine without internet access, download the package from the [download page](https://linkiir.com/downloads/latest/) and copy it over. Pick `kafka` or `external`.
 
 ```bash
-tar xzf linkiir-1.3.0-linux-x64-kafka.tar.gz
-cd linkiir-1.3.0-linux-x64-kafka
+tar xzf linkiir-@VERSION@-linux-x64-kafka.tar.gz
+cd linkiir-@VERSION@-linux-x64-kafka
 sudo ./install.sh
 ```
 

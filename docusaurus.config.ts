@@ -2,6 +2,7 @@ import {themes as prismThemes} from 'prism-react-renderer';
 import type {Config} from '@docusaurus/types';
 import type * as Preset from '@docusaurus/preset-classic';
 import type * as OpenApiPlugin from 'docusaurus-plugin-openapi-docs';
+import remarkLinkiirVersion from './src/remark/linkiirVersion';
 
 // This runs in Node.js - Don't use client-side code here (browser APIs, JSX...)
 
@@ -93,6 +94,8 @@ const config: Config = {
         docs: {
           sidebarPath: './sidebars.ts',
           docItemComponent: '@theme/ApiItem', // Renders Web API pages via docusaurus-theme-openapi-docs
+          // Replaces @VERSION@ with the latest Linkiir release (see the plugin).
+          remarkPlugins: [remarkLinkiirVersion],
           // No editUrl: this package is published documentation, not a repo
           // the reader can send pull requests to. Set one here if that changes.
         },

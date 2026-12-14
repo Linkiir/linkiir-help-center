@@ -44,11 +44,11 @@ Keep the node range 101 ports wide. It moves the ports on your machine only: wit
 
 Change ports only in `.env`. Leave **Port** in **Settings → Instance** and **Settings → Http Server** at the defaults: the ports inside the container are fixed.
 
-**Offline install.** For a machine without internet access, download the bundle from the [download page](https://linkiir.com/download/#docker) and copy it over. Pick `kafka` or `external`, and `amd64` or `arm64` to match `docker version --format '{{.Server.Arch}}'`.
+**Offline install.** For a machine without internet access, download the bundle from the [download page](https://linkiir.com/downloads/latest/) and copy it over. Pick `kafka` or `external`, and `amd64` or `arm64` to match `docker version --format '{{.Server.Arch}}'`.
 
 ```bash
-tar xzf linkiir-1.3.0-linux-docker-kafka-arm64.tar.gz
-cd linkiir-1.3.0-linux-docker-kafka-arm64
+tar xzf linkiir-@VERSION@-linux-docker-kafka-arm64.tar.gz
+cd linkiir-@VERSION@-linux-docker-kafka-arm64
 ./scripts/linkiirctl install
 ```
 
