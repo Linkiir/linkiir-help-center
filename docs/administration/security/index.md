@@ -202,6 +202,21 @@ Payload encryption covers message content only. Keep using broker TLS, storage-l
 
 ---
 
+## 8. Internal hosts
+
+Three settings make the Grid connect to a host someone types in: the IdP metadata URL in **Import IdP metadata** (SAML), the **SMTP Server** (when saved, and on **Send Test Email**), and a project's **Remote SSH URL**. Left open, they would let anyone with those permissions use the Grid to find out which hosts and ports answer on your network.
+
+So the Grid looks the host up first, and refuses it when it resolves to an internal address: loopback (`127.0.0.1`, `localhost`), private ranges (`10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`), link-local and the cloud metadata address (`169.254.169.254`), or any other non-public address. The refusal names **Settings → Security → Internal Hosts**. List your on-premises identity provider, mail relay and Git server there once, by host name, address (`10.0.0.25`) or network (`10.0.0.0/8`). Listing a host name allows that name only, whatever it resolves to.
+
+| Control | Behaviour |
+| --- | --- |
+| What is checked | Every address the host resolves to, and for the metadata URL every redirect too (which must also be `https://`). The connection then goes to the address that was checked. |
+| When a connection fails | The message says only that the Grid could not connect, or could not reach the repository. The reason is written to the Grid's log. |
+| Already-saved settings | An SMTP server or project remote saved before you upgraded keeps working until it is changed. **Send Test Email** checks the server every time, so a local relay such as `localhost` must be listed before it can be tested. |
+| Who can see and change the list | Holders of **Security settings**. The card is hidden from everyone else, since the list names hosts on your network. |
+
+---
+
 ## Audit events
 
 Linkiir records what people do in it as **audit events**: who signed in, who started or stopped an interface, who changed access, and who searched, opened, exported, or resubmitted patient data. An auditor can follow one person's trail through the instance without wading through the platform's own health messages.
@@ -332,6 +347,7 @@ The **Activity** button shows the last 30 days to keep the view quick. That is a
 | Samples are synthetic | No real identifiers in any sample |
 | Session timeouts suit your exposure | Reviewed rather than left at defaults |
 | Server file browsing limited | **Settings → Security → File Browser** lists only the folders interfaces and settings use |
+| Internal hosts limited | **Settings → Security → Internal Hosts** lists only your identity provider, mail relay and Git servers, if they are internal |
 | Log DB retention and access reviewed | **Log Retention Days** set from policy rather than left unlimited, access restricted |
 | Audit trail reviewed | **Log Retention Days** covers your audit period, and an auditor role holding **View log messages** exists |
 | External authentication tested, if used | A test user signs in and gets the expected roles, and `admin` still signs in with the local form — see [External Authentication](../external-auth/index.md) |

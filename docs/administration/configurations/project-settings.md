@@ -254,7 +254,7 @@ Both authenticate as whoever clicks them, using the **SSH private key path** set
 
 The remote is either:
 
-- An SSH URL — `git@host:path` or `ssh://host/path`. HTTPS URLs are not accepted.
+- An SSH URL — `git@host:path` or `ssh://host/path`. HTTPS URLs are not accepted. A Git server on your internal network must be listed in **Settings → Security → Internal Hosts** first; see [Internal hosts](../security/index.md#8-internal-hosts). If the repository can't be reached, the message doesn't say why; the reason is in the Grid's log.
 - The absolute path of a folder on the server, such as `/mnt/usb/patient-administration` or `D:\exports\patient-administration`. Use this when the grid cannot reach a git server: point it at a mounted share or a removable drive. The folder must already exist and be empty, and the grid creates a repository in it. It cannot be inside the grid's own working directory. Push and pull through a folder need no SSH key, but the folder has to be mounted at the same path whenever you use them.
 
 When you first configure a remote it must point at an empty repository, because the project's history is pushed into it.

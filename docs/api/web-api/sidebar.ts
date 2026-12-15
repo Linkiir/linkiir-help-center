@@ -1422,6 +1422,18 @@ const sidebar: SidebarsConfig = {
         },
         {
           type: "doc",
+          id: "api/web-api/get-internal-hosts-settings-route-api-internal-hosts-settings-get",
+          label: "Get internal hosts settings",
+          className: "api-method get",
+        },
+        {
+          type: "doc",
+          id: "api/web-api/update-internal-hosts-settings-api-internal-hosts-settings-put",
+          label: "Update internal hosts settings",
+          className: "api-method put",
+        },
+        {
+          type: "doc",
           id: "api/web-api/get-mcp-settings-route-api-mcp-settings-get",
           label: "Get AI client (MCP) settings",
           className: "api-method get",

@@ -135,7 +135,7 @@ Okta's console layout changes from time to time. If the attribute statement fiel
 | Field | Enter |
 | --- | --- |
 | **Public URL** | The `https://` address users reach Linkiir at |
-| **Import IdP metadata** | Paste the IdP's metadata URL and click **Import from URL**. The button is unavailable until a URL is typed. |
+| **Import IdP metadata** | Paste the IdP's metadata URL and click **Import from URL**. The button is unavailable until a URL is typed. An IdP on your internal network, such as AD FS, must first be listed in **Settings → Security → Internal Hosts**; see [Internal hosts](../security/index.md#8-internal-hosts). |
 | **IdP Entity ID**, **IdP Sign-on URL**, **IdP signing certificate(s)** | Filled by the import. Leave them. They stay editable if your IdP has no metadata URL. |
 | **Subject attribute** | Entra: `http://schemas.microsoft.com/identity/claims/objectidentifier`. Okta: the ID attribute's name, for example `okta_uid`. |
 | **Groups attribute** | Entra: `http://schemas.microsoft.com/ws/2008/06/identity/claims/role`. Okta: the group attribute's name, for example `groups`. |

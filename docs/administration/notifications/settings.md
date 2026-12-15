@@ -47,7 +47,7 @@ When enabled, click the collapsible header (shows a summary like `SMTP: 127.0.0.
 
 | Field | Description |
 | --- | --- |
-| SMTP Server | Hostname or IP of your mail relay. |
+| SMTP Server | Hostname or IP of your mail relay. A relay on an internal address, `localhost` included, must be listed in **Settings → Security → Internal Hosts** first; see [Internal hosts](../security/index.md#8-internal-hosts). |
 | Port | SMTP port (587 for STARTTLS, 465 for SSL, 25 for plain). |
 | Encryption | `None`, `STARTTLS`, or `SSL`. |
 | Verify TLS certificates | Reject connections with invalid certificates. Disable for self-signed internal relays. |
