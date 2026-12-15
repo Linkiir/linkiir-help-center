@@ -48,11 +48,11 @@ Brief descriptions of each Settings tab in the Grid.
 
 ### About
 
-The Linkiir version, build details (commit, working directory, application directory), and updates. When a new version is available, check for it, download it, and install it here. **Update Settings** controls automatic update checks, the update channel, how often to check, and a proxy URL. Installing an update needs the **Software updates** permission. See [Upgrades](../upgrades/index.md).
+The Linkiir version, build details (commit, and with **Server settings** the working and application directories), and updates. When a new version is available, check for it, download it, and install it here. **Update Settings** controls automatic update checks, the update channel, how often to check, and a proxy URL. Installing an update needs the **Software updates** permission. See [Upgrades](../upgrades/index.md).
 
 ### License
 
-Manage your Linkiir license: view current state, apply a license code, and handle transfers. See [Licensing](../licensing/index.md) for full details.
+Manage your Linkiir license: view current state, apply a license code, and handle transfers. The working directory the installation was first set up in is shown only with **Manage license**. See [Licensing](../licensing/index.md) for full details.
 
 ### Instance
 

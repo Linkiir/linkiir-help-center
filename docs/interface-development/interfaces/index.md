@@ -189,6 +189,14 @@ Each setting has its own permission. Without it, that control is read-only and i
 
 With none of them, the button reads **View configuration** and the dialog is read-only. See [Users and Roles](../../administration/configurations/user-roles.md).
 
+#### Where a node's permissions are kept
+
+The Grid keeps track of what each node is granted, not the node's files. A node's `node_config.json` in the project's git repository only records what the node asks for, so pulling a project from its remote, restoring a file from history, or a commit pushed from outside the Grid can't turn on **Privileged APIs**. Only someone with **Edit node permissions** can, here, or by importing a project.
+
+When a node's files ask for a permission the Grid hasn't granted, the **Permissions** group says so, and someone with **Edit node permissions** can turn it on. A grant applies to **Run Test** and **Debug** on the next run, and to the running node the next time it starts, whichever commit it runs.
+
+After upgrading to 1.3.0, each node that already had **Privileged APIs** keeps it, and the Grid logs a warning for each one in **Logs**. Earlier releases didn't enforce the setting, so review whether those nodes need it.
+
 ### Custom Parameters
 
 The **Custom Parameters** tab holds fields of your own, beyond the node's built-in ones. The tab shows how many there are. File/FTP and Database nodes don't have this tab: a field you added to one of them appears in the dialog's first card, or under **Writing** on a Database node.

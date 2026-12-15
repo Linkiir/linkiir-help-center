@@ -26,7 +26,7 @@ Changing anything here needs the **HTTP server settings** permission. See [Users
 | **Port** | `8081` | The port every route answers on. |
 | **Secure** | Off | Serve over HTTPS. Makes *every* route HTTPS, not just some. |
 | **Certificate** | *(empty)* | Path to the TLS certificate file (PEM). Shown only when **Secure** is on. |
-| **Private Key** | *(empty)* | Path to the TLS private key file (PEM). Shown only when **Secure** is on. |
+| **Private Key** | *(empty)* | Path to the TLS private key file (PEM). Shown only when **Secure** is on. Once a key is set its path isn't shown again: the field stays empty and says a key is set. Leave it empty to keep that key, or enter a path to replace it. |
 | **Verify Peer** | Off | Require and verify a client certificate (mutual TLS). Shown only when **Secure** is on. |
 | **Certificate Authority File** | *(empty)* | The CA that signs accepted client certificates. Shown only when **Verify Peer** is on; leave it blank to use the system CA store. |
 | **Serve Files** | Off | Serve static files from a directory alongside the node routes. |
@@ -35,7 +35,7 @@ Changing anything here needs the **HTTP server settings** permission. See [Users
 File paths are read by the Runtime on the server, not by your browser. Give absolute paths — `/etc/linkiir/certs/cert.pem` — rather than paths that only exist on the machine you are sitting at.
 
 :::caution[TLS needs both files]
-Saving with **Secure** on and either **Certificate** or **Private Key** blank is refused. It is refused deliberately: the Runtime's HTTP server will not start at all without them, so the alternative is every HTTP source node on the installation silently losing its listener.
+Saving with **Secure** on and no **Certificate**, or no private key set, is refused. It is refused deliberately: the Runtime's HTTP server will not start at all without them, so the alternative is every HTTP source node on the installation silently losing its listener.
 :::
 
 ---

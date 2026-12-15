@@ -64,6 +64,8 @@ If it reports that the verb is implemented by the platform installer, treat back
 
 **Settings → Instance → Backup** pushes the instance's settings, users and roles to an empty git repository over SSH, on demand with **Back Up Now** or on a schedule with **Scheduled Backups**. **Restore from Remote** pulls an instance back from such a repository and replaces this grid's settings, users, projects, and template groups with it, re-cloning each project and template group from its own remote.
 
+**Restore from Remote** needs every permission there is, which in practice means the built-in `admin` account. A restore replaces every role and account with the backup's, so whoever runs one decides what everyone can do, themselves included. Without every permission the button is disabled, and its hover text lists the permissions you don't hold. **Back Up Now** and the backup settings need only **Backup settings**.
+
 A Git server on your internal network must be listed in **Settings → Security → Internal Hosts** before the Grid will back up to it or restore from it; see [Internal hosts](../security/index.md#8-internal-hosts). If the repository can't be reached, the message doesn't say why; the reason is in the Grid's log.
 
 Backups authenticate with the key in **SSH Private Key Path**, or the `admin` user's key when none is set. Once a key is set its path isn't shown again: the field stays empty and says a key is set. Leave it empty to keep that key, enter a path to replace it, or click **Use the admin user's key** to go back to the default.
