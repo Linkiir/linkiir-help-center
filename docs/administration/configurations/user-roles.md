@@ -142,7 +142,7 @@ In the interface, a permission you can't tick, a role you can't assign, and the 
 
 So a role meant for granting access has to hold everything it will grant. An administrator who should give out `developer` needs every permission `developer` has. There is no way to give someone the power to grant a permission without also giving them that permission.
 
-**Browsing the server's folders takes a permission that saves a path.** The **Browse** button beside a file path field opens the Linkiir server's own disk, so it needs one of **Edit config values**, **Server settings**, **HTTP server settings**, **Database settings**, **Backup settings**, **Manage catalogs** or **Manage users**. Without one, the button is disabled and its hover text says why. Which folders it opens is set in **Settings → Security → File Browser**. See [Server file browsing](../security/index.md#4-server-file-browsing).
+**Browsing the server's folders takes a permission that saves a path.** The **Browse** button beside a file path field opens the Linkiir server's own disk, so it needs one of **Edit config values**, **Server settings**, **HTTP server settings**, **Database settings**, **Backup settings**, **Manage catalogs** or **Manage users**. Without one, the button is disabled and its hover text says why. The working directory's `users` folder, which holds every account's private SSH key, opens only for **Manage users**. Which folders it opens is set in **Settings → Security → File Browser**. See [Server file browsing](../security/index.md#4-server-file-browsing).
 
 ---
 

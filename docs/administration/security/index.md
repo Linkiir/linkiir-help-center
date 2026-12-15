@@ -102,6 +102,7 @@ Fields that hold a path on the Linkiir server, such as a File node's directories
 | Links and `..` | Followed to where they really lead. A link pointing out of a listed folder does not open. |
 | A path outside the folders | Never opened or looked at, including a network path such as `\\server\share` on Windows: the browser goes straight to the listed folder, or offers the list when there are several |
 | Who can browse | Anyone holding a permission that saves one of these fields: **Edit config values**, **Server settings**, **HTTP server settings**, **Database settings**, **Backup settings**, **Manage catalogs** or **Manage users**. Others see the button disabled. |
+| The `users` folder | Inside the working directory, but shown only to holders of **Manage users**: it holds every account's record and private SSH key. Anyone else doesn't see it listed, and opening it, by link or by typing the path, shows *Listing account folders requires Manage users*. |
 | Who can change the folders | Holders of **Security settings** |
 
 Add the folders your interfaces and settings actually use, for example the inbound and outbound directories and the certificate folder, rather than clearing the list. Typing a path into a field is not limited: the setting decides what can be seen from the browser, not which paths a node or setting may use.
