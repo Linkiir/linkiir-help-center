@@ -218,10 +218,6 @@ Many settings make the Grid connect to a server someone typed in. Left open, the
 
 The Grid looks the host up first, and refuses it when it resolves to an internal address: loopback (`127.0.0.1`, `localhost`), private ranges (`10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`), link-local and the cloud metadata address (`169.254.169.254`), or any other non-public address. The refusal names **Settings → Security → Internal Hosts**. List your on-premises identity provider, directory servers, mail relay and Git servers there once, by host name, address (`10.0.0.25`) or network (`10.0.0.0/8`). Listing a host name allows that name only, whatever it resolves to.
 
-:::warning[After upgrading, list your internal servers]
-The check applies to settings saved before the upgrade, every time they connect. An LDAP directory, an on-premises identity provider, a backup or project Git server, or a mail relay on your internal network stops working until it is listed in **Settings → Security → Internal Hosts**. LDAP servers are nearly always internal, so with LDAP sign-in, list your domain controllers before users next sign in; the built-in `admin` account can always sign in.
-:::
-
 | Control | Behaviour |
 | --- | --- |
 | What is checked | Every address the host resolves to, each time the Grid connects. For the metadata URL and an OpenID Connect provider, every redirect too, which must also be `https://`. |
