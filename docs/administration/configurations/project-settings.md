@@ -210,7 +210,7 @@ Linkiir also ships one library with the Grid: **lkcodemap**, which translates co
 
 Permissions decide what a user may do; this tab decides which projects they may do it to. Both have to allow an action for it to go through — see [Users and Roles](user-roles.md).
 
-A collaborator is a user or a role. A role puts everyone who holds it on the project, for as long as they hold it: give someone the role and they can open the project, take the role away and they can't. The tab lists **Roles** and **Users** in two groups. Each role shows how many users hold it now; each user shows whether the account is local or external, and **Disabled** for a disabled account.
+A collaborator is a user or a role. A role puts everyone who holds it on the project, for as long as they hold it: give someone the role and they can open the project, take the role away and they can't. The tab lists **Roles** and **Users** in two groups. Each role shows how many users hold it now; each user shows whether the account is local or external, and **Disabled** for a disabled account. Those details come from the user directory, so they are shown only to holders of a permission that reads it (such as **Add collaborators** or **Manage users**; see [Users](user-roles.md#users)). Anyone else sees the names alone.
 
 | Action | Needs | Does |
 | --- | --- | --- |

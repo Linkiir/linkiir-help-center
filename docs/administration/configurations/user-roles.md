@@ -110,7 +110,7 @@ Instance-wide settings. Nothing here grants access to projects, logs, or the Bui
 | **Security settings** | Session timeouts and password policy, which server folders the file browser may open, the PHI masking policy (which also needs **Unredact PHI**), and whether AI clients may connect (**Settings → AI Clients**) |
 | **Server settings** | Instance label, port, and TLS certificates, and the queue broker under **Settings → Queue → Broker** |
 | **Database settings** | The instance's database connection |
-| **Environment variables** | Instance-wide environment variables |
+| **Environment variables** | Read and change the instance-wide environment variables. Without it, **Settings → Environment** is hidden |
 | **HTTP server settings** | The inbound HTTP listener, including restarting the Runtime so a change takes effect |
 | **Backup settings** | Backup schedule, and running a backup on demand |
 | **Logging settings** | Log retention and destinations, how long the queue keeps processed messages, and testing the queue connection |
@@ -148,7 +148,9 @@ So a role meant for granting access has to hold everything it will grant. An adm
 
 ## Roles
 
-**Settings → Roles** lists every configured role, with a pill for each permission it holds. Anyone can read this tab; changing it needs **Manage roles**, and you can only turn on permissions you hold yourself (see [You can only grant what you hold](#you-can-only-grant-what-you-hold)).
+**Settings → Roles** lists every configured role, with a pill for each permission it holds. Changing it needs **Manage roles**, and you can only turn on permissions you hold yourself (see [You can only grant what you hold](#you-can-only-grant-what-you-hold)).
+
+The tab is shown to anyone whose work involves picking users or roles: holders of **Manage users**, **Manage roles**, **Add collaborators**, **Remove collaborators** or **Notification settings**. Without one of those, it is hidden; your own roles are still listed on your row under **Settings → Users**.
 
 A fresh installation has one role, `admin`, marked **built-in**. It always holds every permission — including permissions added by a later version — and cannot be edited or deleted, so its row has no actions. It is the role assigned to the seeded administrator account.
 
@@ -195,6 +197,8 @@ Withhold the Scripting and Node Configuration groups from operational roles. The
 ## Users
 
 **Settings → Users** lists every account with the roles assigned to it. Managing accounts needs **Manage users**, and reaches only accounts and roles within your own permissions (see [You can only grant what you hold](#you-can-only-grant-what-you-hold)).
+
+Everyone can open this tab to edit their own profile, but only the holders of a permission that picks users or roles see the other accounts: **Manage users**, **Manage roles**, **Add collaborators**, **Remove collaborators** or **Notification settings**. Anyone else sees only their own account, and the Web API returns nothing more to them.
 
 ### Create a user
 

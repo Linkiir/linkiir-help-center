@@ -75,7 +75,7 @@ Changing the port or any HTTPS field restarts the Grid, so the button reads **Sa
 
 ### Environment
 
-Key-value pairs available to all nodes as environment variables. Use for installation-specific values that differ between environments (e.g. hostnames, paths, feature flags).
+Key-value pairs available to all nodes as environment variables. Use for installation-specific values that differ between environments (e.g. hostnames, paths, feature flags). Needs the **Environment variables** permission, to read as well as to change, and is hidden without it.
 
 | Field | Description |
 | --- | --- |
@@ -83,6 +83,8 @@ Key-value pairs available to all nodes as environment variables. Use for install
 | Value | The value available at runtime via `os.getenv("KEY")` in Lua scripts. |
 
 Add, edit, or remove entries. Changes take effect on the next node start — running nodes do not pick up changes until restarted.
+
+Below them, **System** lists the Grid process's own environment, read-only, for reference. It leaves out Linkiir's own `LINKIIR_` variables and any variable whose name marks it as a secret (one containing a word such as `SECRET`, `PASSWORD`, `TOKEN`, `KEY`, `CREDENTIAL` or `URL`), so a secret in the server's environment is never shown on the page.
 
 :::tip
 Use environment variables for values that change between TEST and PROD, so the same project code runs in both without modification.
