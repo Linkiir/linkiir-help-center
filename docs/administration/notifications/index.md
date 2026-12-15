@@ -151,7 +151,7 @@ For infrastructure-level monitoring, point your existing tools at the Grid's hea
 curl -s http://your-linkiir-host:8080/api/health
 ```
 
-Returns `healthy`, `degraded`, or `unhealthy` with per-component checks (queue, runtime, archiver).
+Returns `healthy`, `degraded`, or `unhealthy` with per-component checks (queue, runtime, archiver), each `ok`, `warn` or `fail`. It needs no sign-in, so it tells a caller without one nothing else: no version, uptime or reason for a warning.
 
 ---
 
