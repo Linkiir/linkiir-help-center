@@ -104,6 +104,7 @@ Fields that hold a path on the Linkiir server, such as a File node's directories
 | Who can browse | Anyone holding a permission that saves one of these fields: **Edit config values**, **Server settings**, **HTTP server settings**, **Database settings**, **Backup settings**, **Manage catalogs** or **Manage users**. Others see the button disabled. |
 | The `users` folder | Inside the working directory, but shown only to holders of **Manage users**: it holds every account's record and private SSH key. Anyone else doesn't see it listed, and opening it, by link or by typing the path, shows *Listing account folders requires Manage users*. |
 | Who can change the folders | Holders of **Security settings** |
+| Record of what was browsed | Every folder opened is a `FILE_BROWSE` [audit event](#what-is-tracked): who, the path asked for and the folder shown, never the names in it |
 
 Add the folders your interfaces and settings actually use, for example the inbound and outbound directories and the certificate folder, rather than clearing the list. Typing a path into a field is not limited: the setting decides what can be seen from the browser, not which paths a node or setting may use.
 
@@ -312,6 +313,12 @@ No event ever contains a password, token, secret, or SSO assertion. Events also 
 | `LOG_PHI_UNMASKED_VIEW` | Someone with **Unredact PHI** is sent message content unmasked: a payload, the Logs table's rows with PHI shown, or a node's queue previews. Recorded once per session per project. |
 | `LOG_EXPORT` | Log records are downloaded |
 | `MESSAGE_RESUBMIT` | Archived messages are resubmitted. A message sent to another node is recorded in the destination project, and also in its own project when it leaves that project |
+
+**The server's disk**
+
+| Event | Recorded when |
+| --- | --- |
+| `FILE_BROWSE` | A folder on the server is opened in a **Browse** folder browser, with the path asked for and the folder shown. A request for the `users` folder from someone without **Manage users** is recorded as `WARN`. See [Server file browsing](#4-server-file-browsing). |
 
 On the Logs page, `type:audit` in the search box shows all of these. To narrow to one, use `event:` with the event's name in lowercase with dashes, for example `event:workflow-update`. See [Event types](../logs/index.md#event-types).
 
