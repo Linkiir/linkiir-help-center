@@ -81,7 +81,7 @@ Click **Subscribe to a catalog** and fill in:
 
 | Field | What it is |
 | --- | --- |
-| **Repository URL or folder** | An `https://` URL, an SSH URL, or the absolute path of a folder on this server holding an exported catalog |
+| **Repository URL or folder** | An `https://` URL, an SSH URL, or the absolute path of a folder on this server holding an exported catalog. A Git server on your internal network must first be listed in **Settings → Security → Internal Hosts**; see [Internal hosts](../administration/security/index.md#8-internal-hosts) |
 | **Branch or tag** | The ref to track. Defaults to `main`. |
 | **SSH key** | Private key for an SSH repository, as a path on this server. A browse button is provided, so the path does not have to be typed from memory; it opens the folders allowed in **Settings → Security → File Browser**. Leave empty to use the admin user's key. |
 | **CA bundle** | Only for a self-hosted HTTPS repository whose certificate this host does not already trust. |

@@ -112,7 +112,7 @@ How long sign-ins last, which server folders the file browser may open, which in
 | --- | --- |
 | Sessions | **Idle Timeout** and **Max Session Length**, in minutes. See [Sessions](../security/index.md#3-sessions). |
 | File Browser | The folders the **Browse** button beside a file path field may open. See [Server file browsing](../security/index.md#4-server-file-browsing). |
-| Internal Hosts | The host names, addresses and networks on your internal network that the SAML metadata URL, the SMTP server and project git remotes may reach. Shown only to holders of **Security settings**. See [Internal hosts](../security/index.md#8-internal-hosts). |
+| Internal Hosts | The host names, addresses and networks on your internal network that the Grid may connect to when a setting names them: identity providers and LDAP servers, the SMTP server, Git servers for projects, backups and catalogs, and the SSH key test. Shown only to holders of **Security settings**. See [Internal hosts](../security/index.md#8-internal-hosts). |
 | PHI Masking | Which HL7 v2 fields, JSON keys, XML elements and FHIR paths are masked. Masked PHI is sent unless a user with **Unredact PHI** requests unmasked content. See [PHI Masking](phi-masking.md). |
 
 ### AI Clients

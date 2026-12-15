@@ -205,16 +205,31 @@ Payload encryption covers message content only. Keep using broker TLS, storage-l
 
 ## 8. Internal hosts
 
-Three settings make the Grid connect to a host someone types in: the IdP metadata URL in **Import IdP metadata** (SAML), the **SMTP Server** (when saved, and on **Send Test Email**), and a project's **Remote SSH URL**. Left open, they would let anyone with those permissions use the Grid to find out which hosts and ports answer on your network.
+Many settings make the Grid connect to a server someone typed in. Left open, they would let anyone who can change those settings use the Grid to find out which hosts and ports answer on your network. So every one of these connections is checked:
 
-So the Grid looks the host up first, and refuses it when it resolves to an internal address: loopback (`127.0.0.1`, `localhost`), private ranges (`10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`), link-local and the cloud metadata address (`169.254.169.254`), or any other non-public address. The refusal names **Settings → Security → Internal Hosts**. List your on-premises identity provider, mail relay and Git server there once, by host name, address (`10.0.0.25`) or network (`10.0.0.0/8`). Listing a host name allows that name only, whatever it resolves to.
+| Setting | Where |
+| --- | --- |
+| IdP metadata URL | **Import IdP metadata** (SAML) |
+| OpenID Connect issuer, and the signing-key and token addresses its discovery document names | **Settings → Security → External Authentication**, at every sign-in and **Test connection** |
+| LDAP servers | **Settings → Security → External Authentication**, at every sign-in and **Test connection** |
+| SMTP server | **Settings → Notifications**, when saved and on **Send Test Email** |
+| Git servers | A project's **Remote SSH URL** (push, pull and status), **Add Project → From remote**, the instance backup and **Restore from Remote**, catalogs, and template groups |
+| SSH key test | **Test connection** on a user's SSH key |
+
+The Grid looks the host up first, and refuses it when it resolves to an internal address: loopback (`127.0.0.1`, `localhost`), private ranges (`10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`), link-local and the cloud metadata address (`169.254.169.254`), or any other non-public address. The refusal names **Settings → Security → Internal Hosts**. List your on-premises identity provider, directory servers, mail relay and Git servers there once, by host name, address (`10.0.0.25`) or network (`10.0.0.0/8`). Listing a host name allows that name only, whatever it resolves to.
+
+:::warning[After upgrading, list your internal servers]
+The check applies to settings saved before the upgrade, every time they connect. An LDAP directory, an on-premises identity provider, a backup or project Git server, or a mail relay on your internal network stops working until it is listed in **Settings → Security → Internal Hosts**. LDAP servers are nearly always internal, so with LDAP sign-in, list your domain controllers before users next sign in; the built-in `admin` account can always sign in.
+:::
 
 | Control | Behaviour |
 | --- | --- |
-| What is checked | Every address the host resolves to, and for the metadata URL every redirect too (which must also be `https://`). The connection then goes to the address that was checked. |
-| When a connection fails | The message says only that the Grid could not connect, or could not reach the repository. The reason is written to the Grid's log. |
-| Already-saved settings | An SMTP server or project remote saved before you upgraded keeps working until it is changed. **Send Test Email** checks the server every time, so a local relay such as `localhost` must be listed before it can be tested. |
+| What is checked | Every address the host resolves to, each time the Grid connects. For the metadata URL and an OpenID Connect provider, every redirect too, which must also be `https://`. |
+| Where the connection goes | To the address that was checked, so a name can't be pointed somewhere else in between. Git over SSH still checks the server's host key against the one already trusted for its name, and LDAP and HTTPS still check the certificate against the server's name. Git over HTTPS (public catalogs) does not follow redirects. |
+| When a connection fails | The message says only that the Grid could not connect. The reason is written to the Grid's log. What the server itself answered is still shown: a refused SSH key, a repository or branch that isn't there, an untrusted certificate, a rejected push. |
 | Who can see and change the list | Holders of **Security settings**. The card is hidden from everyone else, since the list names hosts on your network. |
+
+On Linux, pinning a public catalog's HTTPS address needs git 2.37 or later; with an older git the address is still checked. Windows installs ship a recent git.
 
 ---
 
@@ -354,7 +369,7 @@ The **Activity** button shows the last 30 days to keep the view quick. That is a
 | Samples are synthetic | No real identifiers in any sample |
 | Session timeouts suit your exposure | Reviewed rather than left at defaults |
 | Server file browsing limited | **Settings → Security → File Browser** lists only the folders interfaces and settings use |
-| Internal hosts limited | **Settings → Security → Internal Hosts** lists only your identity provider, mail relay and Git servers, if they are internal |
+| Internal hosts limited | **Settings → Security → Internal Hosts** lists only your identity provider, directory servers, mail relay and Git servers, if they are internal |
 | Log DB retention and access reviewed | **Log Retention Days** set from policy rather than left unlimited, access restricted |
 | Audit trail reviewed | **Log Retention Days** covers your audit period, and an auditor role holding **View log messages** exists |
 | External authentication tested, if used | A test user signs in and gets the expected roles, and `admin` still signs in with the local form — see [External Authentication](../external-auth/index.md) |

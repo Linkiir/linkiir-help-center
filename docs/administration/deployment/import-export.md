@@ -115,7 +115,7 @@ Use this when the project lives in a repository both grids can reach, or in a fo
 1. Open **Integrations** and select the **Projects** tab.
 2. Click **Add Project**.
 3. Select the **From remote** tab.
-4. Enter the **Remote SSH URL or folder**, for example `git@github.com:org/patient-administration.git` or `/mnt/usb/patient-administration`.
+4. Enter the **Remote SSH URL or folder**, for example `git@github.com:org/patient-administration.git` or `/mnt/usb/patient-administration`. A Git server on your internal network must first be listed in **Settings → Security → Internal Hosts**; see [Internal hosts](../security/index.md#8-internal-hosts).
 5. Optionally type a **Name**. Leave it blank to keep the name in the repository.
 6. Click **Import project**.
 

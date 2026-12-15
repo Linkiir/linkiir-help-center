@@ -147,7 +147,7 @@ Below the fields, **Redirect URI** and **Sign-out redirect URI** are shown with 
 
 ### Test and save
 
-1. Click **Test connection** at the bottom of the Connection panel. It fetches the IdP's discovery document over HTTPS, confirms the issuer matches, and lists the endpoints it found. It does not check the client secret or sign anyone in.
+1. Click **Test connection** at the bottom of the Connection panel. It fetches the IdP's discovery document over HTTPS, confirms the issuer matches, and lists the endpoints it found. It does not check the client secret or sign anyone in. An IdP on your internal network, such as Keycloak or AD FS, must first be listed in **Settings → Security → Internal Hosts**; see [Internal hosts](../security/index.md#8-internal-hosts).
 2. Click **Save**. OpenID Connect becomes the active sign-in method.
 3. In a private browser window, click **Sign in with SSO** and sign in as a test user. This checks the client secret, the redirect URI, and the roles.
 
@@ -172,6 +172,8 @@ If a user is disabled at the IdP, their current Linkiir session lasts until it e
 | Symptom | Likely cause | Fix |
 | --- | --- | --- |
 | **Test connection** says the provider identifies itself differently | The Issuer is the domain form, or is missing `/v2.0` | Enter the exact value the message names |
+| **Test connection** says the issuer, or its signing-key or token address, is on an internal network address | The IdP is on your internal network | List it in **Settings → Security → Internal Hosts** |
+| **Test connection** says it could not connect | The IdP can't be reached from the Grid | The reason is in the Grid's log |
 | Entra error `AADSTS50011` (redirect URI mismatch) | The Redirect URI at Entra doesn't match Linkiir's | Re-copy it from Linkiir, character for character |
 | Entra shows **Need admin approval** | Admin consent hasn't been granted | Grant admin consent (Entra step 7) |
 | Entra says the user "is not assigned to a role for the application" | No App Role assigned | Assign one under **Users and groups** |

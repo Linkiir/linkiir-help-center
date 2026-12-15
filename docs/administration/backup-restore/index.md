@@ -64,6 +64,8 @@ If it reports that the verb is implemented by the platform installer, treat back
 
 **Settings → Instance → Backup** pushes the instance's settings, users and roles to an empty git repository over SSH, on demand with **Back Up Now** or on a schedule with **Scheduled Backups**. **Restore from Remote** pulls an instance back from such a repository and replaces this grid's settings, users, projects, and template groups with it, re-cloning each project and template group from its own remote.
 
+A Git server on your internal network must be listed in **Settings → Security → Internal Hosts** before the Grid will back up to it or restore from it; see [Internal hosts](../security/index.md#8-internal-hosts). If the repository can't be reached, the message doesn't say why; the reason is in the Grid's log.
+
 A restore replaces only what a backup carries: the settings files and each user's profile. Everything else on this grid stays as it is, including each user's SSH key and trusted hosts, logs, staged updates and the HA lease. A user who isn't in the backup is removed, along with their key.
 
 :::caution[The Linkiir encryption key is not in the backup remote]

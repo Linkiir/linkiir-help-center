@@ -87,7 +87,7 @@ LDAP needs an `https://` **Public URL** saved before it can be turned on, but th
 
 ### Test and save
 
-1. Click **Test connection** at the bottom of the Connection panel. It checks the encrypted connection, the certificate, the service-account sign-in, and both search bases. It does not sign anyone in.
+1. Click **Test connection** at the bottom of the Connection panel. It checks the encrypted connection, the certificate, the service-account sign-in, and both search bases. It does not sign anyone in. Each domain controller must first be listed in **Settings → Security → Internal Hosts**, since they are on your internal network; see [Internal hosts](../security/index.md#8-internal-hosts).
 2. Click **Save**. LDAP becomes the active sign-in method.
 3. In a private browser window, sign in as a real AD user.
 
@@ -110,7 +110,7 @@ Users disabled or removed in AD are signed out of Linkiir within 15 minutes, and
 
 | Symptom | Likely cause | Fix |
 | --- | --- | --- |
-| Everyone gets *Invalid username or password* | Linkiir can't reach or trust the DC, or the service account is wrong | Run **Test connection**. A TLS error points to the CA certificate; a bind error points to the service-account DN or password. |
+| Everyone gets *Invalid username or password* | Linkiir can't reach or trust the DC, or the service account is wrong | Run **Test connection**. A server on an internal network address must be listed in **Settings → Security → Internal Hosts**. A certificate error points to the CA certificate; a bind error points to the service-account DN or password. When it could not connect at all, the reason is in the Grid's log. |
 | Test says *cadata should be an ASCII string* | The pasted certificate picked up Windows line endings | Re-paste it from the exported `.pem`/`.cer` file |
 | Certificate or hostname error | The **Server host** is an IP address, or doesn't match the DC's certificate | Use the DC's fully qualified name |
 | *Not authorized* for a user who should get in | Their group isn't in the Group OU, or its name doesn't match a Linkiir role | Check the group's location and spelling |

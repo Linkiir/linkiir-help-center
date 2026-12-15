@@ -247,7 +247,7 @@ Edit the user, then click the key button beside **SSH private key path** (*Gener
 | --- | --- |
 | Choose **Ed25519** or **RSA 4096**, then **Generate SSH key** | A passphrase-less key pair is created in the user's folder on the server, and the user's profile is pointed at it |
 | **Copy public key** | Register this on the git host, against the account or repository Linkiir will use |
-| **Test connection** | Authenticates against a host with that key and reports the verdict. One-click buttons cover GitHub, GitLab, Bitbucket, and Azure DevOps; typing a host name, an `ssh://` URL, or `git@host:org/repo` all work, and the repository part is ignored |
+| **Test connection** | Authenticates against a host with that key and reports the verdict. One-click buttons cover GitHub, GitLab, Bitbucket, and Azure DevOps; typing a host name, an `ssh://` URL, or `git@host:org/repo` all work, and the repository part is ignored. A Git server on your internal network must first be listed in **Settings → Security → Internal Hosts**. When the host can't be reached, the result says only that; the reason is in the Grid's log |
 | **Regenerate** → **Replace key** | Creates a new pair. Confirmed in two clicks, because the old public key stops working everywhere it is registered |
 
 Points worth knowing before you use it:
