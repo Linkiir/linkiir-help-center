@@ -87,7 +87,7 @@ An undo saves the settings the change made back to what they were before it, the
 
 Undoing a change needs the permission that changing that setting needs, such as **Manage roles** for a role. Undoing a role change that would turn a permission back on also needs you to hold that permission, as editing the role would (see [You can only grant what you hold](../configurations/user-roles.md#you-can-only-grant-what-you-hold)).
 
-Everyone sees the list of changes. Opening one to see its files needs one of the permissions that change instance settings: **Server settings**, **Backup settings**, **Manage users**, **Manage roles**, **Security settings**, **Logging settings**, **Notification settings** or **Software updates**. Without one, the changes are listed but don't open. A change to a user's account also needs **Manage users** to see, and a password is never shown: a password change shows only that the password changed.
+The history is a record of who changed which account or setting, and when, so seeing it needs one of the permissions that change instance settings: **Server settings**, **Backup settings**, **Manage users**, **Manage roles**, **Security settings**, **Logging settings**, **Notification settings** or **Software updates**. Without one, the **History** section isn't shown, and the Web API refuses the list too. A change to a user's account also needs **Manage users** to open, and a password is never shown: a password change shows only that the password changed.
 
 Other changes can't be undone, and the button says why:
 

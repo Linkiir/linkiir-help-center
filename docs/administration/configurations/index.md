@@ -71,7 +71,7 @@ Changing the port or any HTTPS field restarts the Grid, so the button reads **Sa
 
 **Backup** sends the instance to a remote Git repository, on a schedule or on demand, and restores from it. See [Backup and Restore](../backup-restore/index.md).
 
-**History** lists the instance's saved changes. Open one to see what it changed.
+**History** lists the instance's saved changes. Open one to see what it changed. It is shown only to holders of a permission that changes instance settings; see [Undoing one settings change](../backup-restore/index.md#undoing-one-settings-change).
 
 ### Environment
 
