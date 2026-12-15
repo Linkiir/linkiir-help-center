@@ -66,6 +66,8 @@ If it reports that the verb is implemented by the platform installer, treat back
 
 A Git server on your internal network must be listed in **Settings → Security → Internal Hosts** before the Grid will back up to it or restore from it; see [Internal hosts](../security/index.md#8-internal-hosts). If the repository can't be reached, the message doesn't say why; the reason is in the Grid's log.
 
+Backups authenticate with the key in **SSH Private Key Path**, or the `admin` user's key when none is set. Once a key is set its path isn't shown again: the field stays empty and says a key is set. Leave it empty to keep that key, enter a path to replace it, or click **Use the admin user's key** to go back to the default.
+
 A restore replaces only what a backup carries: the settings files and each user's profile. Everything else on this grid stays as it is, including each user's SSH key and trusted hosts, logs, staged updates and the HA lease. A user who isn't in the backup is removed, along with their key.
 
 :::caution[The Linkiir encryption key is not in the backup remote]

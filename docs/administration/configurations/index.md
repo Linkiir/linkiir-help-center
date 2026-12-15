@@ -64,10 +64,10 @@ Unlike most tabs, each section is shown only to someone who holds its permission
 
 | Field | Description |
 | --- | --- |
-| Instance Name | Hostname shown for the web server. |
+| Instance Name | The name shown in the browser tab and sidebar once someone has signed in. The sign-in page doesn't show it. |
 | Instance Port | Port the Grid listens on (default `8080`). |
 | HTTPS | Serve the Grid over TLS. Certificate File and Private Key File are both required when on. |
-| Certificate File, Private Key File | Paths on the server to the certificate (`.crt` or `.pem`) and key (`.key` or `.pem`). These are files already on the server, not uploads. |
+| Certificate File, Private Key File | Paths on the server to the certificate (`.crt` or `.pem`) and key (`.key` or `.pem`). These are files already on the server, not uploads. Once a private key is set, its path isn't shown again: the field says a key is set, and stays empty. Leave it empty to keep that key, or enter a path to replace it. |
 
 Changing the port or any HTTPS field restarts the Grid, so the button reads **Save & Restart**. The page loses its connection for up to about 30 seconds, and every running node stops and comes back. On Docker, the port is set in `.env` instead: see [Install with Docker](../../getting-started/installation/docker.md).
 

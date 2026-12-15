@@ -6,7 +6,7 @@ title: Linkiir Runtime Crashed
 
 ## Symptoms
 
-- `/api/health` reports Runtime as failed or degraded.
+- `/api/health` reports `degraded`, and the Dashboard's system status card shows the Runtime as not running.
 - Workflows stop consuming messages.
 - Grid remains available but Runtime PID is absent.
 - The service supervisor repeatedly restarts Runtime.

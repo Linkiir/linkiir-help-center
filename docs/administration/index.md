@@ -41,8 +41,8 @@ Administration covers the complete Linkiir platform lifecycle.
 
 ## Daily operational checks
 
-- Confirm `/api/health` reports `healthy`, or that you understand every `degraded` sub-check.
-- Confirm the Runtime and Log Archiver checks in that response are `ok`.
+- Confirm `/api/health` reports `healthy`, or that you understand why it is `degraded`.
+- Confirm the Runtime and Log Archiver are `ok` on the Dashboard's system status card.
 - Review consumer lag, broker disk usage, and Log DB capacity.
 - Review ERROR and WARN events.
 - Confirm workflows that should be running are, and that none sit in a failed state holding license capacity.

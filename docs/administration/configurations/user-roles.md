@@ -119,7 +119,7 @@ Instance-wide settings. Nothing here grants access to projects, logs, or the Bui
 | **Manage license** | Apply, release, and remove the instance license |
 | **Manage catalogs** | Subscribe to, update, and publish catalogs of adapter nodes and libraries |
 | **Manage code lists** | Import and delete the official code lists used while building maps. See [Code Lists](code-lists.md). Searching and checking codes against a list needs only a scripting permission |
-| **Manage external authentication** | Configure LDAP, OpenID Connect, or SAML sign-in, and clean up external users. See [External Authentication](../external-auth/index.md). |
+| **Manage external authentication** | Configure LDAP, OpenID Connect, or SAML sign-in, and clean up external users. Changing the identity provider itself also needs every permission another role grants. See [External Authentication](../external-auth/index.md). |
 
 ### You can only grant what you hold
 

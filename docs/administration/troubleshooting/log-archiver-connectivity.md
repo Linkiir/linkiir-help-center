@@ -30,7 +30,7 @@ Invoke-RestMethod http://127.0.0.1:8080/api/health
 curl -s http://127.0.0.1:8080/api/health
 ```
 
-Note which of `checks.archiver` and `checks.queue` is not `ok`. Each component's reason is shown on the Dashboard's system status card; `/api/health` gives it only to a signed-in request, not to `curl` without a session.
+Without a session, as here, it answers only the overall status. To see which of the archiver and queue checks is not `ok`, and why, sign in and open the Dashboard's system status card.
 
 | What you see | Where the problem is |
 | --- | --- |

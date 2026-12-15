@@ -41,7 +41,7 @@ Then add whatever of the following you have:
 - Whether it is repeatable, intermittent, or happened once.
 - How many workflows, nodes, or messages are affected.
 - Any configuration, deployment, upgrade, or infrastructure change in the days before it started.
-- What `/api/health` reports, and which sub-checks are not `ok`.
+- What `/api/health` reports, and which components the Dashboard's system status card shows as not `ok`.
 
 Recent change is the single most useful detail people leave out. A reboot, a certificate renewal, a firewall rule, a broker upgrade, a new node — say so even if you are confident it is unrelated.
 

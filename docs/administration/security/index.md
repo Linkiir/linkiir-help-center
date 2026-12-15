@@ -222,7 +222,8 @@ The Grid looks the host up first, and refuses it when it resolves to an internal
 | --- | --- |
 | What is checked | Every address the host resolves to, each time the Grid connects. For the metadata URL and an OpenID Connect provider, every redirect too, which must also be `https://`. |
 | Where the connection goes | To the address that was checked, so a name can't be pointed somewhere else in between. Git over SSH still checks the server's host key against the one already trusted for its name, and LDAP and HTTPS still check the certificate against the server's name. Git over HTTPS (public catalogs) does not follow redirects. |
-| When a connection fails | The message says only that the Grid could not connect. The reason is written to the Grid's log. What the server itself answered is still shown: a refused SSH key, a repository or branch that isn't there, an untrusted certificate, a rejected push. |
+| When a connection fails | The message says only that the Grid could not connect, and a check of an address someone just entered (a Git server, the SSH key test) gives that answer no sooner than 10 seconds, so the timing doesn't tell a closed port from a filtered one either. The reason is written to the Grid's log. What the server itself answered is still shown at once: a refused SSH key, a repository or branch that isn't there, an untrusted certificate, a rejected push. |
+| Git transports | Git reaches a remote only over SSH, HTTPS or a folder on the server. `git://`, plain `http://` and `ext::` are refused, even in a repository's own configuration. |
 | Who can see and change the list | Holders of **Security settings**. The card is hidden from everyone else, since the list names hosts on your network. |
 
 On Linux, pinning a public catalog's HTTPS address needs git 2.37 or later; with an older git the address is still checked. Windows installs ship a recent git.
@@ -290,6 +291,11 @@ No event ever contains a password, token, secret, or SSO assertion. Events also 
 | `EXTERNAL_USER_CLEANUP` | An administrator removes external users with **Clean up** |
 | `EXTERNAL_AUTH_SETTINGS_CHANGED` | External authentication settings are saved |
 | `PROJECT_COLLABORATORS` | Collaborators are added to or removed from a project |
+| `ROLE_CREATE` / `ROLE_DELETE` | A role is created, with the permissions it grants, or deleted |
+| `ROLE_UPDATE` | A role's permissions change, with those added and removed and who holds the role |
+| `USER_ROLES_CHANGE` | An account's roles change, or a new account is given roles, with the roles added and removed |
+
+A role event is `WARN` when it hands out **Manage users**, **Manage roles**, **Security settings** or **Manage external authentication**, and so is a user adding a role to their own account. Set an [alert rule](../notifications/index.md) on these to hear about them.
 
 **AI clients (MCP)**
 

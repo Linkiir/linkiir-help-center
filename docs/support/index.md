@@ -62,7 +62,7 @@ Both Standard Support channels create the same ticket and are tracked the same w
 
 A few minutes of checking often resolves the issue outright, and where it does not, it makes the ticket far faster to answer.
 
-- Check `/api/health` and note any sub-check that is not `ok`. See [Troubleshooting](../administration/troubleshooting/index.md).
+- Check `/api/health`, and on the Dashboard's system status card note any component that is not `ok`. See [Troubleshooting](../administration/troubleshooting/index.md).
 - Search this help center. [FAQ](../faq/index.md) covers the questions that come up most.
 - Check the [Release Notes](../release-notes/index.md) for your version.
 - Confirm whether one node, one workflow, the Runtime, the Archiver, or the Grid is affected.
