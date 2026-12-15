@@ -108,11 +108,11 @@ Instance-wide settings. Nothing here grants access to projects, logs, or the Bui
 | **Manage users** | Create and delete users, and assign roles to them, up to the permissions you hold yourself (see [You can only grant what you hold](#you-can-only-grant-what-you-hold)) |
 | **Manage roles** | Create, edit, and delete roles, turning on only the permissions you hold yourself |
 | **Security settings** | Session timeouts and password policy, which server folders the file browser may open, the PHI masking policy (which also needs **Unredact PHI**), and whether AI clients may connect (**Settings → AI Clients**) |
-| **Server settings** | Instance label, port, and TLS certificates, and the queue broker under **Settings → Queue → Broker** |
+| **Server settings** | See and change the instance label, port, and TLS certificates (**Settings → Instance → Web Server**, hidden without it), and the queue broker under **Settings → Queue → Broker** |
 | **Database settings** | The instance's database connection |
 | **Environment variables** | Read and change the instance-wide environment variables. Without it, **Settings → Environment** is hidden |
 | **HTTP server settings** | The inbound HTTP listener, including restarting the Runtime so a change takes effect |
-| **Backup settings** | Backup schedule, and running a backup on demand |
+| **Backup settings** | See and change the backup remote and schedule (**Settings → Instance → Backup**, hidden without it), and run a backup on demand |
 | **Logging settings** | Log retention and destinations, how long the queue keeps processed messages, and testing the queue connection |
 | **Notification settings** | Alert rules, email transport, and notification channels |
 | **Manage archivers** | Add, remove, start, and stop log archiver instances |

@@ -58,6 +58,8 @@ Manage your Linkiir license: view current state, apply a license code, and handl
 
 The Grid's own web server, instance backup, and the history of instance changes.
 
+Unlike most tabs, each section is shown only to someone who holds its permission, since it names key files and the backup remote: **Web Server** needs **Server settings**, **Backup** needs **Backup settings**, and **History** one of the permissions that change instance settings. Without any of them the tab isn't shown.
+
 **Web Server**
 
 | Field | Description |
