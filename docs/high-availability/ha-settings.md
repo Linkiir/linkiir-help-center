@@ -71,13 +71,13 @@ Two fields per server are editable, and you can edit either server from either s
 | Field | When to change it |
 | --- | --- |
 | **Display name** | Whenever you want friendlier labels than hostnames. Cosmetic only |
-| **Address its partner uses** | Only when the address shown is not how the other server reaches this one — split-horizon DNS, a management network, or a reverse proxy in between |
+| **Address its partner uses** | Only when the address shown is not how the other server reaches this one — split-horizon DNS, a management network, or a reverse proxy in between. It is a scheme, host and port only, such as `https://grid-b.internal:8080`: a path, query or user name is refused, so a reverse proxy must serve the partner at its root |
 
 :::tip[Name a server for where it is, not what it does]
 Use "Rack 2" or "DC-West", never "Backup" or "Standby". Roles move at every failover, so a name describing the role is wrong half the time. The current role is shown beside the name anyway.
 :::
 
-Click **Test Connection** after changing an address. It makes a real request and tells you what answered, which is faster than enabling HA and finding out.
+Click **Test Connection** after changing an address. It makes a real request to the partner, which is faster than enabling HA and finding out. A success names the server that answered. When no Grid answers, for whatever reason, it says so after about 10 seconds, and the reason is in the Grid's log.
 
 The server identity itself is fixed and not editable. It is what the pair uses to tell the two servers apart, so renaming it on a running pair is not offered.
 

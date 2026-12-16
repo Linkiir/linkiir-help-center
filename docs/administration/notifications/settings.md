@@ -76,7 +76,7 @@ The **Send Test Email** button (visible in edit mode, next to the Recipients fie
 ✓ Connection closed cleanly
 ```
 
-Use the SMTP Log to diagnose whether the failure is network (connection refused), TLS (upgrade failed), authentication (credentials rejected), or delivery (server refused the message).
+Use the SMTP Log to see which step failed. A failure to connect, including a failed TLS upgrade, shows only *Could not connect to …. The reason is in the Grid's log.*, so look there for whether it was refused, timed out or failed TLS. Authentication (credentials rejected) and delivery (server refused the message) failures are named in the log itself.
 
 ---
 

@@ -161,7 +161,7 @@ os.getenv(varname)
 
 Read an environment variable.
 
-Returns the value of the process environment variable varname, or nil if it is not set.
+Returns the value of the process environment variable varname, or nil if it is not set. A name starting with LINKIIR_, in any case, always returns nil: those variables hold the Grid's own settings and secrets.
 
 **Usage**
 
@@ -182,7 +182,7 @@ os.getenv(varname)
 **Example**
 
 ```lua
-local ApiKey = os.getenv('LINKIIR_API_KEY')
+local ApiKey = os.getenv('PARTNER_API_KEY')
 ```
 
 

@@ -96,6 +96,8 @@ Changing how an existing node is set up, without authoring it.
 | **Edit config values** | Change the value of a node's existing config fields |
 | **Edit config fields** | Add, remove, redefine, or reorder the config fields themselves |
 | **Edit node details** | Change a node's name, description, and other details |
+| **Change payload encryption** | Turn queue payload encryption on or off for nodes, workflows and projects. Turning it off stores new messages in plaintext on the broker |
+| **Edit node permissions** | Enable or disable a node's runtime permissions, such as **Privileged APIs**, which give a node's scripts elevated access. Grant it to trusted users only |
 
 In the Builder, a node's **Configure** dialog checks each control against its own permission: without one, that control is read-only and its hover text names the permission. See [The Node Parameters panel](../../interface-development/interfaces/index.md#the-node-parameters-panel).
 
@@ -232,9 +234,9 @@ This is how a user authenticates when pushing a project to a Git remote, pulling
 
 | Detail | Behaviour |
 | --- | --- |
-| It is a **path** | The path to a private key file on the Linkiir server, for example `/path/to/id_rsa`. Not pasted key material. |
+| It is a **path** | The path to a private key file on the Linkiir server: the account's own `users/<username>/ssh_key` in the working directory. Not pasted key material. |
 | It is per user | Every push and pull authenticates as whoever triggered it. There is no shared project or admin key. |
-| A browse button is provided | It opens within the folders allowed in **Settings → Security → File Browser**, the Linkiir working directory unless changed, where generated keys are kept. Browsing needs a permission that saves a path (see [above](#administration)); without one, type the path or generate a key. |
+| A browse button is provided | It opens within the folders allowed in **Settings → Security → File Browser**, the Linkiir working directory unless changed, where generated keys are kept. Browsing needs a permission that saves a path (see [above](#administration)); without one, generate a key. |
 | Linkiir can create one for you | The key button beside the field generates a key pair in the user's own folder — see below. |
 | Whose key it may be | The account's own generated key, `users/<username>/ssh_key` in the working directory, unless the account's roles grant every permission. Any other path is refused when saved, and one saved before this rule isn't used: a push or pull says no SSH key is configured. Otherwise a path was a way to authenticate with someone else's key, such as the admin's. The field is disabled, with the reason, where it can't be set. To keep a key placed by hand for an account without every permission, copy it to that account's `ssh_key` (mode `0600`) or generate a new one. |
 
@@ -259,7 +261,7 @@ Points worth knowing before you use it:
 - **The key has no passphrase**, because nothing can type one during an unattended push. Its protection is file permissions on the server, plus its exclusion from the instance repository.
 - **The private key is never shown, downloaded, or committed.** Only its path is stored on the profile.
 - **A key is per user and self-service.** Anyone can generate and test their own key from their own row; doing it for somebody else needs **Manage users** and every permission that user holds.
-- **A passing test trusts the host.** The first successful test of a host records its host key on your account, and your pushes, pulls and clones trust it from then on, whether the profile points at a generated key or an existing one elsewhere on the server.
+- **A passing test trusts the host.** The first successful test of a host records its host key on your account, and your pushes, pulls and clones trust it from then on, whether the profile points at a generated key or, for an account with every permission, a key elsewhere on the server.
 - **A test can fail where a real push succeeds.** The test deliberately ignores the server's SSH configuration so that a pass proves *this* key works — a host reached through a jump host or a rewritten host name is the case to expect this on.
 - **Generated keys are not in the instance repository**, so they are not carried by the backup remote Linkiir pushes to. After restoring an instance from that remote, regenerate each user's key and register the new public half. A filesystem copy of the working directory does include them. See [Backup and Restore](../backup-restore/index.md).
 

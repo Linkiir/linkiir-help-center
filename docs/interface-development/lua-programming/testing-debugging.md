@@ -127,7 +127,7 @@ In both modes, calls that reach outside the grid are simulated. Each one takes a
 | `linkiir.link.socket.connect`, `linkiir.link.file.open` | Return a simulated, closed connection. |
 | `linkiir.store.open` | Returns a simulated connection. Its `query` and `execute` return `nil` and an error; `merge` returns `0`. |
 
-To make a call for real while you test, pass `live = true`, for example `linkiir.store.open{ driver = linkiir.store.SQLITE, name = 'test.db', live = true }`. Point such calls at test endpoints and test databases.
+To make a call for real while you test, pass `live = true`, for example `linkiir.store.open{ driver = linkiir.store.SQLITE, name = 'demo/test.db', live = true }`. Point such calls at test endpoints and test databases.
 
 `live` only matters in the editor. A running node always makes every call, whatever `live` says, so there is nothing to change before you deploy.
 

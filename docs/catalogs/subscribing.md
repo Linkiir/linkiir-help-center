@@ -100,7 +100,7 @@ Validation is not a sandbox. A catalog is ordinary Lua that will run on your gri
 | A manifest this version cannot read | The catalog uses a newer format than this grid supports |
 | Unsafe, too deeply nested, or Windows-reserved paths | The content could not be checked out safely on every platform |
 | Symbolic links and git submodules | Both can point outside the catalog |
-| A `.git` folder in any spelling (`.GIT`, `.git.`, `git~1`), a `:` or control character in a name, `.gitmodules`, `.lfsconfig`, or a `.gitattributes` naming a filter, diff or merge driver | Each can make git run a command or fetch from elsewhere on this grid. Line-ending and binary attributes are fine. Git LFS catalogs aren't supported. |
+| A `.git` folder in any spelling (`.GIT`, `.git.`, `git~1`), a `:` or control character in a name, `.gitmodules`, `.lfsconfig`, or a `.gitattributes` naming a filter, or a diff or merge driver other than git's own | Each can make git run a command or fetch from elsewhere on this grid. Line-ending and binary attributes are fine, and so are git's own drivers, such as `diff=python` or `merge=union`. Git LFS catalogs aren't supported. |
 | A node type identifier already in use on this grid | Identifiers must not collide with another catalog's, or with the ones the Runtime handles specially |
 | A password field shipped with a value | A catalog must never carry a secret. An encrypted one would not decrypt on a subscriber's grid anyway. |
 | An empty repository, or more files than the grid accepts | Nothing to install, or implausibly large |

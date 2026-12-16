@@ -146,7 +146,7 @@ Linkiir can generate that key for a user — **Settings → Users → Edit → t
 | Exposure | The private key is never returned by the API, shown in the interface, or downloadable. Only its path is recorded on the user's profile. |
 | Version history | Excluded from the instance repository, so it is never committed and never pushed to the configured backup remote |
 | Who can create one | The user themselves, or a holder of **Manage users** who also holds every permission that user has |
-| Which key a profile may name | Only the account's own generated key, unless the account's roles grant every permission. The same goes for the backup's and a catalog's key path: choosing one takes every permission, and a path set any other way isn't used. Key paths set before this release are kept, and each raises a **WARN** `SSH_KEY_PATH_APPROVED` event on the first start for you to review. |
+| Which key a profile may name | Only the account's own generated key, unless the account's roles grant every permission. The same goes for the backup's and a catalog's key path: choosing one takes every permission, and a path set any other way isn't used. Backup and catalog key paths set before this release are kept, and each raises a **WARN** `SSH_KEY_PATH_APPROVED` event on the first start for you to review. A profile key path that isn't the account's own key is not kept: that account's pushes and pulls stop until it generates a key. |
 
 Two consequences to plan for:
 

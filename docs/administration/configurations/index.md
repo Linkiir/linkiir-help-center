@@ -134,7 +134,7 @@ Controls the embedded HTTP(S) server that every **Source HTTP** node on the inst
 | Use Server | Whether the embedded server runs at all. Off stops every HTTP source node. |
 | Port | Port every route answers on (default `8081`). |
 | Secure | Toggle HTTPS for every route. Certificate and private key are both required when on. |
-| Certificate, Private Key | Absolute paths on the server to the TLS certificate and key (PEM format). |
+| Certificate, Private Key | Absolute paths on the server to the TLS certificate and key (PEM format). Once a private key is set its path isn't shown again: the field stays empty and says a key is set. Leave it empty to keep that key. |
 | Verify Peer | Require and verify a client certificate (mutual TLS). |
 | Certificate Authority File | The CA signing accepted client certificates. Shown with **Verify Peer** on; blank uses the system CA store. |
 | Serve Files, Serve Files Directory | Serve static files from a directory alongside the node routes. |

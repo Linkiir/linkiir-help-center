@@ -8,7 +8,7 @@ External authentication lets people sign in to Linkiir with the account they alr
 
 Configure it in **Settings → External Authentication**. Changing it needs the **Manage external authentication** permission.
 
-Changing which identity provider is trusted, or how its groups are read, needs more: every permission any role other than the built-in `admin` grants. A directory group hands out the Linkiir role of the same name, so whoever chooses the provider chooses which roles people sign in with. That means **Type** and each provider's connection fields (the LDAP servers, bind account and search bases; the OpenID Connect issuer and client; the SAML IdP, its certificates and attributes). Without them those fields are read-only, and the page says which permissions are missing. The login hint, allowed domains, public URL, trusted proxies, cleanup rules and LDAP's session re-check interval stay open to the permission alone.
+Changing which identity provider is trusted, or how its groups are read, needs more: every permission any role other than the built-in `admin` grants. A directory group hands out the Linkiir role of the same name, so whoever chooses the provider chooses which roles people sign in with. That means **Type** and each provider's connection fields (the LDAP servers, bind account and search bases; the OpenID Connect issuer and client; the SAML IdP, its certificates and attributes). Without them those fields are read-only, and the page says which permissions are missing. The login hint, allowed domains, public URL, trusted proxies, cleanup rules, LDAP's display-name and email attributes and session re-check interval, and SAML's logout settings and SP certificate and key stay open to the permission alone.
 
 ---
 
