@@ -114,7 +114,7 @@ Once you are in, stop using the bootstrap account for daily work:
 2. Open **Settings → Users** and click **Add User**. Fill in **Username**, **Name**, **Email address**, **Password**, and assign **Roles**. The password must meet the [password rules](#password-rules), and the user replaces it with their own at their first sign-in.
 3. Keep the `admin` account for administrative recovery only, and store its password in your privileged-access system.
 
-If a user will push or pull a project to a Git remote, also set **SSH private key path** on their account.
+If a user will push or pull a project to a Git remote, generate an SSH key on their account (**Settings → Users → Edit**, the key button beside **SSH private key path**) and register its public key with the Git host.
 
 See [Users and Roles](../administration/configurations/user-roles.md) for the permission set and how to combine it into roles.
 

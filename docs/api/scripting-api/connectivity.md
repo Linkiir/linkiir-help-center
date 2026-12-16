@@ -34,7 +34,7 @@ tls = { certFile = 'certs/partner-client.pem',
 - `certFile` and `keyFile` are supplied together. One without the other raises a Lua error before any connection is opened.
 - `caFile` is independent. Use it on its own when a destination presents a certificate signed by a private CA, with or without a client certificate.
 - Leaving `tls` out sends the request exactly as it was sent before. Existing scripts need no change.
-- Paths follow the same rules as `linkiir.sys.fs`: a relative path resolves against the Runtime working directory (`linkiir.sys.workingDir()`), an absolute path is used unchanged, and a relative path that escapes the working directory with `..` is rejected.
+- Paths follow the same rules as `linkiir.sys.fs`: a relative path resolves against the Runtime working directory (`linkiir.sys.workingDir()`), an absolute path is used unchanged, and a relative path that escapes the working directory with `..` is rejected. The Grid's own files and folders are refused; see [Files a node can use](../../interface-development/interfaces/index.md#files-a-node-can-use).
 - Each file must exist and be readable by the account the Runtime runs as. If one is not, the call raises a Lua error naming the field and the full path it tried, before contacting the destination.
 - `tls` is accepted by `get`, `post`, `put`, `patch`, `delete`, `head`, and `options`, and behaves identically on all seven.
 - `linkiir.link.web.request` and `linkiir.link.web.respond` do not accept `tls`. They handle an inbound request, where a client certificate has no meaning.

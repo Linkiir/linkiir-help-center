@@ -68,7 +68,7 @@ If it reports that the verb is implemented by the platform installer, treat back
 
 A Git server on your internal network must be listed in **Settings → Security → Internal Hosts** before the Grid will back up to it or restore from it; see [Internal hosts](../security/index.md#8-internal-hosts). If the repository can't be reached, the message doesn't say why; the reason is in the Grid's log.
 
-Backups authenticate with the key in **SSH Private Key Path**, or the `admin` user's key when none is set. Once a key is set its path isn't shown again: the field stays empty and says a key is set. Leave it empty to keep that key, enter a path to replace it, or click **Use the admin user's key** to go back to the default.
+Backups authenticate with the key in **SSH Private Key Path**, or the `admin` user's key when none is set. Once a key is set its path isn't shown again: the field stays empty and says a key is set. Leave it empty to keep that key, enter a path to replace it, or click **Use the admin user's key** to go back to the default. Entering a path takes every permission, since the key decides which identity pushes the instance's whole history; for anyone else the field is disabled. A path saved without every permission isn't used and the backup says so. A path set before this release is kept, with a **WARN** `SSH_KEY_PATH_APPROVED` event on the first start to review it.
 
 A restore replaces only what a backup carries: the settings files and each user's profile. Everything else on this grid stays as it is, including each user's SSH key and trusted hosts, logs, staged updates and the HA lease. A user who isn't in the backup is removed, along with their key.
 
@@ -93,7 +93,7 @@ An undo saves the settings the change made back to what they were before it, the
 
 Undoing a change needs the permission that changing that setting needs, such as **Manage roles** for a role. Undoing a role change that would turn a permission back on also needs you to hold that permission, as editing the role would (see [You can only grant what you hold](../configurations/user-roles.md#you-can-only-grant-what-you-hold)).
 
-The history is a record of who changed which account or setting, and when, so seeing it needs one of the permissions that change instance settings: **Server settings**, **Backup settings**, **Manage users**, **Manage roles**, **Security settings**, **Logging settings**, **Notification settings** or **Software updates**. Without one, the **History** section isn't shown, and the Web API refuses the list too. A change to a user's account also needs **Manage users** to open, and a password is never shown: a password change shows only that the password changed.
+The history is a record of who changed which account or setting, and when, so seeing it needs one of the permissions that change instance settings: **Server settings**, **Backup settings**, **Manage users**, **Manage roles**, **Security settings**, **Logging settings**, **Notification settings** or **Software updates**. Without one, the **History** section isn't shown, and the Web API refuses the list too. Opening a file in a change needs the permission that reads that file today: a user's account needs **Manage users**, the environment variables need **Environment variables**, and each other settings file the permission of its page. A file you can't open is listed with the permission it requires. A password is never shown: a password change shows only that the password changed.
 
 Other changes can't be undone, and the button says why:
 

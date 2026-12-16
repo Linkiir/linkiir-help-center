@@ -92,6 +92,7 @@ Project names, unlike identifiers, must be unique on the grid, ignoring case. A 
 | --- | --- |
 | That file isn't a zip archive | The upload is not a zip. Re-download or re-export it. |
 | Not a Linkiir project bundle | The zip has no `linkiir_project.json` at its root. It is a different kind of archive, or the project directory was zipped by hand instead of exported. |
+| The bundle has an entry the Grid won't unpack | A `.git` folder in any spelling (`.GIT`, `.git.`, `git~1`), a link, an absolute path or `..`, a drive letter or a `:` in a name, or a backslash. A `.git` folder would be the project repository's own configuration, which can run commands. Re-export the project from its Grid. `.gitattributes`, `.gitmodules` and `.lfsconfig` files are left out of an import rather than refused. |
 | …or it was exported by a newer version of Linkiir than this grid can read | The source grid is newer than the target. Upgrade the target, or export from a grid at the target's version. |
 | The bundle is incomplete | The archive is missing the project configuration. Export it again. |
 | A project named '…' already exists. Give the import a different name. | Another project on this grid already has that name. Type a different **Name** and import again. |
@@ -108,7 +109,7 @@ Use this when the project lives in a repository both grids can reach, or in a fo
 ### Prerequisites
 
 - The remote is an SSH URL — `git@host:path` or `ssh://host/path` — or the absolute path of a folder on this server. HTTPS URLs are not accepted.
-- For an SSH URL, your own user account needs an SSH key. An administrator sets it in **Settings → Users**, on your user, in **SSH private key path**. Push, pull, and remote import all authenticate as whoever triggers them, using that key — there is no shared project-level key. A folder needs no key.
+- For an SSH URL, your own user account needs an SSH key. Generate it in **Settings → Users**, on your user, with the key button beside **SSH private key path**. Push, pull, and remote import all authenticate as whoever triggers them, using that key — there is no shared project-level key. A folder needs no key.
 
 ### Steps
 
@@ -147,7 +148,7 @@ Both grids stay linked to the folder. To move later changes, push on one grid an
 
 | Message | What to do |
 | --- | --- |
-| No SSH key is configured for your user | Have an administrator set **SSH private key path** on your user in **Settings → Users**. |
+| No SSH key is configured for your user | Generate an SSH key on your user in **Settings → Users**. A key path that isn't your own generated key is used only on an account holding every permission. |
 | Remote must be an SSH URL … or the absolute path of a folder | Use the `git@…` form of the URL, not `https://`, or a full folder path. |
 | That folder is inside the grid's own working directory | Use a folder outside it, such as a mounted share or removable drive. |
 | Could not clone that repository | Check the URL, and that your key has access to it. For a folder, check the drive is mounted at that path. |

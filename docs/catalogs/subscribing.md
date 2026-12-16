@@ -82,8 +82,8 @@ Click **Subscribe to a catalog** and fill in:
 | Field | What it is |
 | --- | --- |
 | **Repository URL or folder** | An `https://` URL, an SSH URL, or the absolute path of a folder on this server holding an exported catalog. A Git server on your internal network must first be listed in **Settings → Security → Internal Hosts**; see [Internal hosts](../administration/security/index.md#8-internal-hosts) |
-| **Branch or tag** | The ref to track. Defaults to `main`. |
-| **SSH key** | Private key for an SSH repository, as a path on this server. A browse button is provided, so the path does not have to be typed from memory; it opens the folders allowed in **Settings → Security → File Browser**. Leave empty to use the admin user's key. |
+| **Branch or tag** | The ref to track. Defaults to `main`. It must be a name git accepts (no spaces, `..`, `~`, `^`, `:` or `\`) and can't start with `-`; a full commit hash is also accepted. |
+| **SSH key** | Private key for an SSH repository, as a path on this server. A browse button is provided, so the path does not have to be typed from memory; it opens the folders allowed in **Settings → Security → File Browser**. Leave empty to use the admin user's key. Naming a key takes every permission, since it decides whose key the Grid authenticates with; for anyone else the field is disabled. The catalog list says only whether a key is set, never its path. |
 | **CA bundle** | Only for a self-hosted HTTPS repository whose certificate this host does not already trust. |
 
 Catalogs are installed under their repository's own name — there is nothing to choose.
@@ -100,6 +100,7 @@ Validation is not a sandbox. A catalog is ordinary Lua that will run on your gri
 | A manifest this version cannot read | The catalog uses a newer format than this grid supports |
 | Unsafe, too deeply nested, or Windows-reserved paths | The content could not be checked out safely on every platform |
 | Symbolic links and git submodules | Both can point outside the catalog |
+| A `.git` folder in any spelling (`.GIT`, `.git.`, `git~1`), a `:` or control character in a name, `.gitmodules`, `.lfsconfig`, or a `.gitattributes` naming a filter, diff or merge driver | Each can make git run a command or fetch from elsewhere on this grid. Line-ending and binary attributes are fine. Git LFS catalogs aren't supported. |
 | A node type identifier already in use on this grid | Identifiers must not collide with another catalog's, or with the ones the Runtime handles specially |
 | A password field shipped with a value | A catalog must never carry a secret. An encrypted one would not decrypt on a subscriber's grid anyway. |
 | An empty repository, or more files than the grid accepts | Nothing to install, or implausibly large |

@@ -40,7 +40,7 @@ Below the fields, the card reports:
 
 While a purge runs, the card says which phase it is in (*Purging* or *Compacting*) and how many records have gone so far. It continues in the background, so you can leave the page.
 
-Failures are reported as two separate lines, because they are two different outcomes: *Last purge failed* means records were not deleted, while *the last purge deleted its records but could not reclaim the disk space* means the rows are gone and only the file size stayed put.
+Failures are reported as two separate lines, because they are two different outcomes: *Last purge failed* means records were not deleted, while *the last purge deleted its records but could not reclaim the disk space* means the rows are gone and only the file size stayed put. The card is shown to every account that can open the page, so it doesn't repeat the database's own error; that is in the Grid's log.
 
 ---
 

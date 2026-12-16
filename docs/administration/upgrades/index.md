@@ -101,7 +101,7 @@ If you have the *Software updates* permission, the About page includes an **Upda
 - turn automatic update checking on or off,
 - choose the release channel: `stable` (the default) or `beta`. See [Upgrade to the Latest Beta](beta-channel.md),
 - set how often Grid checks for updates,
-- set a proxy URL, if your network requires one to reach the update server.
+- set a proxy URL, if your network requires one to reach the update server. It must be an `http://`, `https://`, `socks5://` or `socks5h://` address. A proxy on an internal address must first be listed in **Settings → Security → Internal Hosts**; see [Internal hosts](../security/index.md#8-internal-hosts).
 
 These settings only control **checking** and **downloading**. Installing an update is always a deliberate action you confirm on the About page.
 
@@ -120,7 +120,7 @@ You need the *Software updates* permission. Ask an administrator.
 The About page reloads on its own once the Grid is reachable again. If it keeps reloading, wait for the restart to finish, then sign in and reopen **Settings ▸ About** to see the result. Your install continues on the server regardless of the browser.
 
 **"Check failed" or "Download failed".**
-Grid couldn't reach the update server or verify the download. Check the server's internet access (or proxy setting), then click **Check now** to retry. On an offline server, download and install manually instead — see [Offline / air-gapped servers](#offline--air-gapped-servers).
+Grid couldn't reach the update server or verify the download. The page says only that; the reason is in the Grid's log, since the status is shown to every signed-in account. Check the server's internet access (or proxy setting), then click **Check now** to retry. *The update proxy is on an internal network address* means the proxy must be listed in **Settings → Security → Internal Hosts**. On an offline server, download and install manually instead — see [Offline / air-gapped servers](#offline--air-gapped-servers).
 
 **The update rolled back.**
 The new version didn't pass its health check, so Grid restored the previous version automatically. See [If an update is rolled back](#if-an-update-is-rolled-back).

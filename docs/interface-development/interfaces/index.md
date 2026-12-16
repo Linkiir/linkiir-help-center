@@ -197,6 +197,19 @@ When a node's files ask for a permission the Grid hasn't granted, the **Permissi
 
 After upgrading to 1.3.0, each node that already had **Privileged APIs** keeps it, and the Grid logs a warning for each one in **Logs**. Earlier releases didn't enforce the setting, so review whether those nodes need it.
 
+#### Files a node can use
+
+A node's scripts, and the folders and files set on File, Database, SFTP and LLP nodes, can use files anywhere the Grid's operating-system account can, except the Grid's own. This holds with or without **Privileged APIs**, and the same for a running node, **Run Test** and **Debug**:
+
+| Refused | Why |
+| --- | --- |
+| The Grid's own folders in its working directory: `data`, `logs`, `projects`, `run`, `settings`, `templates`, `updates`, `users`, `queue`, `sql`, `backend`, `bin`, any name starting with `.`, and any file directly in the working directory | They hold every project's messages, accounts and tokens, and other projects' files. The node's own project folder is the exception: its folder under `run` for a running node, your copy of the project for **Run Test** and **Debug**. A running node can also read, not change, its project's `common` folder. |
+| A `.git` folder anywhere in the working directory, and `.linkiir.env` anywhere | Git's configuration can run commands; `.linkiir.env` holds the encryption key |
+| The Grid's installation folder, its `config.ini`, the queue's TLS files, the Grid's log folder and the bundled queue's data | The Grid's programs, its configuration and other projects' messages |
+| The home folder of the account the Grid runs as, except the temporary folder | Its Git, SSH and shell settings can run commands as the Grid |
+
+Folders you create in the working directory, such as `certs` or `demo`, stay usable, and a relative path still resolves against the working directory. A refused script call fails with *path '…' is protected*, adding *it is one of the Grid's own files or folders* for those; a node whose configured folder or file is refused doesn't start, with *Node configuration: … is protected*. A File source skips a file in its folder that links to a refused place. A node committed with a link or a `.git` folder doesn't start either.
+
 ### Custom Parameters
 
 The **Custom Parameters** tab holds fields of your own, beyond the node's built-in ones. The tab shows how many there are. File/FTP and Database nodes don't have this tab: a field you added to one of them appears in the dialog's first card, or under **Writing** on a Database node.

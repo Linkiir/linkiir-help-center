@@ -73,6 +73,10 @@ Outbound HTTP calls made from a script verify the destination's certificate by d
 
 Where a partner API requires mutual TLS, a script can present a client certificate on the call instead of routing through a separate proxy. Put the PEM certificate and key on the Linkiir server, readable only by the Runtime account, and reference them by path. See [Client certificates (mutual TLS)](../../api/scripting-api/connectivity.md#client-certificates-mutual-tls).
 
+### Files interfaces can reach
+
+A node's scripts and its configured folders can't use the Grid's own files: its working directory's own folders (other projects, accounts, message logs, tokens, settings), its installation, its configuration, and the home folder of the account it runs as. Everything else the Grid's account can reach stays reachable, so keep that account's file permissions narrow, and keep interface folders and certificates in folders of their own. See [Files a node can use](../../interface-development/interfaces/index.md#files-a-node-can-use).
+
 ---
 
 ## 3. Sessions
@@ -142,6 +146,7 @@ Linkiir can generate that key for a user — **Settings → Users → Edit → t
 | Exposure | The private key is never returned by the API, shown in the interface, or downloadable. Only its path is recorded on the user's profile. |
 | Version history | Excluded from the instance repository, so it is never committed and never pushed to the configured backup remote |
 | Who can create one | The user themselves, or a holder of **Manage users** who also holds every permission that user has |
+| Which key a profile may name | Only the account's own generated key, unless the account's roles grant every permission. The same goes for the backup's and a catalog's key path: choosing one takes every permission, and a path set any other way isn't used. Key paths set before this release are kept, and each raises a **WARN** `SSH_KEY_PATH_APPROVED` event on the first start for you to review. |
 
 Two consequences to plan for:
 
@@ -215,6 +220,7 @@ Many settings make the Grid connect to a server someone typed in. Left open, the
 | SMTP server | **Settings → Notifications**, when saved and on **Send Test Email** |
 | Git servers | A project's **Remote SSH URL** (push, pull and status), **Add Project → From remote**, the instance backup and **Restore from Remote**, catalogs, and template groups |
 | SSH key test | **Test connection** on a user's SSH key |
+| Update proxy | **Settings → About → Update Settings**, when saved and at every update check and download |
 
 The Grid looks the host up first, and refuses it when it resolves to an internal address: loopback (`127.0.0.1`, `localhost`), private ranges (`10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`), link-local and the cloud metadata address (`169.254.169.254`), or any other non-public address. The refusal names **Settings → Security → Internal Hosts**. List your on-premises identity provider, directory servers, mail relay and Git servers there once, by host name, address (`10.0.0.25`) or network (`10.0.0.0/8`). Listing a host name allows that name only, whatever it resolves to.
 
@@ -224,7 +230,16 @@ The Grid looks the host up first, and refuses it when it resolves to an internal
 | Where the connection goes | To the address that was checked, so a name can't be pointed somewhere else in between. Git over SSH still checks the server's host key against the one already trusted for its name, and LDAP and HTTPS still check the certificate against the server's name. Git over HTTPS (public catalogs) does not follow redirects. |
 | When a connection fails | The message says only that the Grid could not connect, and a check of an address someone just entered (a Git server, the SSH key test) gives that answer no sooner than 10 seconds, so the timing doesn't tell a closed port from a filtered one either. The reason is written to the Grid's log. What the server itself answered is still shown at once: a refused SSH key, a repository or branch that isn't there, an untrusted certificate, a rejected push. |
 | Git transports | Git reaches a remote only over SSH, HTTPS or a folder on the server. `git://`, plain `http://` and `ext::` are refused, even in a repository's own configuration. |
+| Git arguments | A branch, tag or address is never read as a git option: one starting with `-`, or a branch or tag name git itself wouldn't accept, is refused when saved and again when used. |
 | Who can see and change the list | Holders of **Security settings**. The card is hidden from everyone else, since the list names hosts on your network. |
+
+The high-availability peer is the exception: the two nodes of a pair are on your internal network by nature, so a peer on a private address needs no listing. Its address is checked by rules of its own, at **Test Connection**, when it is saved and at every probe:
+
+| Control | Behaviour |
+| --- | --- |
+| The address | Scheme, host and port only, such as `https://grid-b.example.local:8443`. A path, query or user name is refused; the Grid adds `/api/ha/ping` itself. |
+| Never a peer | Link-local addresses (including the cloud metadata address `169.254.169.254`), the other well-known metadata addresses, and unspecified, multicast and reserved addresses, listed or not. A loopback address (two Grids on one machine) must be listed in **Internal Hosts**. |
+| What comes back | Only what a Grid's ping answers: its role and node name. Redirects aren't followed, and anything else, from an error page to a timeout, is one message, given no sooner than 10 seconds. The reason is written to the Grid's log. |
 
 On Linux, pinning a public catalog's HTTPS address needs git 2.37 or later; with an older git the address is still checked. Windows installs ship a recent git.
 

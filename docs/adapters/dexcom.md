@@ -95,10 +95,10 @@ Dexcom will only redirect to an `https` address. Before configuring the nodes, c
 5. Set **Token Store Path** to a file the adapter may create, for example:
 
    ```text
-   projects/YourProject_<guid>/dexcom-tokens.sqlite
+   dexcom/YourProject-tokens.sqlite
    ```
 
-   The path is relative to the Linkiir working directory. This holds the authorization so it survives restarts.
+   The path is relative to the Linkiir working directory. This holds the authorization so it survives restarts. Keep it in a folder of its own: a node can't use the Grid's own folders, such as `projects`, so a store kept there before 1.3.0 has to move (see [Files a node can use](../interface-development/interfaces/index.md#files-a-node-can-use)).
 6. Leave **Live Mode** off. **Save**.
 
 ### Step 3 — Check the page before going live

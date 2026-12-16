@@ -157,7 +157,7 @@ The fields shown depend on **Database** and **Connect Using**.
 | **Instance** | SQL Server | A named instance such as `SQLEXPRESS`. Blank for the default instance. |
 | **Database Name** | SQL Server, PostgreSQL | Blank uses the login's default database. |
 | **Service Name** | Oracle | For example `FREEPDB1`. |
-| **Database File** | SQLite | Relative to the Grid's working directory, or a full path. |
+| **Database File** | SQLite | Relative to the Grid's working directory, or a full path. Keep it in a folder of its own, such as `databases/patients.db`: a file directly in the working directory or in one of the Grid's own folders is refused (see [Files a node can use](index.md#files-a-node-can-use)). |
 | **Authentication** | SQL Server | `SQL Server login` (default), `Windows (integrated)`, `Microsoft Entra ID password` or `Microsoft Entra ID integrated`. The integrated choices log in as the account Linkiir runs under, and hide **User** and **Password**. |
 | **User**, **Password** | SQL Server, PostgreSQL, Oracle | The password is stored encrypted. |
 | **Encryption** | SQL Server | `Mandatory` (default), `Optional` or `Strict (TDS 8.0)`. |

@@ -205,7 +205,7 @@ Everyone can open this tab to edit their own profile, but only the holders of a 
 1. Click **Add User**. The form is in four groups: **Profile**, **Roles**, **Git access** and **Password**.
 2. Under **Profile**, fill in **Username**, **Name**, and **Email address**. All three are required, and the email address must be well formed.
 3. Under **Roles**, select every role that applies. A role holding a permission you don't is disabled.
-4. Under **Git access**, optionally set **SSH private key path**.
+4. Under **Git access**, optionally set **SSH private key path**. Only an account whose roles grant every permission may name a key file; anyone else gets a key with **Generate SSH key** once the account exists (see [below](#ssh-private-key-path)).
 5. Under **Password**, set a **Password**, and re-type it in **Confirm password**. A checklist under the fields ticks off the [password rules](#password-rules) as you type. **Save** stays unavailable until the password meets them all and the two match.
 6. Click **Save**.
 
@@ -236,6 +236,9 @@ This is how a user authenticates when pushing a project to a Git remote, pulling
 | It is per user | Every push and pull authenticates as whoever triggered it. There is no shared project or admin key. |
 | A browse button is provided | It opens within the folders allowed in **Settings → Security → File Browser**, the Linkiir working directory unless changed, where generated keys are kept. Browsing needs a permission that saves a path (see [above](#administration)); without one, type the path or generate a key. |
 | Linkiir can create one for you | The key button beside the field generates a key pair in the user's own folder — see below. |
+| Whose key it may be | The account's own generated key, `users/<username>/ssh_key` in the working directory, unless the account's roles grant every permission. Any other path is refused when saved, and one saved before this rule isn't used: a push or pull says no SSH key is configured. Otherwise a path was a way to authenticate with someone else's key, such as the admin's. The field is disabled, with the reason, where it can't be set. To keep a key placed by hand for an account without every permission, copy it to that account's `ssh_key` (mode `0600`) or generate a new one. |
+
+User names can't contain a `:`, a backslash or a control character, can't start with `-` or end with a dot or a space, and can't be `.git` in any spelling: each user has a folder named after them on the server.
 
 A user with no key configured cannot push, pull, or import from a remote. They can still export and import zip bundles. Remotes must be SSH; `https://` remotes are not supported.
 
