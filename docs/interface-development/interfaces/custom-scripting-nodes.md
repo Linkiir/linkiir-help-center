@@ -133,9 +133,8 @@ If you genuinely need state across messages, keep it in a database through `link
 
 - Keep `main` short enough to read as a summary of the node's job.
 - Move mapping logic into functions, and functions into modules.
-- `require` modules by bare name; node-local files take priority, then the project's `common` directory.
-- Override a shared module for one node by placing a file of the same name in the node's directory.
-- Use a project [library](../../administration/configurations/project-settings.md) when you want a shared module versioned, so a node pins a published version rather than tracking every edit.
+- `require` modules by bare name. They are found in the node's directory, which also holds the libraries the node links to.
+- Share a module between nodes as a project [library](../../administration/configurations/project-settings.md). Each node pins a published version, so an edit reaches a node only when you move it to the new version.
 - Keep endpoints and credentials in the project's **Variables** tab — with **Secret** ticked for passwords and keys — not in code.
 
 ## Testing

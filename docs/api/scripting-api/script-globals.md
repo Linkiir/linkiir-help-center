@@ -83,7 +83,7 @@ require(modname)
 
 Load a Lua module.
 
-Loads a Lua module. Search path: node dir (including any linked library dependencies, staged there at run time), then the project's common/ dir (shared modules), then system defaults.
+Loads a Lua module. Search path: node dir (including any linked library dependencies, staged there at run time), then system defaults.
 
 **Usage**
 

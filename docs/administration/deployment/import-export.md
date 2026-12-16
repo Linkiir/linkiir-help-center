@@ -36,7 +36,6 @@ The button sits beside **Push to remote** and **Pull from remote** on purpose: t
 | Every workflow | Workflow settings and the nodes inside them, with their connections |
 | Node configuration | Every field you set on every node |
 | Scripts | `main.lua`, ACK scripts, and node-local modules |
-| Shared modules | The project's `common` directory |
 | Libraries | The project's versioned library bundles |
 | Schemas and samples | Everything stored with a node |
 | Canvas layout | Node positions, so imported workflows open laid out rather than stacked at the origin |

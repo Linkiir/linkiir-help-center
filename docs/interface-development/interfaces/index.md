@@ -203,7 +203,7 @@ A node's scripts, and the folders and files set on File, Database, SFTP and LLP 
 
 | Refused | Why |
 | --- | --- |
-| The Grid's own folders in its working directory: `data`, `logs`, `projects`, `run`, `settings`, `templates`, `updates`, `users`, `queue`, `sql`, `backend`, `bin`, any name starting with `.`, and any file directly in the working directory | They hold every project's messages, accounts and tokens, and other projects' files. The node's own project folder is the exception: its folder under `run` for a running node, your copy of the project for **Run Test** and **Debug**. A running node can also read, not change, its project's `common` folder. |
+| The Grid's own folders in its working directory: `data`, `logs`, `projects`, `run`, `settings`, `templates`, `updates`, `users`, `queue`, `sql`, `backend`, `bin`, any name starting with `.`, and any file directly in the working directory | They hold every project's messages, accounts and tokens, and other projects' files. The node's own project folder is the exception: its folder under `run` for a running node, your copy of the project for **Run Test** and **Debug**. |
 | A `.git` folder anywhere in the working directory, and `.linkiir.env` or `linkiir.env` anywhere | Git's configuration can run commands; `.linkiir.env` holds the encryption key |
 | The Grid's installation folder, its `config.ini`, the queue's TLS files, the Grid's log folder and the bundled queue's data | The Grid's programs, its configuration and other projects' messages |
 | The home folder of the account the Grid runs as, except the temporary folder | Its Git, SSH and shell settings can run commands as the Grid |

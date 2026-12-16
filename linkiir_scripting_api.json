@@ -54,7 +54,7 @@
           "signature": "require(modname)",
           "usage": "local mod = require \"modname\"",
           "summary": "Load a Lua module.",
-          "description": "Loads a Lua module. Search path: node dir (including any linked library dependencies, staged there at run time), then the project's common/ dir (shared modules), then system defaults.",
+          "description": "Loads a Lua module. Search path: node dir (including any linked library dependencies, staged there at run time), then system defaults.",
           "params": [
             {
               "name": "modname",

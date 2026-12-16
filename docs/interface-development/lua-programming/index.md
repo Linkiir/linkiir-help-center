@@ -137,16 +137,16 @@ end
 
 Load it explicitly with `require "legacy_adapter"`. Without that line, only the `linkiir.*` API exists.
 
-The adapter is a Lua file that travels with a migrated project — in the node's directory, or the project's `common` directory so every node shares one copy.
+The adapter travels with a migrated project as its `legacy_adapter` library, which each migrated node links to.
 
 Use the adapter to get an interface running with minimal edits, then move to the native API as you touch each script. See [Migration Configuration](../../administration/configurations/migration.md) for the mapping.
 
 ## Writing scripts that stay maintainable
 
 - Keep `main` short. It should read as a summary of what the node does.
-- Put reusable functions in separate `.lua` files and `require` them by bare name. Node-local files take priority, then the project's `common` directory.
+- Put reusable functions in separate `.lua` files and `require` them by bare name. They are found in the node's directory, which also holds the libraries the node links to.
 - Read hostnames, paths and credentials from node fields or [project variables](../../administration/configurations/project-settings.md#variables) (`linkiir.config.node()`, `linkiir.config.project()`) rather than writing them into the script, so promoting a project means editing values, not code.
-- Use a project library when you want a shared module versioned, so a node pins a published version instead of tracking every edit. See [Project Settings](../../administration/configurations/project-settings.md).
+- Share a module between nodes as a project library. Each node pins a published version, so an edit reaches a node only when you move it to the new version. See [Project Settings](../../administration/configurations/project-settings.md).
 - Avoid module-level mutable state. A Source HTTP node with **Worker Count** above `1` runs several script instances, each with its own copy.
 - Never hard-code credentials or endpoints; keep them in the project's **Variables** tab, with **Secret** ticked for passwords and keys.
 - Handle optional fields explicitly. An absent HL7 field is normal, not exceptional.

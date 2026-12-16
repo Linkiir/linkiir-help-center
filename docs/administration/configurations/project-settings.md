@@ -192,8 +192,6 @@ Create, edit, publish, and link libraries from the **Libraries** picker on the S
 
 **Removing one:** right-click a library row and choose **Remove library from project** (needs **Manage shared libraries**). Before you confirm, the dialog lists every node that currently links to it — workflow, node, and the version each is pinned to — so you can see what the removal touches. Those nodes are unlinked automatically and keep running: their own scripts are untouched, but anything they called from the library is gone.
 
-Use a library rather than the project's `common` directory when you want versioning: a node pins a published version, so changing the library does not silently change every node that uses it.
-
 Libraries travel inside a project export. Importing a project also carries the library versions its nodes pin, so those nodes arrive able to resolve their dependencies.
 
 **Published versions are immutable.** Publishing checks the project hub rather than only your own clone, so two collaborators cannot each publish a different `2.0.0`. Publishing propagates to other collaborators' clones straight away, so their version pickers and update indicators reflect it without waiting for a pull.
