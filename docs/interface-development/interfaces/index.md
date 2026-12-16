@@ -141,7 +141,7 @@ On a catalog adapter, choosing a version and **Update** apply as soon as you cho
 
 **Unlink** waits for **Save**. Clicking it marks the node to be unlinked, and the button changes to **Keep linked** in case you change your mind. Unlinking leaves the node's files as they are and makes them yours to change.
 
-**Payload Encryption** reaches a running node when it next restarts.
+While the node is running, its settings can't be changed. The button reads **View configuration**, the dialog opens read-only and says why, and the catalog and library actions wait too. Stop the node to change them. Its scripts, samples, maps and schema can still be edited on the Scripting page, because a running node only picks up committed changes when it next starts.
 
 ### Using project variables in a node
 
@@ -286,16 +286,15 @@ Click **Undo** on a change to reverse it. The undo is saved straight away, and y
 
 The oldest entry marks where the history starts, with **Start of history** in place of **Undo**: **Workflow created**, or, for a workflow [moved from another project](../../administration/integrations/index.md#moving-a-workflow-to-another-project), **Moved here from project** and that project's name. Changes made before a move stay in the old project's history.
 
-Undoing needs **Edit workflows**. It is unavailable while the canvas has unsaved changes: save or cancel them first.
+Undoing needs **Edit workflows**. It is unavailable while the workflow is running, and while the canvas has unsaved changes: save or cancel them first.
 
 ### Changes to a running workflow
 
-Running nodes keep the nodes and connections they started with. When you save or undo a change to nodes or connections while the workflow is running, it doesn't take effect until the workflow restarts:
+A running workflow's nodes and connections can't be changed. While any of its nodes is running, the canvas shows **Running** beside the workflow's name, and adding, connecting and deleting nodes, removing connections and undoing from the workflow history are unavailable. Point at a greyed-out menu item to see why. Moving nodes and **Organize** still work, and still save, because where a node sits doesn't change what the workflow does.
 
-- A new connection carries no messages, and a removed one still carries them.
-- A new node isn't started, and a deleted node keeps running.
+Stop the workflow to change it, then start it again. Changes you made on the canvas before the workflow started can be cancelled, or saved once it stops.
 
-The Workflow Builder shows **Restart to apply** above the canvas when this happens. Click **Restart workflow** to restart it with the saved nodes and connections. Restarting stops any deleted nodes that are still running. Restarting needs **Start/stop**. You can also dismiss the notice and restart later.
+The same goes outside the Workflow Builder: a running workflow can't be renamed, edited or deleted, a project can't be deleted while any of its workflows is running, and payload encryption can't be changed for a project or workflow with anything running.
 
 Deleting a node removes it, and all its files, from every user's copy of the project, including changes to it that nobody has committed yet. Anything you want to keep from a node is safe once committed: the node's committed files stay in the project's history.
 

@@ -59,7 +59,7 @@ Workflow names are unique within a project, ignoring case: **Orders** and **orde
 
 ### Editing and deleting a workflow
 
-Right-click a workflow and choose **Edit workflow** to change its **Name**, **Description**, **Auto start** and **Payload Encryption**. Choose **Delete workflow** to remove it, after a confirmation. Both need the **Edit workflows** permission. See [Project Settings](../configurations/project-settings.md#workflows) for what auto start and deleting do.
+Right-click a workflow and choose **Edit workflow** to change its **Name**, **Description**, **Auto start** and **Payload Encryption**. Choose **Delete workflow** to remove it, after a confirmation. Both need the **Edit workflows** permission, and both are greyed out while the workflow is running: stop it first. See [Project Settings](../configurations/project-settings.md#workflows) for what auto start and deleting do.
 
 ### Moving a workflow to another project
 
@@ -213,7 +213,7 @@ The list shows the same things, one row per project, with the status as the edge
 | Sort the list | In the list, click the **Project**, **Workflows** or **Queue** heading. A third click returns to your own order. Cards always show your own order. |
 | Reorder the projects | Drag a card or row by its grip handle, which appears when you point at it. Rows can't be dragged while the list is sorted. |
 
-**Edit project** and **Delete project** are greyed out without the **Edit project details** and **Delete projects** permissions. The order is only a display preference, so it is open to everyone and saves as soon as you drop the card or row. Cards and the list share it.
+**Edit project** and **Delete project** are greyed out without the **Edit project details** and **Delete projects** permissions. **Delete project** is also greyed out while any of the project's workflows is running. The order is only a display preference, so it is open to everyone and saves as soon as you drop the card or row. Cards and the list share it.
 
 The search box filters the list to the projects whose name or description matches, or that hold a workflow the same search would show on the Workflows tab.
 
