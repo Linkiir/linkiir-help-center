@@ -94,6 +94,8 @@ When enabled, click the collapsible header to expand:
 
 **Selecting a node here IS the designation.** Saving marks the node as the alert receiver and creates its `__alert__` Kafka topic immediately.
 
+While a node is chosen here, its workflow can't be moved to another project or deleted, and its project can't be deleted. Choose another node, or clear the choice, first.
+
 ### Send Test Alert
 
 Press **Send Test Alert** (visible in edit mode) to produce a sample alert payload to the `__alert__` topic. If the node is running, it receives the payload in its `main(Data)` function immediately. If not running, Kafka retains it until the node starts.

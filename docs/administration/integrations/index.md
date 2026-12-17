@@ -61,6 +61,8 @@ Workflow names are unique within a project, ignoring case: **Orders** and **orde
 
 Right-click a workflow and choose **Edit workflow** to change its **Name**, **Description**, **Auto start** and **Payload Encryption**. Choose **Delete workflow** to remove it, after a confirmation. Both need the **Edit workflows** permission, and both are greyed out while the workflow is running: stop it first. See [Project Settings](../configurations/project-settings.md#workflows) for what auto start and deleting do.
 
+The workflow that holds the Alert Node chosen in [Notification Settings](../notifications/settings.md#alert-node-channel) can't be deleted or moved, and nor can its project: choose another Alert Node there, or clear it, first. Alerts sent to the Alert Node would otherwise go to a workflow that is no longer there.
+
 ### Moving a workflow to another project
 
 Right-click a workflow and choose **Move to project…**. The same action is on a workflow's right-click menu in the project's **Workflows** tab.
@@ -85,6 +87,7 @@ What blocks a move:
 - Linkiir can't reach its runtime or its message broker, so it can't confirm the workflow is stopped and its queues are empty.
 - The workflow was started, or messages reached it, while the move was getting ready. The move checks again just before it changes anything.
 - The destination has a library of the same name and version with different contents. Rename or remove one of them first.
+- The workflow holds the Alert Node chosen in Notification Settings. Choose another Alert Node, or clear it, first.
 
 The workflow keeps its nodes, settings and scripts, and the same IDs. Its git history isn't carried over: it starts with a single commit in the new project, and its earlier commits stay in the old project's history. In the Workflow Builder's history it starts with **Moved here from project** and the old project's name. A node set to run a particular commit runs its newest version after the move, since that commit belongs to the old project.
 
