@@ -25,6 +25,7 @@ The built-in rolling upgrade was introduced in **version 1.1.0**. If you're on *
 - **Record the current version and queue mode**, and review the release notes and any schema changes.
 - **Pause production changes and schedule a maintenance window.** Installing an update stops services, restarts the Grid, and interrupts any running workflows. The Grid can be unreachable for up to 15 minutes, and you'll be signed out and sign in again once it's back.
 - **Confirm the queue and Log DB are healthy**, and export critical projects for an additional logical backup.
+- **On Linux, check the folder that holds the install folder** (`/opt` by default). The update is unpacked there, beside the install folder, so it needs free space for the download and its unpacked files as well as the new install. The folder must be owned by root and writable by no one else, as `/opt` is; otherwise Grid refuses the update before stopping anything.
 
 ## Check for updates
 
