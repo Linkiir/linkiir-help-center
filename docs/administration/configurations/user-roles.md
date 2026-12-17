@@ -211,7 +211,7 @@ Everyone can open this tab to edit their own profile, but only the holders of a 
 5. Under **Password**, set a **Password**, and re-type it in **Confirm password**. A checklist under the fields ticks off the [password rules](#password-rules) as you type. **Save** stays unavailable until the password meets them all and the two match.
 6. Click **Save**.
 
-The username is the login identifier and cannot be changed afterwards. A new account is created needing a password change, so the password you set is replaced by the user at their first login. After that change they are shown the [new-user tour](../../getting-started/first-login.md#the-new-user-tour).
+The username is the login identifier and cannot be changed afterwards. It names the account's folder on the server, so it can't be a name Windows reserves for a device (`con`, `nul`, `aux`, `prn`, `com0`–`com9`, `lpt0`–`lpt9`, with or without an extension) or contain `/ \ : < > " | ? *`, on any operating system. A new account is created needing a password change, so the password you set is replaced by the user at their first login. After that change they are shown the [new-user tour](../../getting-started/first-login.md#the-new-user-tour).
 
 Commits are attributed to the **Name** and **Email address** on the account: every git commit Linkiir makes carries the identity of the user who triggered it. With no email address on record it falls back to `username@linkiir.local`. There is no instance-wide git identity.
 
