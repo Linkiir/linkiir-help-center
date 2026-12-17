@@ -79,8 +79,8 @@ If the `admin` password is lost and no other administrator can reset it from **S
 
 | Installation | Command |
 | --- | --- |
-| Linux or macOS, native | `linkiirctl reset_admin_password` |
-| Windows | `<install folder>\bin\linkiirctl.exe reset_admin_password` |
+| Linux, native | `sudo linkiirctl reset_admin_password`. Where `sudo` doesn't search `/usr/local/bin` (Red Hat and its relatives), `sudo /opt/linkiir/bin/linkiirctl reset_admin_password`, or your install folder's `bin/linkiirctl` |
+| Windows | `<install folder>\bin\linkiirctl.exe reset_admin_password`, from an Administrator command prompt |
 | Docker | `docker compose -p linkiir exec linkiir-grid linkiirctl reset_admin_password`, from the bundle folder |
 
 The command sets a random temporary password on `admin` and prints it once, in the terminal:
