@@ -30,10 +30,11 @@ You land on the dashboard, and the rest of the Grid becomes available.
 
 | Rule | Detail |
 | --- | --- |
-| At least 8 characters | Counted as characters, not bytes |
+| At least 12 characters | Counted as characters, not bytes |
 | At most 128 characters | Long passphrases are fine |
-| Not the username | Compared ignoring case |
-| Not one character repeated | `aaaaaaaa` is refused |
+| Doesn't contain the username | Compared ignoring case |
+| Not one character repeated | `aaaaaaaaaaaa` is refused |
+| Not a commonly used password | Such as `qwerty123456`. Refused when you save, so it isn't in the checklist |
 | Must differ | The new password cannot match the current one |
 
 The same rules apply to every Linkiir password, including those set in **Settings → Users**. They are enforced by the server, not just the browser, so you cannot bypass them with a direct API call.

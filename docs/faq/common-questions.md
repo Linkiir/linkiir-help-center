@@ -168,6 +168,21 @@ Not by default. Everything binds to `127.0.0.1` on a fresh install, so it is rea
 
 Before changing that: complete the administrator password change, and put the Grid behind a reverse proxy providing TLS. See [Security](../administration/security/index.md).
 
+## My browser only opens the Grid over HTTPS
+
+Once a browser has reached the Grid over HTTPS with a certificate it trusts, the Grid tells it to use only HTTPS for that host name for a year (`Strict-Transport-Security`). If the Grid has since been moved to plain HTTP, that browser keeps switching `http://` to `https://` and the page doesn't load, or shows a certificate error with no way past it.
+
+Clear the Grid's host name from each browser that has visited it:
+
+| Browser | How |
+| --- | --- |
+| Chrome | Open `chrome://net-internals/#hsts`, type the host name under **Delete domain security policies**, and click **Delete** |
+| Edge | Open `edge://net-internals/#hsts`, type the host name under **Delete domain security policies**, and click **Delete** |
+| Firefox | Open the history (**Ctrl+H**, or **Cmd+Shift+H** on a Mac), right-click an entry for the Grid, and choose **Forget About This Site** |
+| Safari | Quit Safari, delete `~/Library/Cookies/HSTS.plist`, and open Safari again |
+
+Then open the Grid's `http://` address again.
+
 ## What if I lose the master encryption key?
 
 Your projects, workflows, users, and message history are unaffected. User passwords are hashed independently of this key, so nobody is locked out.

@@ -221,12 +221,15 @@ Every Linkiir password, wherever it is set, must be:
 
 | Rule | Detail |
 | --- | --- |
-| **At least 8 characters** | Counted as characters, so an accented letter or emoji counts as one |
+| **At least 12 characters** | Counted as characters, so an accented letter or emoji counts as one |
 | **At most 128 characters** | Long passphrases are welcome; the cap only stops absurdly large input |
-| **Not the username** | Compared ignoring case |
-| **Not one character repeated** | `aaaaaaaa` or all spaces is refused |
+| **Doesn't contain the username** | Compared ignoring case. A username of one or two characters is refused only as the whole password |
+| **Not one character repeated** | `aaaaaaaaaaaa` or all spaces is refused |
+| **Not a commonly used password** | Checked against the 10,000 most common passwords of 12 characters or more, ignoring case, such as `qwerty123456`. The list ships with the Grid; nothing is sent elsewhere to check it |
 
-There is no rule about digits, symbols or mixed case: length matters more than composition. When changing your own password, the new one also has to differ from the current one. The Add User and Edit forms, and the sign-in page when a password change is needed, show the rules as a checklist. The Grid checks them again on every save.
+There is no rule about digits, symbols or mixed case: length matters more than composition. When changing your own password, the new one also has to differ from the current one. The Add User and Edit forms, and the sign-in page when a password change is needed, show the rules as a checklist. The common-password check isn't in the checklist: the Grid refuses such a password when you save, and the form shows why. The Grid checks every rule again on every save, including when an administrator resets someone else's password.
+
+A password set before these rules, such as an 8-character one, still signs in. The sign-in then asks for a new password that meets the rules before anything else can be done, saying that the current one doesn't meet them.
 
 ### SSH private key path
 
@@ -343,7 +346,7 @@ Being explicit so you can plan around it:
 | Not available | Consequence |
 | --- | --- |
 | Account lockout | Repeated failures pause sign-ins for 15 minutes rather than locking the account (see [Security](../security/index.md#1-complete-the-administrator-password-change)). Protect the Grid at the network layer as well, and behind a reverse proxy if it is reachable remotely. |
-| Password complexity or reuse rules | Only the [password rules](#password-rules) and "not the current password" are enforced. There is no composition rule and no reuse history. Set your own standard by policy. |
+| Password complexity or reuse rules | Only the [password rules](#password-rules) and "not the current password" are enforced. There is no composition rule and no reuse history, and the rules can't be changed. Set anything further by policy. |
 | Self-service password reset | A user can change their own password from the Users tab while signed in, giving their current one, but a forgotten one is reset by an administrator |
 | A profile page of its own | Managing your own name, password, and SSH key happens through your row on the Users tab rather than a separate profile screen |
 | Per-project roles | Collaboration decides *which* projects a user reaches, not what they may do once inside. Permissions are the same in every project they collaborate on. |
