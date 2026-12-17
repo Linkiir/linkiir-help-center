@@ -298,6 +298,8 @@ The same goes outside the Workflow Builder: a running workflow can't be renamed,
 
 Deleting a node removes it, and all its files, from every user's copy of the project, including changes to it that nobody has committed yet. Anything you want to keep from a node is safe once committed: the node's committed files stay in the project's history.
 
+The node chosen as the Alert Node in [Notification Settings](../../administration/notifications/settings.md#alert-node-channel) can't be deleted: saving the canvas says so and keeps the node. Choose another Alert Node there, or clear it, first.
+
 The workflow picker above the canvas switches workflow without choosing a project first. It lists every workflow in the projects you can open, each with its project's name under it, and a long list can be searched by workflow or project name. **New workflow** at the top of the list opens the **Add workflow** dialog: choose the **Project** (its list offers **New project** too), enter a **Name** and optional **Description**, and click **Create workflow**. The Builder then opens the new workflow.
 
 ## Reference pages

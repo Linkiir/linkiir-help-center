@@ -94,7 +94,7 @@ When enabled, click the collapsible header to expand:
 
 **Selecting a node here IS the designation.** Saving marks the node as the alert receiver and creates its `__alert__` Kafka topic immediately.
 
-While a node is chosen here, its workflow can't be moved to another project or deleted, and its project can't be deleted. Choose another node, or clear the choice, first.
+While a node is chosen here, it can't be deleted, its workflow can't be moved to another project or deleted, and its project can't be deleted. Choose another node, or clear the choice, first.
 
 ### Send Test Alert
 
