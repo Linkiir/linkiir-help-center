@@ -172,7 +172,7 @@ Everything about recording message history: the archive database, the Log Archiv
 | Field | Description |
 | --- | --- |
 | Instance count | Number of parallel archiver processes (default 1; locked to 1 for SQLite). |
-| Max Payload Size (MB) | Largest single message payload archived. A larger payload is not archived — the record stays indexed and searchable, but its body is unavailable, so content search cannot reach it. |
+| Max Payload Size (MB) | Largest single message payload archived. A larger payload is not archived — the record stays indexed and searchable, but its body is unavailable, so content search cannot reach it. A change reaches running Archivers within a minute, on every log database. |
 | Batch Size | Records batched per write (default 500). |
 | Batch Interval (ms) | Maximum wait before flushing a partial batch (default 1000). |
 

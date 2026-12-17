@@ -100,7 +100,7 @@ For **Host and Port**, **SSL Mode** sets how the connection is encrypted:
 
 **Connect Timeout** (1 to 600 seconds, default 10) and **Call Timeout** (0 to 3600 seconds, default 30; 0 is no limit) are also on the form.
 
-Set the server's `max_allowed_packet` to at least twice **Max Payload Size** plus 64 KB. MySQL 8.4's default of 64 MB is plenty for the default 1 MB payload size. MariaDB's default of 16 MB covers payloads up to about 8 MB. When it's too small the Archiver refuses to start and names the setting.
+Set the server's `max_allowed_packet` to at least twice **Max Payload Size** plus 64 KB. MySQL 8.4's default of 64 MB is plenty for the default 1 MB payload size. MariaDB's default of 16 MB covers payloads up to about 8 MB. When it's too small the Archiver refuses to start and names the setting. Raised while the Archiver runs beyond what the server takes, **Max Payload Size** is lowered to the largest that fits, with a warning in the Archiver's log, until `max_allowed_packet` is raised.
 
 Message text is stored as `utf8mb4`. Identifiers such as topic names are compared exactly, so two topics that differ only in case stay separate, while searching message text ignores case and accents.
 ## Browse indexes are rebuilt after an upgrade
