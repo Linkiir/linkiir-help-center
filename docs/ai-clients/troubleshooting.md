@@ -12,6 +12,7 @@ keywords: [MCP troubleshooting, 401, 403, 404, 429, https_required, invalid_toke
 | **404 Not Found** at `/mcp` | AI clients are off, or the licence lacks the AI feature | An administrator turns on **Allow AI clients** in **Settings → AI Clients**. If the tab isn't there, the licence needs the AI feature |
 | **401**, *invalid_token*: missing, malformed, unknown, expired or revoked token | The header isn't `Authorization: Bearer lkp_…`, or the token expired or was revoked | Check the client's configuration; create a new token on the **Users** tab |
 | **401**: *the token's owner is disabled* / *no longer exists* | The account was disabled or deleted, which also revoked its tokens | An administrator re-enables the account; then create a new token |
+| **401**: *no longer holds the Connect AI clients permission* | The permission was unticked on the owner's role, or the role was taken away. Their tokens were revoked | An administrator gives the permission back; then create a new token |
 | **401**: *must change their Linkiir password* | A password reset is pending | Sign in to Linkiir and change your password |
 | **401**: *must sign in to Linkiir again* | You sign in through LDAP, OpenID Connect or SAML, and your last sign-in is older than the maximum session length | Sign in to Linkiir in the browser; the same token works again |
 | **403**, *https_required* | The client reached the Grid over plain HTTP from another machine | Use the Grid's `https://` address. Plain HTTP only works from the Grid's own server |

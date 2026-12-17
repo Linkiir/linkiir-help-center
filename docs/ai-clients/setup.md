@@ -61,6 +61,7 @@ A user's tokens are revoked automatically when:
 - they are disabled or deleted;
 - an administrator resets their password;
 - they lose all their roles through directory group mapping;
+- they no longer hold **Connect AI clients**, whether the permission was unticked on their role or the role was taken away. Their tokens stop working at once and are deleted the next time one is used or the token list is opened, so giving the permission back doesn't bring them back;
 - external-user cleanup removes them.
 
 **Users who sign in through LDAP, OpenID Connect or SAML:** Linkiir only checks them with your identity provider when they sign in. So their token works only while their last sign-in to Linkiir is within your [maximum session length](../administration/security/index.md). After that, the agent is told to have them sign in to Linkiir again. This keeps a token from outliving an account your directory has disabled.
