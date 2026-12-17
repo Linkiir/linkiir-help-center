@@ -70,7 +70,7 @@ sudo systemctl restart linkiir-grid     # restart
 sudo /opt/linkiir/uninstall.sh
 ```
 
-It asks whether to keep your data, including the master key. Add `--keep-data` or `--remove-data` to skip the question.
+It asks whether to keep your data, including the master key. Add `--keep-data` or `--remove-data` to skip the question. If you installed with a custom `--data-root` and kept the data, give the same `--data-root` again when you reinstall.
 
 </details>
 
