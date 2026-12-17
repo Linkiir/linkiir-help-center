@@ -195,6 +195,8 @@ The Grid keeps track of what each node is granted, not the node's files. A node'
 
 When a node's files ask for a permission the Grid hasn't granted, the **Permissions** group says so, and someone with **Edit node permissions** can turn it on. A grant applies to **Run Test** and **Debug** on the next run, and to the running node the next time it starts, whichever commit it runs.
 
+The grants are kept in `settings/node_permissions.json` in the working directory. If that file can't be read, for example after a bad hand edit or when it was written by a newer Grid, no node is granted anything, and changing a node's permissions, importing a project and moving a workflow are refused until the file is fixed or restored. The Grid never writes over it, so no other node's grant is lost.
+
 After upgrading to 1.3.0, each node that already had **Privileged APIs** keeps it, and the Grid logs a warning for each one in **Logs**. Earlier releases didn't enforce the setting, so review whether those nodes need it.
 
 #### Files a node can use
