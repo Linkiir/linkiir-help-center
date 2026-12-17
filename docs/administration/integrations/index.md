@@ -88,6 +88,8 @@ What blocks a move:
 
 The workflow keeps its nodes, settings and scripts, and the same IDs. Its git history isn't carried over: it starts with a single commit in the new project, and its earlier commits stay in the old project's history. In the Workflow Builder's history it starts with **Moved here from project** and the old project's name. A node set to run a particular commit runs its newest version after the move, since that commit belongs to the old project.
 
+Changes to the workflow that nobody has committed are deleted when it moves, from every user's copy of the old project, the same as when a node is deleted. The dialog names the users who have some: ask them to commit first to bring their changes along.
+
 If a move fails partway, both projects are left as they were, and no library it copied stays behind in the destination.
 
 Moving needs the **Edit workflows** permission.
