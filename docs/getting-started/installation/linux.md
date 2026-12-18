@@ -9,6 +9,7 @@ title: Install on Linux
 - x64 Linux with systemd and glibc 2.38 or later, for example Ubuntu 24.04
 - Root access
 - 4 GB RAM; 8 GB with bundled Kafka
+- git. The installer installs it with your package manager if it is missing (apt, dnf, yum or zypper).
 
 On an older or ARM host, [install with Docker](docker.md) instead.
 
